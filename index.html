@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BetPro VIP Terminal • Daily Rollover</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #070b14; color: #f8fafc; }
+    </style>
+</head>
+<body class="min-h-screen pb-24">
+
+    <!-- Container Kuu -->
+    <div class="max-w-md mx-auto border-x border-slate-900 min-h-screen bg-[#070b14] shadow-2xl">
+        
+        <!-- Header -->
+        <header class="sticky top-0 z-40 bg-[#0a101f]/90 backdrop-blur-md border-b border-slate-800/80 px-4 py-3.5 flex justify-between items-center">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <h1 class="text-base font-black tracking-wider text-white">BETPRO VIP TERMINAL</h1>
+                </div>
+                <p class="text-[10px] text-slate-400 font-medium">Daily 1.50 Rollover & VIP Bankers</p>
+            </div>
+            <button onclick="openAdminModal()" class="text-xs bg-slate-900 border border-slate-800 text-slate-400 px-2.5 py-1 rounded-lg hover:text-white">
+                ⚙️ Admin
+            </button>
+        </header>
+
+        <!-- Bango la Bonasi -->
+        <div class="m-4 p-3 bg-gradient-to-r from-emerald-950/70 to-slate-900 border border-emerald-600/30 rounded-2xl flex items-center justify-between">
+            <div>
+                <span class="text-[10px] font-black uppercase text-emerald-400 tracking-wider">🎁 Bonasi ya 100%</span>
+                <p class="text-xs font-bold text-white mt-0.5">Jisajili Sasa Upate Bonasi!</p>
+            </div>
+            <a href="https://sportybet.com" target="_blank" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black px-3 py-1.5 rounded-xl text-xs transition">
+                Pata Bonasi
+            </a>
+        </div>
+
+        <div class="px-4 space-y-6">
+
+            <!-- 1. SEHEMU YA BURE (FREE ROLLOVER 1.50) -->
+            <div>
+                <div class="flex justify-between items-center mb-2.5">
+                    <h2 class="text-xs font-black uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+                        <span>⚽</span> Free Daily Rollover (~1.50)
+                    </h2>
+                    <span class="text-[10px] bg-emerald-950 border border-emerald-800/50 text-emerald-300 font-bold px-2 py-0.5 rounded-full">
+                        Bure Kwa Wote
+                    </span>
+                </div>
+
+                <div id="free-matches-container" class="space-y-2.5">
+                    <!-- Mechi za bure zitawekwa hapa -->
+                </div>
+            </div>
+
+            <!-- 2. SEHEMU YA KULIPIA (VIP LOCKED SLIP 🔒) -->
+            <div class="relative">
+                <div class="flex justify-between items-center mb-2.5">
+                    <h2 class="text-xs font-black uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                        <span>👑</span> VIP Super Banker (Odds 2.00+)
+                    </h2>
+                    <span id="vip-status-badge" class="text-[10px] bg-amber-950 border border-amber-800/50 text-amber-300 font-bold px-2 py-0.5 rounded-full">
+                        Imefungwa 🔒
+                    </span>
+                </div>
+
+                <div class="relative rounded-2xl overflow-hidden border border-amber-500/30 bg-[#0e1628] p-4">
+                    
+                    <!-- Mechi za VIP (Ukungu kama imefungwa) -->
+                    <div id="vip-matches-list" class="space-y-3 filter blur-md select-none pointer-events-none opacity-40 transition duration-500">
+                        <!-- Mechi za VIP zitawekwa hapa -->
+                    </div>
+
+                    <!-- KUFULI & SEHEMU YA MALIPO -->
+                    <div id="lock-overlay" class="absolute inset-0 bg-[#0a1020]/90 backdrop-blur-sm flex flex-col items-center justify-center p-5 text-center z-20">
+                        <div class="w-12 h-12 bg-amber-500/10 border border-amber-500/30 rounded-full flex items-center justify-center text-2xl mb-2 shadow-lg">
+                            🔒
+                        </div>
+                        <h3 class="text-base font-black text-white">VIP Slip Imefungwa</h3>
+                        <p class="text-xs text-slate-300 mt-1 max-w-[260px] leading-relaxed">
+                            Pata mechi hii ya uhakika wa 98% kwa kulipia <b class="text-amber-400">TZS 1,000</b> tu leo!
+                        </p>
+
+                        <!-- Kitufe cha WhatsApp -->
+                        <a id="whatsapp-pay-btn" href="#" target="_blank" class="w-full mt-3.5 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 text-white font-black py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg transition">
+                            💬 Lipia TZS 1,000 kwa M-Pesa / Tigo
+                        </a>
+
+                        <!-- Box ya Kuweka PIN -->
+                        <div class="mt-3.5 w-full pt-3 border-t border-slate-800 flex gap-2">
+                            <input id="vip-pin-input" type="password" placeholder="Weka Nenosiri (PIN)..." class="flex-1 bg-[#060a12] border border-slate-700 rounded-xl px-3 py-2 text-xs text-center font-bold tracking-widest text-white focus:outline-none focus:border-amber-400">
+                            <button onclick="unlockVip()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black px-4 py-2 rounded-xl text-xs transition">
+                                Fungua 🔓
+                            </button>
+                        </div>
+                        <span class="text-[10px] text-slate-500 mt-2">Ukishalipia WhatsApp utatumiwa PIN hii papo hapo</span>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL YA MMILIKI (ADMIN) -->
+    <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md p-4 flex items-center justify-center">
+        <div class="bg-[#0e1628] border border-slate-800 w-full max-w-sm rounded-2xl p-5 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="font-bold text-white text-sm">⚙️ Dawati la Mmiliki (Adrian)</h3>
+                <button onclick="closeAdminModal()" class="text-slate-400 text-sm font-bold">✕</button>
+            </div>
+
+            <!-- Password Gate -->
+            <div id="admin-auth-box" class="space-y-3">
+                <p class="text-xs text-slate-400">Weka nenosiri la mmiliki ili kubadili mipangilio:</p>
+                <input id="admin-password" type="password" placeholder="Password ya Admin..." class="w-full bg-[#060a12] border border-slate-700 rounded-xl p-2.5 text-xs text-white">
+                <button onclick="loginAdmin()" class="w-full bg-emerald-500 text-slate-950 font-bold py-2 rounded-xl text-xs">
+                    Ingia Kama Mmiliki
+                </button>
+            </div>
+
+            <!-- Admin Settings Form -->
+            <div id="admin-panel" class="hidden space-y-4 text-xs">
+                <div>
+                    <label class="text-slate-400 block mb-1">Namba Yako ya WhatsApp (mfano: 255712345678):</label>
+                    <input id="admin-phone" type="text" class="w-full bg-[#060a12] border border-slate-700 rounded-xl p-2 text-white">
+                </div>
+
+                <div>
+                    <label class="text-slate-400 block mb-1">PIN ya Leo ya Kufungua VIP (Wape wateja wakilipa):</label>
+                    <input id="admin-pin-setting" type="text" class="w-full bg-[#060a12] border border-slate-700 rounded-xl p-2 text-emerald-400 font-bold text-base">
+                </div>
+
+                <div class="p-3 bg-slate-900 rounded-xl border border-slate-800">
+                    <span class="text-emerald-400 font-bold block mb-1">Mwongozo wa Kazi:</span>
+                    <p class="text-slate-400 text-[11px] leading-relaxed">
+                        Kila asubuhi badilisha PIN hapa (mfano: 4421). Mteja akikutumia TZS 1,000 WhatsApp, unampa hiyo PIN naye anaingiza kwenye app inafunguka mara moja!
+                    </p>
+                </div>
+
+                <button onclick="saveAdminSettings()" class="w-full bg-emerald-500 text-slate-950 font-bold py-2 rounded-xl">
+                    Hifadhi Mabadiliko
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logic ya App -->
+    <script>
+        let ownerPhone = localStorage.getItem('owner_whatsapp') || '2557XXXXXXXX';
+        let secretPin = localStorage.getItem('vip_secret_pin') || '7841';
+
+        const freeData = [
+            { league: "Premier League", teams: "Arsenal vs Chelsea", tip: "1X & Over 1.5", odds: "1.28" },
+            { league: "Champions League", teams: "Real Madrid vs AC Milan", tip: "Over 1.5 Goals", odds: "1.22" }
+        ];
+
+        const vipData = [
+            { league: "Bundesliga", teams: "Bayern Munich vs Dortmund", tip: "Home Win / Over 2.5", odds: "1.55" },
+            { league: "Serie A", teams: "Inter Milan vs Napoli", tip: "Double Chance (1X)", odds: "1.30" }
+        ];
+
+        function renderApp() {
+            const freeContainer = document.getElementById('free-matches-container');
+            freeContainer.innerHTML = freeData.map(m => `
+                <div class="bg-[#0e1628] border border-slate-800/80 rounded-2xl p-3.5 shadow-sm">
+                    <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+                        <span>${m.league}</span>
+                        <span class="text-emerald-400 font-bold bg-emerald-950/60 px-2 py-0.5 rounded-md border border-emerald-800/30">Odds ${m.odds}</span>
+                    </div>
+                    <div class="text-sm font-bold text-white my-1">${m.teams}</div>
+                    <div class="mt-2 text-xs font-black text-emerald-400 bg-[#060a12] p-2 rounded-xl border border-slate-800/80">🎯 TIP: ${m.tip}</div>
+                </div>
+            `).join('');
+
+            const vipContainer = document.getElementById('vip-matches-list');
+            vipContainer.innerHTML = vipData.map(m => `
+                <div class="bg-[#070b14] p-3 rounded-xl border border-slate-800">
+                    <div class="flex justify-between text-[11px] text-slate-400">
+                        <span>${m.league}</span>
+                        <span class="text-amber-400 font-bold">Odds ${m.odds}</span>
+                    </div>
+                    <div class="text-sm font-bold text-white my-1">${m.teams}</div>
+                    <div class="text-xs font-black text-amber-400">🎯 VIP TIP: ${m.tip}</div>
+                </div>
+            `).join('');
+
+            const msg = encodeURIComponent("Habari kiongozi, nahitaji nenosiri (PIN) la kufungua VIP Slip ya leo. Nitalipia TZS 1,000 kwa M-Pesa / Tigo Pesa sasa hivi.");
+            document.getElementById('whatsapp-pay-btn').href = `https://wa.me/${ownerPhone}?text=${msg}`;
+        }
+
+        function unlockVip() {
+            const entered = document.getElementById('vip-pin-input').value.trim();
+            if (entered === secretPin.trim()) {
+                document.getElementById('lock-overlay').classList.add('hidden');
+                const list = document.getElementById('vip-matches-list');
+                list.classList.remove('blur-md', 'select-none', 'pointer-events-none', 'opacity-40');
+                document.getElementById('vip-status-badge').innerText = "Imefunguliwa ✅";
+                document.getElementById('vip-status-badge').className = "text-[10px] bg-emerald-950 border border-emerald-800/50 text-emerald-300 font-bold px-2 py-0.5 rounded-full";
+                alert("✅ Umefanikiwa! VIP Slip imefunguliwa.");
+            } else {
+                alert("❌ PIN sio sahihi! Hakikisha umelipia TZS 1,000 kupitia WhatsApp ili kupata PIN sahihi.");
+            }
+        }
+
+        function openAdminModal() { document.getElementById('admin-modal').classList.remove('hidden'); }
+        function closeAdminModal() { document.getElementById('admin-modal').classList.add('hidden'); }
+        function loginAdmin() {
+            const pass = document.getElementById('admin-password').value;
+            if (pass === "adrian123") {
+                document.getElementById('admin-auth-box').classList.add('hidden');
+                document.getElementById('admin-panel').classList.remove('hidden');
+                document.getElementById('admin-phone').value = ownerPhone;
+                document.getElementById('admin-pin-setting').value = secretPin;
+            } else {
+                alert("Password sio sahihi! (Password ya asili ni: adrian123)");
+            }
+        }
+        function saveAdminSettings() {
+            ownerPhone = document.getElementById('admin-phone').value.trim();
+            secretPin = document.getElementById('admin-pin-setting').value.trim();
+            localStorage.setItem('owner_whatsapp', ownerPhone);
+            localStorage.setItem('vip_secret_pin', secretPin);
+            renderApp();
+            alert("Mipangilio Imehifadhiwa!");
+            closeAdminModal();
+        }
+
+        renderApp();
+    </script>
+</body>
+</html>
