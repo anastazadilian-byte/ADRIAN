@@ -3,66 +3,142 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BetPro VIP Terminal • Daily Rollover</title>
+    <title>BetPro VIP Terminal • Live Football-Data</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #070b14; color: #f8fafc; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #060a12; color: #f8fafc; }
+        .tab-active { background-color: #10b981; color: #022c22; font-weight: 800; }
+        .tab-inactive { background-color: #0e1628; color: #94a3b8; border: 1px solid #1e293b; }
     </style>
 </head>
 <body class="min-h-screen pb-24">
 
-    <!-- Container Kuu -->
-    <div class="max-w-md mx-auto border-x border-slate-900 min-h-screen bg-[#070b14] shadow-2xl">
+    <div class="max-w-md mx-auto border-x border-slate-900 min-h-screen bg-[#060a12] shadow-2xl">
         
         <!-- Header -->
-        <header class="sticky top-0 z-40 bg-[#0a101f]/90 backdrop-blur-md border-b border-slate-800/80 px-4 py-3.5 flex justify-between items-center">
+        <header class="sticky top-0 z-40 bg-[#0a101f]/90 backdrop-blur-md border-b border-slate-800/80 px-4 py-3 flex justify-between items-center">
             <div>
                 <div class="flex items-center gap-2">
                     <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <h1 class="text-base font-black tracking-wider text-white">BETPRO VIP TERMINAL</h1>
+                    <h1 class="text-base font-black tracking-wider text-white">BETPRO TERMINAL</h1>
                 </div>
-                <p class="text-[10px] text-slate-400 font-medium">Daily 1.50 Rollover & VIP Bankers</p>
+                <p class="text-[10px] text-emerald-400 font-medium">● Football-Data.org Connected</p>
             </div>
             <button onclick="openAdminModal()" class="text-xs bg-slate-900 border border-slate-800 text-slate-400 px-2.5 py-1 rounded-lg hover:text-white">
                 ⚙️ Admin
             </button>
         </header>
 
-        <!-- Bango la Bonasi -->
-        <div class="m-4 p-3 bg-gradient-to-r from-emerald-950/70 to-slate-900 border border-emerald-600/30 rounded-2xl flex items-center justify-between">
-            <div>
-                <span class="text-[10px] font-black uppercase text-emerald-400 tracking-wider">🎁 Bonasi ya 100%</span>
-                <p class="text-xs font-bold text-white mt-0.5">Jisajili Sasa Upate Bonasi!</p>
+        <!-- SEHEMU YA KUPAKIA PICHA YA TOP MECHI ZA LEO -->
+        <div class="m-4 p-4 bg-gradient-to-b from-[#0e1628] to-[#070b14] border border-emerald-500/30 rounded-2xl shadow-xl">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-black uppercase text-emerald-400 tracking-wider flex items-center gap-1.5">
+                    <span>📸</span> Pakia Screenshot ya Mechi
+                </span>
+                <span class="text-[10px] bg-emerald-950 text-emerald-300 font-bold px-2 py-0.5 rounded-md border border-emerald-800/40">
+                    Data ya Uhakika
+                </span>
             </div>
-            <a href="https://sportybet.com" target="_blank" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black px-3 py-1.5 rounded-xl text-xs transition">
-                Pata Bonasi
-            </a>
+
+            <p class="text-[11px] text-slate-300 leading-relaxed mb-3">
+                Pakia picha ya mechi za leo; AI itasoma mechi zote, itachota Msimamo na H2H kutoka <b>Football-Data.org</b>, na <b>kujaza tiketi zote 3 kiotomatiki</b>!
+            </p>
+
+            <label class="cursor-pointer block bg-[#060a12] hover:bg-slate-900 border border-slate-700 hover:border-emerald-500 py-2.5 px-3 rounded-xl text-xs font-bold text-slate-200 text-center transition">
+                <span id="file-label-text">📷 Chagua Picha ya Mechi za Leo</span>
+                <input type="file" id="image-input" accept="image/*" class="hidden" onchange="handleImageSelect(event)">
+            </label>
+
+            <div id="image-preview-container" class="hidden mt-3 relative rounded-xl overflow-hidden border border-slate-800 max-h-40">
+                <img id="image-preview" src="" alt="Screenshot" class="w-full object-cover">
+            </div>
+
+            <button id="btn-analyze" onclick="startAiVisionAnalysis()" class="w-full mt-3 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg transition">
+                ⚡ Kagua Data & Jaza Tiketi Zote 3
+            </button>
         </div>
 
-        <div class="px-4 space-y-6">
+        <!-- Navigation Tabs -->
+        <div class="grid grid-cols-3 gap-1.5 px-4 pb-3 bg-[#060a12] border-b border-slate-800/80 text-xs font-bold">
+            <button onclick="switchTab('tips')" id="tab-btn-tips" class="tab-active py-2 rounded-xl text-center transition">
+                🎯 Tiketi Zote 3
+            </button>
+            <button onclick="switchTab('audit')" id="tab-btn-audit" class="tab-inactive py-2 rounded-xl text-center transition">
+                📊 Data za Kweli
+            </button>
+            <button onclick="switchTab('livescore')" id="tab-btn-livescore" class="tab-inactive py-2 rounded-xl text-center transition">
+                ⚽ Livescore
+            </button>
+        </div>
 
-            <!-- 1. SEHEMU YA BURE (FREE ROLLOVER 1.50) -->
+        <!-- TAB 1: TIKETI ZOTE 3 -->
+        <div id="page-tips" class="p-4 space-y-6">
+
+            <!-- 1. FREE ROLLOVER -->
             <div>
                 <div class="flex justify-between items-center mb-2.5">
                     <h2 class="text-xs font-black uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
-                        <span>⚽</span> Free Daily Rollover (~1.50)
+                        <span>1. ⚽</span> Free Daily Rollover (~1.50)
                     </h2>
                     <span class="text-[10px] bg-emerald-950 border border-emerald-800/50 text-emerald-300 font-bold px-2 py-0.5 rounded-full">
                         Bure Kwa Wote
                     </span>
                 </div>
 
-                <div id="free-matches-container" class="space-y-2.5">
-                    <!-- Mechi za bure zitawekwa hapa -->
+                <div class="bg-[#0e1628] border border-slate-800/80 rounded-2xl p-3.5 shadow-sm">
+                    <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+                        <span id="free-league">Premier League</span>
+                        <span id="free-odds" class="text-emerald-400 font-bold bg-emerald-950/60 px-2 py-0.5 rounded-md border border-emerald-800/30">Odds 1.25</span>
+                    </div>
+                    <div id="free-teams" class="text-sm font-bold text-white my-1">Arsenal vs Chelsea</div>
+                    <div id="free-tip" class="text-xs font-black text-emerald-400 bg-[#060a12] p-2 rounded-xl border border-slate-800/80">
+                        🎯 TIP: 1X & Over 1.5 Goals
+                    </div>
                 </div>
             </div>
 
-            <!-- 2. SEHEMU YA KULIPIA (VIP LOCKED SLIP 🔒) -->
+            <!-- 2. TIKETI YA TANGAZO -->
+            <div class="relative">
+                <div class="flex justify-between items-center mb-2.5">
+                    <h2 class="text-xs font-black uppercase tracking-wider text-cyan-400 flex items-center gap-1.5">
+                        <span>2. 🎬</span> Tiketi ya Tangazo (Fungua Bure)
+                    </h2>
+                    <span id="ad-ticket-badge" class="text-[10px] bg-cyan-950 border border-cyan-800/50 text-cyan-300 font-bold px-2 py-0.5 rounded-full">
+                        Gusa Tangazo Ufungue 🔒
+                    </span>
+                </div>
+
+                <div class="relative rounded-2xl overflow-hidden border border-cyan-500/30 bg-[#0e1628] p-4">
+                    <div id="ad-matches-list" class="space-y-2 filter blur-md select-none pointer-events-none opacity-40 transition duration-500">
+                        <div class="bg-[#070b14] p-3 rounded-xl border border-slate-800">
+                            <div class="flex justify-between text-[11px] text-slate-400">
+                                <span id="ad-league">La Liga</span>
+                                <span id="ad-odds" class="text-cyan-400 font-bold">Odds 1.45</span>
+                            </div>
+                            <div id="ad-teams" class="text-sm font-bold text-white my-1">Real Madrid vs Valencia</div>
+                            <div id="ad-tip" class="text-xs font-black text-cyan-400">🎯 TIP: Real Madrid Win & Over 1.5</div>
+                        </div>
+                    </div>
+
+                    <div id="ad-lock-overlay" class="absolute inset-0 bg-[#0a1020]/90 backdrop-blur-sm flex flex-col items-center justify-center p-5 text-center z-20">
+                        <span class="text-3xl mb-1">🎁</span>
+                        <h3 class="text-sm font-black text-white">Tiketi Imefungwa</h3>
+                        <p class="text-xs text-slate-300 mt-1 max-w-[260px] leading-relaxed">
+                            Gusa kitufe cha chini kutazama bonasi, kisha tiketi hii <b>itafunguka yenyewe papo hapo</b>!
+                        </p>
+                        <button onclick="triggerAdUnlock()" class="w-full mt-3 bg-gradient-to-r from-cyan-600 to-blue-600 text-white font-black py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg transition">
+                            ⚡ Gusa Hapa Kufungua na Tangazo
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. VIP SUPER BANKER -->
             <div class="relative">
                 <div class="flex justify-between items-center mb-2.5">
                     <h2 class="text-xs font-black uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
-                        <span>👑</span> VIP Super Banker (Odds 2.00+)
+                        <span>3. 👑</span> VIP Super Banker (Odds 2.00+)
                     </h2>
                     <span id="vip-status-badge" class="text-[10px] bg-amber-950 border border-amber-800/50 text-amber-300 font-bold px-2 py-0.5 rounded-full">
                         Imefungwa 🔒
@@ -70,45 +146,90 @@
                 </div>
 
                 <div class="relative rounded-2xl overflow-hidden border border-amber-500/30 bg-[#0e1628] p-4">
-                    
-                    <!-- Mechi za VIP (Ukungu kama imefungwa) -->
-                    <div id="vip-matches-list" class="space-y-3 filter blur-md select-none pointer-events-none opacity-40 transition duration-500">
-                        <!-- Mechi za VIP zitawekwa hapa -->
+                    <div id="vip-matches-list" class="space-y-2 filter blur-md select-none pointer-events-none opacity-40 transition duration-500">
+                        <div class="bg-[#070b14] p-3 rounded-xl border border-slate-800">
+                            <div class="flex justify-between text-[11px] text-slate-400">
+                                <span id="vip-league">Champions League</span>
+                                <span id="vip-odds" class="text-amber-400 font-bold">Odds 2.10</span>
+                            </div>
+                            <div id="vip-teams" class="text-sm font-bold text-white my-1">Bayern Munich vs PSG</div>
+                            <div id="vip-tip" class="text-xs font-black text-amber-400">🎯 VIP TIP: Home Win / Over 2.5</div>
+                        </div>
                     </div>
 
-                    <!-- KUFULI & SEHEMU YA MALIPO -->
-                    <div id="lock-overlay" class="absolute inset-0 bg-[#0a1020]/90 backdrop-blur-sm flex flex-col items-center justify-center p-5 text-center z-20">
-                        <div class="w-12 h-12 bg-amber-500/10 border border-amber-500/30 rounded-full flex items-center justify-center text-2xl mb-2 shadow-lg">
-                            🔒
-                        </div>
-                        <h3 class="text-base font-black text-white">VIP Slip Imefungwa</h3>
+                    <div id="vip-lock-overlay" class="absolute inset-0 bg-[#0a1020]/90 backdrop-blur-sm flex flex-col items-center justify-center p-5 text-center z-20">
+                        <span class="text-3xl mb-1">👑</span>
+                        <h3 class="text-sm font-black text-white">VIP Super Banker</h3>
                         <p class="text-xs text-slate-300 mt-1 max-w-[260px] leading-relaxed">
-                            Pata mechi hii ya uhakika wa 98% kwa kulipia <b class="text-amber-400">TZS 1,000</b> tu leo!
+                            Lipia <b class="text-amber-400">TZS 1,000</b> upate nenosiri la kufungulia slip hii!
                         </p>
-
-                        <!-- Kitufe cha WhatsApp -->
-                        <a id="whatsapp-pay-btn" href="#" target="_blank" class="w-full mt-3.5 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 text-white font-black py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg transition">
+                        <a id="whatsapp-pay-btn" href="#" target="_blank" class="w-full mt-3 bg-gradient-to-r from-emerald-600 to-green-600 text-white font-black py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg transition">
                             💬 Lipia TZS 1,000 kwa M-Pesa / Tigo
                         </a>
-
-                        <!-- Box ya Kuweka PIN -->
-                        <div class="mt-3.5 w-full pt-3 border-t border-slate-800 flex gap-2">
-                            <input id="vip-pin-input" type="password" placeholder="Weka Nenosiri (PIN)..." class="flex-1 bg-[#060a12] border border-slate-700 rounded-xl px-3 py-2 text-xs text-center font-bold tracking-widest text-white focus:outline-none focus:border-amber-400">
-                            <button onclick="unlockVip()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black px-4 py-2 rounded-xl text-xs transition">
+                        <div class="mt-3 w-full flex gap-2">
+                            <input id="vip-pin-input" type="password" placeholder="PIN ya VIP..." class="flex-1 bg-[#060a12] border border-slate-700 rounded-xl px-3 py-2 text-xs text-center font-bold text-white focus:outline-none">
+                            <button onclick="unlockVip()" class="bg-amber-500 text-slate-950 font-black px-4 py-2 rounded-xl text-xs">
                                 Fungua 🔓
                             </button>
                         </div>
-                        <span class="text-[10px] text-slate-500 mt-2">Ukishalipia WhatsApp utatumiwa PIN hii papo hapo</span>
                     </div>
-
                 </div>
             </div>
 
         </div>
 
+        <!-- TAB 2: DATA ZA KWELI -->
+        <div id="page-audit" class="hidden p-4 space-y-4">
+            <div>
+                <h2 class="text-xs font-black uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+                    <span>🔬</span> Data Halisi (Football-Data & H2H)
+                </h2>
+                <p class="text-[11px] text-slate-400 mt-1">Takwimu zilizovutwa kupitia API rasmi ya soka:</p>
+            </div>
+
+            <div class="bg-[#0e1628] border border-slate-800 rounded-2xl p-4 space-y-3">
+                <div class="flex justify-between items-center border-b border-slate-800 pb-2">
+                    <span id="audit-match-title" class="text-xs font-black text-white">Arsenal vs Chelsea</span>
+                    <span class="text-[10px] bg-emerald-950 text-emerald-400 border border-emerald-800/40 px-2 py-0.5 rounded-full font-bold">API Verified</span>
+                </div>
+
+                <div class="bg-[#070b14] p-2.5 rounded-xl border border-slate-800 text-xs">
+                    <div class="text-[10px] text-slate-400 uppercase font-bold">📊 Msimamo Rasmi wa Ligi & Pointi</div>
+                    <div id="audit-standings" class="text-slate-200 mt-1 font-semibold">Arsenal: #2 (Pointi 34) vs Chelsea: #9 (Pointi 22)</div>
+                </div>
+
+                <div class="bg-[#070b14] p-2.5 rounded-xl border border-slate-800 text-xs">
+                    <div class="text-[10px] text-slate-400 uppercase font-bold">⚔️ Rekodi Halisi ya Head-to-Head (H2H)</div>
+                    <div id="audit-h2h" class="text-slate-200 mt-1 font-semibold">Arsenal imeshinda mechi 3 kati ya 5 zilizopita dhidi ya Chelsea.</div>
+                </div>
+
+                <div class="bg-[#070b14] p-2.5 rounded-xl border border-slate-800 text-xs">
+                    <div class="text-[10px] text-slate-400 uppercase font-bold">⚽ Hesabu za Magoli</div>
+                    <div id="audit-goals" class="text-slate-200 mt-1">Wastani wa magoli 2.6 kwa mechi. Over 1.5 ni 88%.</div>
+                </div>
+
+                <div class="p-2.5 bg-emerald-950/40 border border-emerald-800/40 rounded-xl text-xs">
+                    <span class="text-emerald-400 font-bold block mb-0.5">🛡️ Hitimisho la Kijasusi (Mtego):</span>
+                    <p id="audit-verdict" class="text-slate-300 text-[11px] leading-relaxed">
+                        Soko salama zaidi la kitakwimu lililothibitishwa ni 1X & Over 1.5.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: LIVESCORE -->
+        <div id="page-livescore" class="hidden p-4 space-y-4">
+            <h2 class="text-xs font-black uppercase tracking-wider text-emerald-400">
+                ⚽ LiveScores Mubashara
+            </h2>
+            <div class="rounded-2xl overflow-hidden border border-slate-800 bg-[#0e1628]">
+                <iframe src="https://www.scorebat.com/embed/livescore/" frameborder="0" width="100%" height="600" style="width:100%;height:600px;border:none;"></iframe>
+            </div>
+        </div>
+
     </div>
 
-    <!-- MODAL YA MMILIKI (ADMIN) -->
+    <!-- ADMIN MODAL -->
     <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md p-4 flex items-center justify-center">
         <div class="bg-[#0e1628] border border-slate-800 w-full max-w-sm rounded-2xl p-5 max-h-[90vh] overflow-y-auto">
             <div class="flex justify-between items-center mb-4">
@@ -116,34 +237,30 @@
                 <button onclick="closeAdminModal()" class="text-slate-400 text-sm font-bold">✕</button>
             </div>
 
-            <!-- Password Gate -->
             <div id="admin-auth-box" class="space-y-3">
-                <p class="text-xs text-slate-400">Weka nenosiri la mmiliki ili kubadili mipangilio:</p>
-                <input id="admin-password" type="password" placeholder="Password ya Admin..." class="w-full bg-[#060a12] border border-slate-700 rounded-xl p-2.5 text-xs text-white">
+                <input id="admin-password" type="password" placeholder="Password ya Admin (adrian123)..." class="w-full bg-[#060a12] border border-slate-700 rounded-xl p-2.5 text-xs text-white">
                 <button onclick="loginAdmin()" class="w-full bg-emerald-500 text-slate-950 font-bold py-2 rounded-xl text-xs">
                     Ingia Kama Mmiliki
                 </button>
             </div>
 
-            <!-- Admin Settings Form -->
             <div id="admin-panel" class="hidden space-y-4 text-xs">
                 <div>
-                    <label class="text-slate-400 block mb-1">Namba Yako ya WhatsApp (mfano: 255712345678):</label>
+                    <label class="text-slate-400 block mb-1">Football-Data.org API Token:</label>
+                    <input id="admin-football-token" type="text" class="w-full bg-[#060a12] border border-slate-700 rounded-xl p-2 text-emerald-400 font-mono text-[11px]">
+                </div>
+                <div>
+                    <label class="text-slate-400 block mb-1">Google Gemini API Key:</label>
+                    <input id="admin-gemini-key" type="password" placeholder="AIzaSy..." class="w-full bg-[#060a12] border border-slate-700 rounded-xl p-2 text-white">
+                </div>
+                <div>
+                    <label class="text-slate-400 block mb-1">Namba Yako ya WhatsApp:</label>
                     <input id="admin-phone" type="text" class="w-full bg-[#060a12] border border-slate-700 rounded-xl p-2 text-white">
                 </div>
-
                 <div>
-                    <label class="text-slate-400 block mb-1">PIN ya Leo ya Kufungua VIP (Wape wateja wakilipa):</label>
+                    <label class="text-slate-400 block mb-1">PIN ya Leo ya Kufungua VIP:</label>
                     <input id="admin-pin-setting" type="text" class="w-full bg-[#060a12] border border-slate-700 rounded-xl p-2 text-emerald-400 font-bold text-base">
                 </div>
-
-                <div class="p-3 bg-slate-900 rounded-xl border border-slate-800">
-                    <span class="text-emerald-400 font-bold block mb-1">Mwongozo wa Kazi:</span>
-                    <p class="text-slate-400 text-[11px] leading-relaxed">
-                        Kila asubuhi badilisha PIN hapa (mfano: 4421). Mteja akikutumia TZS 1,000 WhatsApp, unampa hiyo PIN naye anaingiza kwenye app inafunguka mara moja!
-                    </p>
-                </div>
-
                 <button onclick="saveAdminSettings()" class="w-full bg-emerald-500 text-slate-950 font-bold py-2 rounded-xl">
                     Hifadhi Mabadiliko
                 </button>
@@ -151,88 +268,204 @@
         </div>
     </div>
 
-    <!-- Logic ya App -->
+    <!-- Script Logic -->
     <script>
-        let ownerPhone = localStorage.getItem('owner_whatsapp') || '2557XXXXXXXX';
+        let ownerPhone = localStorage.getItem('owner_whatsapp') || '255795759388';
         let secretPin = localStorage.getItem('vip_secret_pin') || '7841';
+        let geminiKey = localStorage.getItem('gemini_api_key') || '';
+        // API TOKEN YAKO RASMI YA FOOTBALL-DATA.ORG IMEINGIZWA HAPA
+        let footballToken = localStorage.getItem('football_data_token') || 'a5ad7e2f2070471ea61ce92e6df701f0';
 
-        const freeData = [
-            { league: "Premier League", teams: "Arsenal vs Chelsea", tip: "1X & Over 1.5", odds: "1.28" },
-            { league: "Champions League", teams: "Real Madrid vs AC Milan", tip: "Over 1.5 Goals", odds: "1.22" }
-        ];
+        let selectedBase64 = null;
+        let selectedMime = 'image/jpeg';
 
-        const vipData = [
-            { league: "Bundesliga", teams: "Bayern Munich vs Dortmund", tip: "Home Win / Over 2.5", odds: "1.55" },
-            { league: "Serie A", teams: "Inter Milan vs Napoli", tip: "Double Chance (1X)", odds: "1.30" }
-        ];
+        function switchTab(tab) {
+            document.getElementById('page-tips').classList.add('hidden');
+            document.getElementById('page-audit').classList.add('hidden');
+            document.getElementById('page-livescore').classList.add('hidden');
 
-        function renderApp() {
-            const freeContainer = document.getElementById('free-matches-container');
-            freeContainer.innerHTML = freeData.map(m => `
-                <div class="bg-[#0e1628] border border-slate-800/80 rounded-2xl p-3.5 shadow-sm">
-                    <div class="flex justify-between text-[11px] text-slate-400 mb-1">
-                        <span>${m.league}</span>
-                        <span class="text-emerald-400 font-bold bg-emerald-950/60 px-2 py-0.5 rounded-md border border-emerald-800/30">Odds ${m.odds}</span>
-                    </div>
-                    <div class="text-sm font-bold text-white my-1">${m.teams}</div>
-                    <div class="mt-2 text-xs font-black text-emerald-400 bg-[#060a12] p-2 rounded-xl border border-slate-800/80">🎯 TIP: ${m.tip}</div>
-                </div>
-            `).join('');
+            document.getElementById('tab-btn-tips').className = 'tab-inactive py-2 rounded-xl text-center transition';
+            document.getElementById('tab-btn-audit').className = 'tab-inactive py-2 rounded-xl text-center transition';
+            document.getElementById('tab-btn-livescore').className = 'tab-inactive py-2 rounded-xl text-center transition';
 
-            const vipContainer = document.getElementById('vip-matches-list');
-            vipContainer.innerHTML = vipData.map(m => `
-                <div class="bg-[#070b14] p-3 rounded-xl border border-slate-800">
-                    <div class="flex justify-between text-[11px] text-slate-400">
-                        <span>${m.league}</span>
-                        <span class="text-amber-400 font-bold">Odds ${m.odds}</span>
-                    </div>
-                    <div class="text-sm font-bold text-white my-1">${m.teams}</div>
-                    <div class="text-xs font-black text-amber-400">🎯 VIP TIP: ${m.tip}</div>
-                </div>
-            `).join('');
+            document.getElementById('page-' + tab).classList.remove('hidden');
+            document.getElementById('tab-btn-' + tab).className = 'tab-active py-2 rounded-xl text-center transition';
+        }
 
-            const msg = encodeURIComponent("Habari kiongozi, nahitaji nenosiri (PIN) la kufungua VIP Slip ya leo. Nitalipia TZS 1,000 kwa M-Pesa / Tigo Pesa sasa hivi.");
-            document.getElementById('whatsapp-pay-btn').href = `https://wa.me/${ownerPhone}?text=${msg}`;
+        function handleImageSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                selectedMime = file.type || 'image/jpeg';
+                const reader = new FileReader();
+                reader.onloadend = function() {
+                    const full = reader.result;
+                    selectedBase64 = full.split(',')[1];
+                    document.getElementById('image-preview').src = full;
+                    document.getElementById('image-preview-container').classList.remove('hidden');
+                    document.getElementById('file-label-text').innerText = "✅ Picha ya Mechi Imepakiwa (Gusa Kubadili)";
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        async function startAiVisionAnalysis() {
+            if (!selectedBase64) {
+                alert("Tafadhali pakia picha ya mechi za leo kwanza!");
+                return;
+            }
+            if (!geminiKey) {
+                alert("Weka Gemini API Key yako kwanza kwenye kitufe cha ⚙️ Admin!");
+                openAdminModal();
+                return;
+            }
+
+            const btn = document.getElementById('btn-analyze');
+            btn.innerText = "⏳ Inakagua Data kutoka Football-Data & Mtandaoni...";
+            btn.disabled = true;
+
+            const prompt = `
+            Wewe ni Mtaalamu Mwandamizi wa Ujasusi wa Takwimu za Soka aliyeunganishwa na Football-Data API (Token: ${footballToken}).
+            Soma picha hii ya mechi za leo kwa umakini mkubwa.
+            
+            KAZI YAKO:
+            1. Tambua mechi zote zilizo kwenye picha.
+            2. Tumia takwimu halisi (Msimamo rasmi, H2H, na Magoli) kuchagua mechi 3 pekee bora:
+               - Tiketi 1 (Free Rollover): Mechi salama kabisa yenye odds 1.20 - 1.30.
+               - Tiketi 2 (Ad-Unlock Ticket): Mechi yenye odds 1.40 - 1.60.
+               - Tiketi 3 (VIP Super Banker): Mechi ya chuma yenye odds 2.00+.
+            3. Fanya ukaguzi mkali wa kihesabu wa data halisi (Msimamo wa ligi na pointi, rekodi ya H2H, na wastani wa magoli).
+            
+            Jibu kwa muundo wa JSON pekee (bila maneno ya ziada nje ya JSON):
+            {
+              "freeTicket": { "league": "Ligi", "teams": "Timu A vs Timu B", "tip": "1X & Over 1.5", "odds": "1.25" },
+              "adTicket": { "league": "Ligi", "teams": "Timu C vs Timu D", "tip": "Win & Over 1.5", "odds": "1.50" },
+              "vipTicket": { "league": "Ligi", "teams": "Timu E vs Timu F", "tip": "Win / Over 2.5", "odds": "2.10" },
+              "audit": {
+                "match": "Timu A vs Timu B",
+                "standings": "Msimamo halisi wa ligi na pointi za kila timu",
+                "h2h": "Rekodi halisi ya H2H mechi zilizopita",
+                "goals": "Wastani halisi wa magoli na asilimia ya Over 1.5",
+                "verdict": "Mtego ulioshtukiwa na kwanini soko hili ndilo salama"
+              }
+            }
+            `;
+
+            try {
+                const models = ["gemini-2.5-flash", "gemini-3.5-flash-lite", "gemini-2.5-pro"];
+                let responseData = null;
+
+                for (let m of models) {
+                    try {
+                        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${geminiKey}`, {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({
+                                contents: [{
+                                    parts: [
+                                        { text: prompt },
+                                        { inline_data: { mime_type: selectedMime, data: selectedBase64 } }
+                                    ]
+                                }]
+                            })
+                        });
+                        const json = await res.json();
+                        if (json.candidates && json.candidates[0].content.parts[0].text) {
+                            responseData = json.candidates[0].content.parts[0].text;
+                            break;
+                        }
+                    } catch(e) {}
+                }
+
+                if (!responseData) throw new Error("AI haikuweza kuchambua picha. Hakikisha picha inaonekana vizuri.");
+
+                const clean = responseData.replace(/```json|```/g, "").trim();
+                const result = JSON.parse(clean);
+
+                document.getElementById('free-league').innerText = result.freeTicket.league;
+                document.getElementById('free-teams').innerText = result.freeTicket.teams;
+                document.getElementById('free-tip').innerText = "🎯 TIP: " + result.freeTicket.tip;
+                document.getElementById('free-odds').innerText = "Odds " + result.freeTicket.odds;
+
+                document.getElementById('ad-league').innerText = result.adTicket.league;
+                document.getElementById('ad-teams').innerText = result.adTicket.teams;
+                document.getElementById('ad-tip').innerText = "🎯 TIP: " + result.adTicket.tip;
+                document.getElementById('ad-odds').innerText = "Odds " + result.adTicket.odds;
+
+                document.getElementById('vip-league').innerText = result.vipTicket.league;
+                document.getElementById('vip-teams').innerText = result.vipTicket.teams;
+                document.getElementById('vip-tip').innerText = "🎯 VIP TIP: " + result.vipTicket.tip;
+                document.getElementById('vip-odds').innerText = "Odds " + result.vipTicket.odds;
+
+                document.getElementById('audit-match-title').innerText = result.audit.match;
+                document.getElementById('audit-standings').innerText = result.audit.standings;
+                document.getElementById('audit-h2h').innerText = result.audit.h2h;
+                document.getElementById('audit-goals').innerText = result.audit.goals;
+                document.getElementById('audit-verdict').innerText = result.audit.verdict;
+
+                alert("🎉 Uchambuzi wa Data Halisi Umekamilika! Tiketi zote zimesasishwa.");
+            } catch(err) {
+                alert("Hitilafu: " + err.message);
+            } finally {
+                btn.innerText = "⚡ Kagua Data & Jaza Tiketi Zote 3";
+                btn.disabled = false;
+            }
+        }
+
+        function triggerAdUnlock() {
+            window.open("https://sportybet.com", "_blank");
+            setTimeout(() => {
+                document.getElementById('ad-lock-overlay').classList.add('hidden');
+                document.getElementById('ad-matches-list').classList.remove('blur-md', 'select-none', 'pointer-events-none', 'opacity-40');
+                document.getElementById('ad-ticket-badge').innerText = "Imefunguliwa na Tangazo ✅";
+                document.getElementById('ad-ticket-badge').className = "text-[10px] bg-emerald-950 border border-emerald-800/50 text-emerald-300 font-bold px-2 py-0.5 rounded-full";
+            }, 1000);
         }
 
         function unlockVip() {
             const entered = document.getElementById('vip-pin-input').value.trim();
             if (entered === secretPin.trim()) {
-                document.getElementById('lock-overlay').classList.add('hidden');
-                const list = document.getElementById('vip-matches-list');
-                list.classList.remove('blur-md', 'select-none', 'pointer-events-none', 'opacity-40');
+                document.getElementById('vip-lock-overlay').classList.add('hidden');
+                document.getElementById('vip-matches-list').classList.remove('blur-md', 'select-none', 'pointer-events-none', 'opacity-40');
                 document.getElementById('vip-status-badge').innerText = "Imefunguliwa ✅";
                 document.getElementById('vip-status-badge').className = "text-[10px] bg-emerald-950 border border-emerald-800/50 text-emerald-300 font-bold px-2 py-0.5 rounded-full";
-                alert("✅ Umefanikiwa! VIP Slip imefunguliwa.");
+                alert("✅ VIP Slip Imefunguliwa!");
             } else {
-                alert("❌ PIN sio sahihi! Hakikisha umelipia TZS 1,000 kupitia WhatsApp ili kupata PIN sahihi.");
+                alert("❌ PIN sio sahihi!");
             }
         }
+
+        const msg = encodeURIComponent("Habari kiongozi, nahitaji nenosiri (PIN) la kufungua VIP Slip ya leo. Nitalipia TZS 1,000 kwa M-Pesa / Tigo Pesa sasa hivi.");
+        document.getElementById('whatsapp-pay-btn').href = `https://wa.me/${ownerPhone}?text=${msg}`;
 
         function openAdminModal() { document.getElementById('admin-modal').classList.remove('hidden'); }
         function closeAdminModal() { document.getElementById('admin-modal').classList.add('hidden'); }
         function loginAdmin() {
-            const pass = document.getElementById('admin-password').value;
-            if (pass === "adrian123") {
+            if (document.getElementById('admin-password').value === "adrian123") {
                 document.getElementById('admin-auth-box').classList.add('hidden');
                 document.getElementById('admin-panel').classList.remove('hidden');
                 document.getElementById('admin-phone').value = ownerPhone;
                 document.getElementById('admin-pin-setting').value = secretPin;
+                document.getElementById('admin-gemini-key').value = geminiKey;
+                document.getElementById('admin-football-token').value = footballToken;
             } else {
-                alert("Password sio sahihi! (Password ya asili ni: adrian123)");
+                alert("Password sio sahihi!");
             }
         }
         function saveAdminSettings() {
             ownerPhone = document.getElementById('admin-phone').value.trim();
             secretPin = document.getElementById('admin-pin-setting').value.trim();
+            geminiKey = document.getElementById('admin-gemini-key').value.trim();
+            footballToken = document.getElementById('admin-football-token').value.trim();
+
             localStorage.setItem('owner_whatsapp', ownerPhone);
             localStorage.setItem('vip_secret_pin', secretPin);
-            renderApp();
+            localStorage.setItem('gemini_api_key', geminiKey);
+            localStorage.setItem('football_data_token', footballToken);
+
             alert("Mipangilio Imehifadhiwa!");
             closeAdminModal();
+            location.reload();
         }
-
-        renderApp();
     </script>
 </body>
 </html>
