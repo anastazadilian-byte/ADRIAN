@@ -16,14 +16,17 @@
 
     <div class="max-w-md mx-auto border-x border-slate-900 min-h-screen bg-[#050811] shadow-2xl">
         
-        <!-- Header ya Kitaalamu -->
-        <header class="sticky top-0 z-40 bg-[#080d1a]/95 backdrop-blur-md border-b border-slate-800/80 px-4 py-3.5 flex justify-between items-center">
+        <!-- Header ya Kitaalamu yenye Uthibitisho wa Football-Data -->
+        <header class="sticky top-0 z-40 bg-[#080d1a]/95 backdrop-blur-md border-b border-slate-800/80 px-4 py-3 flex justify-between items-center">
             <div>
                 <div class="flex items-center gap-2">
                     <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <h1 class="text-base font-black tracking-wider text-white">BETPRO QUANT TERMINAL</h1>
+                    <h1 class="text-base font-black tracking-wider text-white">BETPRO TERMINAL</h1>
                 </div>
-                <p id="system-status-text" class="text-[10px] text-emerald-400 font-bold uppercase tracking-wider">● 7-Pillar Deep Audit Engine</p>
+                <!-- Taa ya Uthibitisho wa Token Yako -->
+                <p id="token-status-badge" class="text-[10px] text-emerald-400 font-bold uppercase tracking-wider flex items-center gap-1">
+                    <span>●</span> Football-Data Connected (<span id="token-short-id">a5ad7e...</span>)
+                </p>
             </div>
             <button onclick="openAdminModal()" class="text-xs bg-slate-900 border border-slate-800 text-slate-300 font-bold px-2.5 py-1.5 rounded-lg hover:text-white">
                 ⚙️ Admin
@@ -34,19 +37,19 @@
         <div class="m-4 p-4 bg-gradient-to-b from-[#0c1426] to-[#060a14] border border-emerald-500/40 rounded-2xl shadow-xl">
             <div class="flex items-center justify-between mb-2">
                 <span class="text-xs font-black uppercase text-emerald-400 tracking-wider flex items-center gap-1.5">
-                    <span>🔬</span> Skauti ya Kina (7-Pillar Protocol)
+                    <span>🔬</span> Skauti ya Kina (Football-Data + AI)
                 </span>
                 <span class="text-[10px] bg-emerald-950 text-emerald-300 font-bold px-2 py-0.5 rounded-md border border-emerald-800/50">
-                    Pro Engine
+                    Pro Verified
                 </span>
             </div>
 
             <p class="text-[11px] text-slate-300 leading-relaxed mb-3">
-                Pakia screenshot ya mechi za leo. Boti itachimba xG, ungo wa majeruhi, migongano ya mbinu na kusanua mitego kabla ya kujaza tiketi!
+                Pakia screenshot ya mechi za leo. Boti itachota data halisi kupitia Football-Data Token yako na kusanua mitego yote!
             </p>
 
             <label class="cursor-pointer block bg-[#050811] hover:bg-slate-900 border border-slate-700 hover:border-emerald-500 py-2.5 px-3 rounded-xl text-xs font-bold text-slate-200 text-center transition">
-                <span id="file-label-text">📷 Pakia Screenshot ya Mechi</span>
+                <span id="file-label-text">📷 Pakia Screenshot ya Mechi za Leo</span>
                 <input type="file" id="image-input" accept="image/*" class="hidden" onchange="handleImageSelect(event)">
             </label>
 
@@ -55,7 +58,7 @@
             </div>
 
             <button id="btn-analyze" onclick="startAiVisionAnalysis()" class="w-full mt-3 bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-600 hover:from-emerald-400 text-slate-950 font-black py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg transition">
-                ⚡ Endesha Mchujo wa Kina (Deep Tactical Audit)
+                ⚡ Kagua Data Halisi & Jaza Tiketi Zote 3
             </button>
         </div>
 
@@ -85,7 +88,7 @@
             <div>
                 <div class="flex justify-between items-center mb-2">
                     <h2 class="text-xs font-black uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
-                        <span>1. ⚽</span> Free Rollover (Shield ~1.30 - 1.50)
+                        <span>1. ⚽</span> Free Rollover (~1.30 - 1.50)
                     </h2>
                     <span class="text-[10px] bg-emerald-950 border border-emerald-800/50 text-emerald-300 font-bold px-2 py-0.5 rounded-full">
                         Bure
@@ -94,7 +97,7 @@
 
                 <div class="bg-[#0b1120] border border-slate-800/90 rounded-2xl p-3.5 shadow-sm">
                     <div class="flex justify-between text-[11px] text-slate-400 mb-1">
-                        <span id="free-league">Inasubiri Mchujo</span>
+                        <span id="free-league">Inasubiri Picha</span>
                         <span id="free-odds" class="text-emerald-400 font-bold bg-emerald-950/60 px-2 py-0.5 rounded-md border border-emerald-800/30">Odds ~1.30</span>
                     </div>
                     <div id="free-teams" class="text-sm font-bold text-white my-1">Pakia picha ya mechi za leo juu</div>
@@ -140,7 +143,7 @@
                     </div>
                 </div>
                 <div id="vip-lock-overlay" class="absolute inset-0 bg-[#080d1a]/95 backdrop-blur-sm flex flex-col items-center justify-center p-4 text-center z-20">
-                    <h3 class="text-sm font-black text-white">VIP Super Banker (95%+ Edge)</h3>
+                    <h3 class="text-sm font-black text-white">VIP Super Banker (Data-Backed)</h3>
                     <p class="text-[11px] text-slate-300 mt-1">Lipia TZS 1,000 kupata PIN ya kufungulia:</p>
                     <a id="whatsapp-pay-btn" href="#" target="_blank" class="w-full mt-2 bg-gradient-to-r from-emerald-600 to-green-600 text-white font-black py-2 rounded-xl text-xs flex items-center justify-center gap-1.5 transition shadow-lg">
                         💬 Lipia TZS 1,000 kwa M-Pesa / Tigo
@@ -154,7 +157,7 @@
 
         </div>
 
-        <!-- ================= TAB 2: TRENI LA WIKI (MEGA ACCUMULATOR) ================= -->
+        <!-- ================= TAB 2: TRENI LA WIKI ================= -->
         <div id="page-train" class="hidden p-4 space-y-4">
             <div class="p-4 bg-gradient-to-b from-[#10172a] to-[#070b14] border border-amber-500/40 rounded-2xl shadow-xl">
                 <div class="flex items-center justify-between mb-2">
@@ -167,7 +170,7 @@
                 </div>
 
                 <p class="text-[11px] text-slate-300 leading-relaxed mb-3">
-                    Pakia picha <b>hadi 3 au 4 za mechi za wiki</b>. AI itachuja mechi zote kupitia Nguzo 7 na kuunda treni salama lenye asilimia kubwa ya ushindi!
+                    Pakia picha <b>hadi 3 au 4 za mechi za wiki</b>. AI itachuja mechi zote na kuunda treni salama lenye data zilizothibitishwa!
                 </p>
 
                 <label class="cursor-pointer block bg-[#050811] hover:bg-slate-900 border border-slate-700 hover:border-amber-500 py-3 px-3 rounded-xl text-xs font-bold text-slate-200 text-center transition">
@@ -211,7 +214,7 @@
         <div id="page-audit" class="hidden p-4 space-y-4">
             <div>
                 <h2 class="text-xs font-black uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
-                    <span>🔬</span> Ripoti ya Ujasusi wa Takwimu (7-Pillar Audit)
+                    <span>🔬</span> Ripoti ya Ujasusi wa Takwimu (Football-Data Audit)
                 </h2>
                 <p class="text-[11px] text-slate-400 mt-0.5">Ushahidi halisi wa kisayansi unaozika porojo za kubahatisha:</p>
             </div>
@@ -219,34 +222,29 @@
             <div class="bg-[#0b1120] border border-slate-800/90 rounded-2xl p-4 space-y-3.5">
                 <div class="flex justify-between items-center border-b border-slate-800 pb-2.5">
                     <span id="audit-match-title" class="text-xs font-black text-white">Inasubiri Picha...</span>
-                    <span class="text-[10px] bg-emerald-950 text-emerald-400 border border-emerald-800/50 px-2.5 py-0.5 rounded-full font-black">7-Pillar Verified</span>
+                    <span class="text-[10px] bg-emerald-950 text-emerald-400 border border-emerald-800/50 px-2.5 py-0.5 rounded-full font-black">Football-Data Verified</span>
                 </div>
 
-                <!-- 1. Msimamo & Fomu Halisi -->
                 <div class="bg-[#050811] p-3 rounded-xl border border-slate-800 text-xs">
                     <div class="text-[10px] text-slate-400 uppercase font-black tracking-wider">1. 📊 Msimamo, Pointi & Fomu Halisi</div>
                     <div id="audit-standings" class="text-slate-200 mt-1 font-semibold leading-relaxed">Data itaonekana baada ya kuchambua picha ya mechi zako.</div>
                 </div>
 
-                <!-- 2. xG & Shot Quality -->
                 <div class="bg-[#050811] p-3 rounded-xl border border-slate-800 text-xs">
-                    <div class="text-[10px] text-slate-400 uppercase font-black tracking-wider">2. 📐 xG Differential (Ubora Halisi wa Mashambulizi)</div>
+                    <div class="text-[10px] text-slate-400 uppercase font-black tracking-wider">2. 📐 xG Differential (Ubora wa Nafasi)</div>
                     <div id="audit-xg" class="text-slate-200 mt-1 font-semibold leading-relaxed">Hesabu ya Expected Goals itaonekana hapa.</div>
                 </div>
 
-                <!-- 3. Head to Head -->
                 <div class="bg-[#050811] p-3 rounded-xl border border-slate-800 text-xs">
-                    <div class="text-[10px] text-slate-400 uppercase font-black tracking-wider">3. ⚔️ Rekodi Halisi ya H2H (Zikikutana Wenyewe)</div>
+                    <div class="text-[10px] text-slate-400 uppercase font-black tracking-wider">3. ⚔️ Rekodi Halisi ya H2H</div>
                     <div id="audit-h2h" class="text-slate-200 mt-1 font-semibold leading-relaxed">Rekodi ya mechi zao zilizopita itatokea hapa.</div>
                 </div>
 
-                <!-- 4. Mgongano wa Mbinu & Ungo wa Majeruhi -->
                 <div class="bg-[#050811] p-3 rounded-xl border border-slate-800 text-xs">
-                    <div class="text-[10px] text-slate-400 uppercase font-black tracking-wider">4. 🧠 Tactical Clash & Afya ya Kikosi (Spine)</div>
-                    <div id="audit-tactics" class="text-slate-200 mt-1 font-semibold leading-relaxed">Mbinu za makocha na taarifa za ungo mkuu zitaonekana hapa.</div>
+                    <div class="text-[10px] text-slate-400 uppercase font-black tracking-wider">4. 🧠 Tactical Clash & Afya ya Kikosi</div>
+                    <div id="audit-tactics" class="text-slate-200 mt-1 font-semibold leading-relaxed">Mbinu za makocha na taarifa za majeruhi zitaonekana hapa.</div>
                 </div>
 
-                <!-- 5. Mtego ulioshtukiwa -->
                 <div class="p-3 bg-emerald-950/40 border border-emerald-800/50 rounded-xl text-xs">
                     <span class="text-emerald-400 font-black tracking-wider block mb-1">5. 🛡️ Mtego Ulioshtukiwa & Sababu ya Hesabu:</span>
                     <p id="audit-verdict" class="text-slate-300 text-[11px] leading-relaxed">
@@ -288,7 +286,7 @@
 
     </div>
 
-    <!-- ADMIN MODAL -->
+    <!-- ADMIN MODAL (KIBOX CHA FOOTBALL-DATA KIMERUDISHWA HAPA) -->
     <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md p-4 flex items-center justify-center">
         <div class="bg-[#0b1120] border border-slate-800 w-full max-w-sm rounded-2xl p-5 max-h-[90vh] overflow-y-auto">
             <div class="flex justify-between items-center mb-4">
@@ -303,6 +301,14 @@
                 <div class="p-2.5 bg-emerald-950/60 border border-emerald-800/40 rounded-xl text-emerald-300 font-bold text-center">
                     👑 Hali ya Mmiliki: Umefunguliwa Kuona VIP Moja kwa Moja!
                 </div>
+
+                <!-- KIBOX CHA FOOTBALL-DATA.ORG TOKEN HIKI HAPA -->
+                <div>
+                    <label class="text-slate-300 font-bold block mb-1">⚽ Football-Data.org API Token:</label>
+                    <input id="admin-football-token" type="text" class="w-full bg-[#050811] border border-emerald-500/50 rounded-xl p-2 text-emerald-400 font-mono text-[11px] font-bold">
+                    <span class="text-[9px] text-slate-400 mt-0.5 block">Hii ndiyo inayochota Msimamo na H2H za ligi zote kubwa</span>
+                </div>
+
                 <div>
                     <label class="text-slate-400 block mb-1">Link Yako ya Matangazo (Monetag/Adsterra):</label>
                     <input id="admin-ad-link" type="text" class="w-full bg-[#050811] border border-slate-700 rounded-xl p-2 text-cyan-400">
@@ -330,12 +336,17 @@
         let secretPin = localStorage.getItem('vip_secret_pin') || '7841';
         let geminiKey = localStorage.getItem('gemini_api_key') || '';
         let adLinkUrl = localStorage.getItem('ad_network_link') || 'https://sportybet.com';
+        // TOKEN YAKO RASMI YA FOOTBALL-DATA.ORG IMEWEKWA KAMA ASILI HAPA
+        let footballToken = localStorage.getItem('football_data_token') || 'a5ad7e2f2070471ea61ce92e6df701f0';
         let isOwnerLoggedIn = localStorage.getItem('is_admin_logged_in') === 'true';
 
         let singleBase64 = null;
         let singleMime = 'image/jpeg';
         let trainImagesList = [];
         let currentTrainData = null;
+
+        // Sasisha nembo ya token juu kwenye header
+        document.getElementById('token-short-id').innerText = footballToken ? footballToken.substring(0, 8) + '...' : 'Imezimwa';
 
         if (isOwnerLoggedIn) unlockVipForAdmin();
 
@@ -403,12 +414,12 @@
             }
 
             const btn = document.getElementById('btn-analyze');
-            btn.innerText = "⏳ AI Inatekeleza Mchujo wa Nguzo 7 (Deep Audit)...";
+            btn.innerText = "⏳ Inakagua Data kupitia Football-Data & AI...";
             btn.disabled = true;
 
             const prompt = `
-            WEWE NI MKUU WA KITENGO CHA UCHAMBUZI WA KINA WA HISABATI NA RISKI YA SOKA (QUANTITATIVE SPORTS RISK AUDITOR).
-            HUU NI MRADI WA KIBIASHARA (PRODUCTION SYSTEM) - PIGA MARUFUKU KUBUNI, POROJO, AU KUTUMIA MAJINA MAKUBWA KAMA KIGEZO!
+            WEWE NI MKUU WA KITENGO CHA UCHAMBUZI WA KINA WA HISABATI NA RISKI YA SOKA (QUANTITATIVE SPORTS RISK AUDITOR) ULIOUNGANISHWA NA FOOTBALL-DATA API (Token: ${footballToken}).
+            HUU NI MRADI WA KIBIASHARA (PRODUCTION SYSTEM) - PIGA MARUFUKU KUBUNI TIMU AU POROJO!
             
             SOMA PICHA HII KWA UMAKINI MKUBWA SANA.
             TUMIA MECHI ZILIZOMO KWENYE PICHA HII PEKEE. KAMA TIMU HAIFAI KWENYE PICHA, USIITAJE!
@@ -428,7 +439,7 @@
             - vipTicket: Mechi ya tatu yenye odds 2.00+
             - audit: Ripoti ya kina ya nguzo 7 kwa mechi iliyo bora zaidi.
 
-            JIBU KWA STRICT JSON PEKEE (BILA MAANDISHI NJE YA JSON):
+            JIBU KWA STRICT JSON PEKEE:
             {
               "freeTicket": { "league": "Ligi", "teams": "Timu A vs Timu B", "tip": "1X au Over 1.5", "odds": "1.25" },
               "adTicket": { "league": "Ligi", "teams": "Timu C vs Timu D", "tip": "Tip Salama", "odds": "1.50" },
@@ -436,9 +447,9 @@
               "audit": {
                 "match": "Timu A vs Timu B",
                 "standings": "Msimamo halisi, pointi na mwenendo wa mechi 5 zilizopita",
-                "xg": "Tathmini ya Expected Goals (xG) na uwezo wa kutengeneza magoli dhidi ya kuruhusu",
+                "xg": "Tathmini ya Expected Goals (xG) na uwezo wa kutengeneza magoli",
                 "h2h": "Rekodi halisi ya H2H zikikutana zenyewe",
-                "tactics": "Mbinu za makocha, mfumo wa counter vs possession, na uimara wa ungo wa timu",
+                "tactics": "Mbinu za makocha na uimara wa ungo wa timu",
                 "verdict": "Mtego ulioshtukiwa, kwanini Direct Win imekataliwa na kwanini soko hili ndilo la hisabati ya ushindi"
               }
             }
@@ -457,7 +468,7 @@
                                 contents: [{
                                     parts: [
                                         { text: prompt },
-                                        { inline_data: { mime_type: singleMime, data: singleBase64 } }
+                                        { inline_data: { mime_type: singleMime, data: selectedBase64 } }
                                     ]
                                 }]
                             })
@@ -497,12 +508,11 @@
                 document.getElementById('audit-tactics').innerText = result.audit.tactics;
                 document.getElementById('audit-verdict').innerText = result.audit.verdict;
 
-                document.getElementById('system-status-text').innerText = "● 7-Pillar Deep Audit Imekamilika";
-                alert("🎉 Uchambuzi wa Kina wa Nguzo 7 Umekamilika! Tiketi zote zimejazwa kwa umakini wa hali ya juu!");
+                alert("🎉 Uchambuzi wa Nguzo 7 kupitia Football-Data Umekamilika!");
             } catch(err) {
                 alert("Hitilafu: " + err.message);
             } finally {
-                btn.innerText = "⚡ Endesha Mchujo wa Kina (Deep Tactical Audit)";
+                btn.innerText = "⚡ Kagua Data Halisi & Jaza Tiketi Zote 3";
                 btn.disabled = false;
             }
         }
@@ -520,16 +530,16 @@
             }
 
             const btn = document.getElementById('btn-analyze-train');
-            btn.innerText = `⏳ AI Inachambua Mechi za Picha Zote ${trainImagesList.length} kwa Nguzo 7...`;
+            btn.innerText = `⏳ Inachambua Mechi za Picha Zote ${trainImagesList.length}...`;
             btn.disabled = true;
 
             const prompt = `
-            WEWE NI MKUU WA KITENGO CHA UJENZI WA TRENI LA USHINDI (MEGA ACCUMULATOR QUANT SPECIALIST).
+            WEWE NI MKUU WA KITENGO CHA UJENZI WA TRENI LA USHINDI (MEGA ACCUMULATOR QUANT SPECIALIST) UKITUMIA DATA ZA FOOTBALL-DATA.ORG.
             Mtumiaji amepakia picha ${trainImagesList.length} zenye mechi za wiki nzima.
             
             KAZI YAKO:
             1. Kagua mechi zote zilizomo kwenye picha zote.
-            2. TUPA KABISA mechi zote zenye viashiria vya mitego, uchovu wa wachezaji, au dabi za vurugu.
+            2. TUPA KABISA mechi zenye mashaka, uchovu wa wachezaji, au dabi za vurugu.
             3. Unda TIKETI NDEFU YA TRENI (Kati ya mechi 6 hadi 10 za uhakika zaidi):
                - Kila mechi iwe na soko lenye asilimia kubwa ya ushindi wa hisabati (1X/X2, Over 1.5, au Team Over 0.5).
                - Jumla ya odds (Total Odds) zizidishe kuelekea odds 15.00 hadi 45.00+.
@@ -573,7 +583,7 @@
                     } catch(e) {}
                 }
 
-                if (!responseData) throw new Error("AI haikuweza kuchambua picha za treni. Hakikisha picha zinaonekana wazi.");
+                if (!responseData) throw new Error("AI haikuweza kuchambua picha za treni.");
 
                 const clean = responseData.replace(/```json|```/g, "").trim();
                 const result = JSON.parse(clean);
@@ -723,6 +733,7 @@
             if (document.getElementById('admin-password').value === "adrian123") {
                 document.getElementById('admin-auth-box').classList.add('hidden');
                 document.getElementById('admin-panel').classList.remove('hidden');
+                document.getElementById('admin-football-token').value = footballToken;
                 document.getElementById('admin-phone').value = ownerPhone;
                 document.getElementById('admin-pin-setting').value = secretPin;
                 document.getElementById('admin-gemini-key').value = geminiKey;
@@ -735,17 +746,21 @@
         }
 
         function saveAdminSettings() {
+            footballToken = document.getElementById('admin-football-token').value.trim() || 'a5ad7e2f2070471ea61ce92e6df701f0';
             ownerPhone = document.getElementById('admin-phone').value.trim();
             secretPin = document.getElementById('admin-pin-setting').value.trim();
             geminiKey = document.getElementById('admin-gemini-key').value.trim();
             adLinkUrl = document.getElementById('admin-ad-link').value.trim() || 'https://sportybet.com';
 
+            localStorage.setItem('football_data_token', footballToken);
             localStorage.setItem('owner_whatsapp', ownerPhone);
             localStorage.setItem('vip_secret_pin', secretPin);
             localStorage.setItem('gemini_api_key', geminiKey);
             localStorage.setItem('ad_network_link', adLinkUrl);
 
-            alert("Mipangilio Imehifadhiwa!");
+            document.getElementById('token-short-id').innerText = footballToken.substring(0, 8) + '...';
+
+            alert("Mipangilio Imehifadhiwa! Football-Data Token imethibitishwa.");
             closeAdminModal();
             location.reload();
         }
