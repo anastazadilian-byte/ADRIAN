@@ -24,39 +24,39 @@
                 </div>
                 <p class="text-[10px] text-slate-400 font-medium">3-Tier Picks • Match Intel • LiveScore</p>
             </div>
-            <button onclick="openAdminModal()" class="text-xs bg-[#0e1628] border border-slate-800 text-slate-200 px-3 py-1.5 rounded-xl hover:border-emerald-500/50 font-bold">
+            <button type="button" onclick="openAdminModal()" class="text-xs bg-[#0e1628] border border-slate-800 text-slate-200 px-3 py-1.5 rounded-xl hover:border-emerald-500/50 font-bold">
                 ⚙️ Admin
             </button>
         </header>
 
         <!-- Date Strip -->
         <div class="px-4 pt-3 pb-1 grid grid-cols-3 gap-2">
-            <button id="date-01" onclick="selectDate('01', this)" class="date-btn bg-[#0e1628] border border-slate-800 rounded-xl py-2 text-center">
+            <button type="button" id="date-01" onclick="selectDate('01', this)" class="date-btn bg-[#0e1628] border border-slate-800 rounded-xl py-2 text-center">
                 <div class="text-[10px] font-bold text-slate-400">TUE</div>
                 <div class="text-xs font-black text-white">01 Dec</div>
             </button>
-            <button id="date-02" onclick="selectDate('02', this)" class="date-btn bg-[#0e1628] border border-slate-800 rounded-xl py-2 text-center">
+            <button type="button" id="date-02" onclick="selectDate('02', this)" class="date-btn bg-[#0e1628] border border-slate-800 rounded-xl py-2 text-center">
                 <div class="text-[10px] font-bold text-slate-400">WED</div>
                 <div class="text-xs font-black text-white">02 Dec</div>
             </button>
-            <button id="date-03" onclick="selectDate('03', this)" class="date-btn bg-emerald-950/60 border border-emerald-500/60 rounded-xl py-2 text-center">
+            <button type="button" id="date-03" onclick="selectDate('03', this)" class="date-btn bg-emerald-950/60 border border-emerald-500/60 rounded-xl py-2 text-center">
                 <div class="text-[10px] font-black text-emerald-400">TODAY</div>
                 <div class="text-xs font-black text-white">03 Dec</div>
             </button>
         </div>
 
-        <!-- 3 TICKETS BUTTONS (JUU KABISA) -->
+        <!-- 3 TICKETS BUTTONS -->
         <div class="px-4 pt-2.5">
             <div class="bg-[#0e1628] border border-slate-800 rounded-2xl p-2 grid grid-cols-3 gap-2">
-                <button id="btn-ticket-free" onclick="showCenterTicket('free')" class="bg-emerald-950/80 border border-emerald-500 text-emerald-300 rounded-xl py-2 px-2 text-center transition">
+                <button type="button" id="btn-ticket-free" onclick="showCenterTicket('free')" class="bg-emerald-950/80 border border-emerald-500 text-emerald-300 rounded-xl py-2 px-2 text-center transition">
                     <div class="text-[11px] font-black">⚽ Ticket 1</div>
                     <div class="text-[10px] text-emerald-400 font-bold">FREE</div>
                 </button>
-                <button id="btn-ticket-ad" onclick="showCenterTicket('ad')" class="bg-[#070b14] border border-slate-800 text-sky-300 rounded-xl py-2 px-2 text-center transition">
+                <button type="button" id="btn-ticket-ad" onclick="showCenterTicket('ad')" class="bg-[#070b14] border border-slate-800 text-sky-300 rounded-xl py-2 px-2 text-center transition">
                     <div class="text-[11px] font-black">📺 Ticket 2</div>
                     <div class="text-[10px] text-sky-400 font-bold">3 ADS</div>
                 </button>
-                <button id="btn-ticket-vip" onclick="showCenterTicket('vip')" class="bg-[#070b14] border border-slate-800 text-amber-300 rounded-xl py-2 px-2 text-center transition">
+                <button type="button" id="btn-ticket-vip" onclick="showCenterTicket('vip')" class="bg-[#070b14] border border-slate-800 text-amber-300 rounded-xl py-2 px-2 text-center transition">
                     <div class="text-[11px] font-black">👑 Ticket 3</div>
                     <div class="text-[10px] text-amber-400 font-bold">VIP</div>
                 </button>
@@ -69,12 +69,12 @@
                 <span class="text-[10px] font-black uppercase text-emerald-400 tracking-wider">🎁 100% BONUS</span>
                 <p class="text-xs font-bold text-white mt-0.5">Register Now and Get a Bonus!</p>
             </div>
-            <a href="https://sportybet.com" target="_blank" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black px-3 py-1.5 rounded-xl text-xs transition">
+            <a href="https://sportybet.com" target="_blank" rel="noopener noreferrer" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black px-3 py-1.5 rounded-xl text-xs transition">
                 Get Bonus
             </a>
         </div>
 
-        <!-- KATIKATI YA SCREEN: SEHEMU INAYOTOKEA KWA TICKET ULIYOGUSA -->
+        <!-- KATIKATI YA SCREEN -->
         <div id="section-picks" class="px-4 pt-4">
             <div id="center-ticket-stage" class="space-y-3"></div>
         </div>
@@ -84,7 +84,7 @@
             <div class="p-3.5 rounded-2xl bg-[#0e1628] border border-emerald-500/30 space-y-2.5">
                 <div class="flex justify-between items-center">
                     <span class="text-xs font-black text-emerald-400">🏆 Best of Day (No Clash)</span>
-                    <button onclick="filterBestOfDayNoClash()" class="text-[10px] bg-emerald-500 text-slate-950 font-black px-2.5 py-1 rounded-lg">
+                    <button type="button" onclick="filterBestOfDayNoClash()" class="text-[10px] bg-emerald-500 text-slate-950 font-black px-2.5 py-1 rounded-lg">
                         Filter No Clash
                     </button>
                 </div>
@@ -97,7 +97,7 @@
             <div class="space-y-2.5">
                 <div class="flex justify-between items-center">
                     <h2 class="text-xs font-black uppercase tracking-wider text-emerald-400">📡 LiveScore</h2>
-                    <button onclick="renderLiveScore()" class="text-[11px] bg-[#0e1628] border border-slate-700 text-slate-200 px-2.5 py-1 rounded-lg font-bold">
+                    <button type="button" onclick="renderLiveScore()" class="text-[11px] bg-[#0e1628] border border-slate-700 text-slate-200 px-2.5 py-1 rounded-lg font-bold">
                         🔄 Refresh
                     </button>
                 </div>
@@ -117,16 +117,16 @@
 
         <!-- Bottom Navigation -->
         <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-[#0a101f]/95 backdrop-blur-md border-t border-slate-800 px-2 py-2 grid grid-cols-4 gap-1 text-center">
-            <button id="nav-picks" onclick="switchMainNav('picks')" class="py-1.5 rounded-xl text-[10px] font-black text-emerald-400 bg-emerald-950/50">
+            <button type="button" id="nav-picks" onclick="switchMainNav('picks')" class="py-1.5 rounded-xl text-[10px] font-black text-emerald-400 bg-emerald-950/50">
                 ⚽ PICKS
             </button>
-            <button id="nav-live" onclick="switchMainNav('live')" class="py-1.5 rounded-xl text-[10px] font-bold text-slate-400">
+            <button type="button" id="nav-live" onclick="switchMainNav('live')" class="py-1.5 rounded-xl text-[10px] font-bold text-slate-400">
                 📡 LIVE
             </button>
-            <button id="nav-vip" onclick="switchMainNav('vip')" class="py-1.5 rounded-xl text-[10px] font-bold text-slate-400">
+            <button type="button" id="nav-vip" onclick="switchMainNav('vip')" class="py-1.5 rounded-xl text-[10px] font-bold text-slate-400">
                 👑 VIP
             </button>
-            <button id="nav-robot" onclick="switchMainNav('robot')" class="py-1.5 rounded-xl text-[10px] font-bold text-slate-400">
+            <button type="button" id="nav-robot" onclick="switchMainNav('robot')" class="py-1.5 rounded-xl text-[10px] font-bold text-slate-400">
                 🤖 ROBOT
             </button>
         </nav>
@@ -141,10 +141,10 @@
                     <span id="intel-league" class="text-[10px] font-bold uppercase text-emerald-400"></span>
                     <h3 id="intel-teams" class="font-black text-white text-sm mt-0.5"></h3>
                 </div>
-                <button onclick="closeIntelModal()" class="text-slate-400 text-sm font-bold">✕</button>
+                <button type="button" onclick="closeIntelModal()" class="text-slate-400 text-sm font-bold">✕</button>
             </div>
             <div id="intel-body" class="space-y-2 text-xs text-slate-300"></div>
-            <button onclick="closeIntelModal()" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-2 rounded-xl text-xs">
+            <button type="button" onclick="closeIntelModal()" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-2 rounded-xl text-xs">
                 Close
             </button>
         </div>
@@ -155,7 +155,7 @@
         <div class="bg-[#0e1628] border border-sky-500/40 w-full max-w-sm rounded-2xl p-5 text-center space-y-4">
             <div class="flex justify-between items-center text-xs">
                 <span id="ad-step-label" class="font-black text-sky-400">Ad 1 of 3</span>
-                <button onclick="cancelAdFlow()" class="text-slate-400 font-bold">✕</button>
+                <button type="button" onclick="cancelAdFlow()" class="text-slate-400 font-bold">✕</button>
             </div>
             <div class="p-4 rounded-xl bg-[#070b14] border border-slate-800 space-y-2">
                 <p class="text-xs font-bold text-amber-400">📢 Ad Slot</p>
@@ -164,7 +164,7 @@
                     Wait: <span id="ad-timer">4</span>s
                 </div>
             </div>
-            <button id="ad-next-btn" disabled onclick="advanceAdStep()" class="w-full bg-slate-800 text-slate-500 font-black py-2.5 rounded-xl text-xs">
+            <button type="button" id="ad-next-btn" disabled onclick="advanceAdStep()" class="w-full bg-slate-800 text-slate-500 font-black py-2.5 rounded-xl text-xs">
                 Wait...
             </button>
         </div>
@@ -175,12 +175,12 @@
         <div class="bg-[#0e1628] border border-slate-800 w-full max-w-sm rounded-2xl p-5 max-h-[90vh] overflow-y-auto">
             <div class="flex justify-between items-center mb-4">
                 <h3 class="font-bold text-white text-sm">⚙️ Admin Panel</h3>
-                <button onclick="closeAdminModal()" class="text-slate-400 text-sm font-bold">✕</button>
+                <button type="button" onclick="closeAdminModal()" class="text-slate-400 text-sm font-bold">✕</button>
             </div>
 
             <div id="admin-auth-box" class="space-y-3">
                 <input id="admin-password" type="password" placeholder="Admin password..." class="w-full bg-[#060a12] border border-slate-700 rounded-xl p-2.5 text-xs text-white">
-                <button onclick="loginAdmin()" class="w-full bg-emerald-500 text-slate-950 font-bold py-2 rounded-xl text-xs">
+                <button type="button" onclick="loginAdmin()" class="w-full bg-emerald-500 text-slate-950 font-bold py-2 rounded-xl text-xs">
                     Login
                 </button>
             </div>
@@ -202,7 +202,7 @@
                         <label class="text-slate-400 block mb-1">Today's PIN:</label>
                         <input id="admin-pin-setting" type="text" class="w-full bg-[#060a12] border border-slate-700 rounded-xl p-2 text-emerald-400 font-bold">
                     </div>
-                    <button onclick="saveAdminSettings()" class="w-full bg-emerald-500 text-slate-950 font-black py-2 rounded-xl">
+                    <button type="button" onclick="saveAdminSettings()" class="w-full bg-emerald-500 text-slate-950 font-black py-2 rounded-xl">
                         Save Settings
                     </button>
                 </div>
@@ -218,7 +218,7 @@
                     <input id="new-match-teams" type="text" placeholder="Team A vs Team B" class="w-full bg-[#060a12] border border-slate-700 rounded-xl p-2 text-white">
                     <input id="new-match-tip" type="text" placeholder="Pick / Tip" class="w-full bg-[#060a12] border border-slate-700 rounded-xl p-2 text-white">
                     <input id="new-match-odds" type="text" placeholder="Odds (e.g. 1.25)" class="w-full bg-[#060a12] border border-slate-700 rounded-xl p-2 text-white">
-                    <button onclick="addMatchToTier()" class="w-full bg-amber-500 text-slate-950 font-black py-2 rounded-xl">
+                    <button type="button" onclick="addMatchToTier()" class="w-full bg-amber-500 text-slate-950 font-black py-2 rounded-xl">
                         Add Match
                     </button>
                 </div>
@@ -298,7 +298,44 @@
             { league: "Champions League", time: "FT", home: "Real Madrid", away: "AC Milan", score: "2 - 0", status: "FT" }
         ];
 
-        function pickCardHtml(m, isVip = false) {
+        function pickCardHtml(m, isVip) {
             const safeData = encodeURIComponent(JSON.stringify(m));
-            const oddsColor = isVip ? 'text-amber-400 border-amber-500/30 bg-amber-950/30' : 'text-emerald
-        
+            const oddsColor = isVip
+                ? 'text-amber-400 border-amber-500/30 bg-amber-950/30'
+                : 'text-emerald-400 border-emerald-500/30 bg-emerald-950/30';
+            return (
+                '<div class="bg-[#0e1628] border border-slate-800 rounded-2xl p-3.5 space-y-2.5">' +
+                    '<div class="flex justify-between items-center text-[11px] text-slate-400">' +
+                        '<span class="font-bold text-slate-300">' + m.league + '</span>' +
+                        '<div class="flex items-center gap-1.5">' +
+                            '<span>' + (m.time || '15:00') + '</span>' +
+                            '<span class="bg-slate-900 border border-slate-700 text-slate-200 font-bold px-2 py-0.5 rounded-md text-[10px]">' + (m.status || 'OPEN') + '</span>' +
+                            '<button type="button" onclick="openIntelModal(\'' + safeData + '\')" class="bg-slate-800 hover:bg-slate-700 text-white px-2 py-0.5 rounded-md text-[10px] font-bold">Intel</button>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="text-sm font-extrabold text-white">' + m.teams + '</div>' +
+                    '<div class="flex items-center justify-between gap-2 pt-1">' +
+                        '<div class="flex-1 bg-[#060a12] border border-slate-800 rounded-xl px-3 py-2 text-xs">' +
+                            '<span class="text-slate-400 font-semibold">Pick:</span>' +
+                            '<span class="font-black text-white ml-1">' + m.tip + '</span>' +
+                        '</div>' +
+                        '<div class="border ' + oddsColor + ' rounded-xl px-3 py-2 text-xs font-black">' + m.odds + '</div>' +
+                    '</div>' +
+                '</div>'
+            );
+        }
+
+        function updateTicketButtonsUI() {
+            document.getElementById('btn-ticket-free').className =
+                activeTicket === 'free'
+                    ? "bg-emerald-950/80 border border-emerald-500 text-emerald-300 rounded-xl py-2 px-2 text-center transition"
+                    : "bg-[#070b14] border border-slate-800 text-emerald-300/70 rounded-xl py-2 px-2 text-center transition";
+
+            document.getElementById('btn-ticket-ad').className =
+                activeTicket === 'ad'
+                    ? "bg-sky-950/80 border border-sky-500 text-sky-300 rounded-xl py-2 px-2 text-center transition"
+                    : "bg-[#070b14] border border-slate-800 text-sky-300/70 rounded-xl py-2 px-2 text-center transition";
+
+            document.getElementById('btn-ticket-vip').className =
+                activeTicket === 'vip'
+                    ? "bg-amber-950/80 border border-amber-5
