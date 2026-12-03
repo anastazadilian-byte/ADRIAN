@@ -8,7 +8,6 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        html { scroll-behavior: smooth; }
         body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #070b14; color: #f8fafc; }
     </style>
 </head>
@@ -46,18 +45,18 @@
             </button>
         </div>
 
-        <!-- 3 TICKETS QUICK JUMP BAR (JUU KABISA) -->
+        <!-- 3 TICKETS BUTTONS (JUU KABISA) -->
         <div class="px-4 pt-2.5">
             <div class="bg-[#0e1628] border border-slate-800 rounded-2xl p-2 grid grid-cols-3 gap-2">
-                <button onclick="goToTicket('free')" class="bg-emerald-950/70 hover:bg-emerald-900/70 border border-emerald-500/40 text-emerald-300 rounded-xl py-2 px-2 text-center transition">
+                <button id="btn-ticket-free" onclick="showCenterTicket('free')" class="bg-emerald-950/80 border border-emerald-500 text-emerald-300 rounded-xl py-2 px-2 text-center transition">
                     <div class="text-[11px] font-black">⚽ Ticket 1</div>
                     <div class="text-[10px] text-emerald-400 font-bold">FREE</div>
                 </button>
-                <button onclick="goToTicket('ad')" class="bg-sky-950/70 hover:bg-sky-900/70 border border-sky-500/40 text-sky-300 rounded-xl py-2 px-2 text-center transition">
+                <button id="btn-ticket-ad" onclick="showCenterTicket('ad')" class="bg-[#070b14] border border-slate-800 text-sky-300 rounded-xl py-2 px-2 text-center transition">
                     <div class="text-[11px] font-black">📺 Ticket 2</div>
                     <div class="text-[10px] text-sky-400 font-bold">3 ADS</div>
                 </button>
-                <button onclick="goToTicket('vip')" class="bg-amber-950/70 hover:bg-amber-900/70 border border-amber-500/40 text-amber-300 rounded-xl py-2 px-2 text-center transition">
+                <button id="btn-ticket-vip" onclick="showCenterTicket('vip')" class="bg-[#070b14] border border-slate-800 text-amber-300 rounded-xl py-2 px-2 text-center transition">
                     <div class="text-[11px] font-black">👑 Ticket 3</div>
                     <div class="text-[10px] text-amber-400 font-bold">VIP</div>
                 </button>
@@ -75,66 +74,9 @@
             </a>
         </div>
 
-        <!-- TAB 1: 3 TICKETS -->
-        <div id="section-picks" class="px-4 pt-4 space-y-6">
-
-            <!-- 1. FREE -->
-            <div id="tier-free" class="scroll-mt-20">
-                <button onclick="goToTicket('free')" class="w-full flex justify-between items-center mb-2.5 text-left">
-                    <h2 class="text-xs font-black uppercase tracking-wider text-emerald-400">⚽ 1. FREE DAILY ROLLOVER</h2>
-                    <span class="text-[10px] bg-emerald-950 border border-emerald-800/50 text-emerald-300 font-bold px-2.5 py-0.5 rounded-full">
-                        Free For All
-                    </span>
-                </button>
-                <div id="free-matches-container" class="space-y-3"></div>
-            </div>
-
-            <!-- 2. FOG + 3 ADS -->
-            <div id="tier-ad" class="scroll-mt-20">
-                <button onclick="goToTicket('ad')" class="w-full flex justify-between items-center mb-2.5 text-left">
-                    <h2 class="text-xs font-black uppercase tracking-wider text-sky-400">📺 2. OPEN WITH 3 ADS</h2>
-                    <span id="ad-tier-badge" class="text-[10px] bg-sky-950 border border-sky-800/50 text-sky-300 font-bold px-2.5 py-0.5 rounded-full">
-                        Fog • Ads 0/3
-                    </span>
-                </button>
-                <div id="ad-matches-container" class="space-y-3"></div>
-            </div>
-
-            <!-- 3. VIP PAID (TZS 1,000 - 1,500) -->
-            <div id="tier-vip" class="scroll-mt-20">
-                <button onclick="goToTicket('vip')" class="w-full flex justify-between items-center mb-2.5 text-left">
-                    <h2 class="text-xs font-black uppercase tracking-wider text-amber-400">👑 3. VIP SUPER BANKER</h2>
-                    <span id="vip-status-badge" class="text-[10px] bg-amber-950 border border-amber-800/50 text-amber-300 font-bold px-2.5 py-0.5 rounded-full">
-                        Closed 🔒
-                    </span>
-                </button>
-
-                <div class="relative rounded-2xl overflow-hidden border border-amber-500/30 bg-[#0e1628] min-h-[260px] flex flex-col justify-center">
-                    <div id="vip-matches-list" class="p-3.5 space-y-3 filter blur-md select-none pointer-events-none opacity-35"></div>
-
-                    <div id="lock-overlay" class="relative z-10 p-5 text-center flex flex-col items-center justify-center bg-[#0a1020]/90">
-                        <div class="w-11 h-11 bg-amber-500/15 border border-amber-500/40 rounded-full flex items-center justify-center text-xl mb-2">
-                            🔒
-                        </div>
-                        <h3 class="text-sm font-black text-white">VIP Slip Closed</h3>
-                        <p id="vip-price-text" class="text-xs text-slate-300 mt-1 max-w-[260px] leading-relaxed">
-                            Open today's VIP Slip for only <b class="text-amber-400">TZS 1,000</b>!
-                        </p>
-
-                        <a id="whatsapp-pay-btn" href="#" target="_blank" class="w-full mt-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 transition">
-                            💬 Pay with M-Pesa / Tigo (WhatsApp)
-                        </a>
-
-                        <div class="mt-3 w-full pt-3 border-t border-slate-800 flex gap-2">
-                            <input id="vip-pin-input" type="password" placeholder="Enter PIN..." class="flex-1 bg-[#060a12] border border-slate-700 rounded-xl px-3 py-2 text-xs text-center font-bold tracking-widest text-white focus:outline-none focus:border-amber-400">
-                            <button onclick="unlockVip()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black px-4 py-2 rounded-xl text-xs transition">
-                                Open
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
+        <!-- KATIKATI YA SCREEN: SEHEMU INAYOTOKEA KWA TICKET ULIYOGUSA -->
+        <div id="section-picks" class="px-4 pt-4">
+            <div id="center-ticket-stage" class="space-y-3"></div>
         </div>
 
         <!-- TAB 2: LIVESCORE & BEST OF DAY -->
@@ -289,6 +231,8 @@
         let secretPin = localStorage.getItem('vip_secret_pin') || '7841';
         let vipPrice = localStorage.getItem('vip_price') || '1000';
         let adUnlocked = sessionStorage.getItem('ad_tier_unlocked') === 'true';
+        let vipUnlocked = sessionStorage.getItem('vip_tier_unlocked') === 'true';
+        let activeTicket = 'free';
         let adStep = 0;
         let adCountdownInterval = null;
 
@@ -340,4 +284,21 @@
                 odds: "1.55",
                 intel: {
                     form: "Sample data: scoring & conceding trend.",
-                
+                    schedule: "Sample data: rest days.",
+                    stakes: "Sample data: big-match intensity.",
+                    players: "Sample data: key attackers & midfielders.",
+                    standingsAndH2h: "Sample data: standings & H2H.",
+                    coach: "Sample data: tactical matchup."
+                }
+            }
+        ];
+
+        const liveMatches = [
+            { league: "Premier League", time: "67'", home: "Arsenal", away: "Chelsea", score: "2 - 1", status: "LIVE" },
+            { league: "Champions League", time: "FT", home: "Real Madrid", away: "AC Milan", score: "2 - 0", status: "FT" }
+        ];
+
+        function pickCardHtml(m, isVip = false) {
+            const safeData = encodeURIComponent(JSON.stringify(m));
+            const oddsColor = isVip ? 'text-amber-400 border-amber-500/30 bg-amber-950/30' : 'text-emerald
+        
