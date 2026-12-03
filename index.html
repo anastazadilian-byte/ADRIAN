@@ -4,47 +4,51 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#070b14">
-    <title>BetPro VIP Terminal • Daily Rollover & Intel</title>
+    <title>BetPro VIP Terminal • Picks, Intel & Live</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #070b14; color: #f8fafc; }
-        .tab-active { background-color: #10b981; color: #020617; }
     </style>
 </head>
 <body class="min-h-screen pb-24">
 
-    <!-- Container Kuu -->
-    <div class="max-w-md mx-auto border-x border-slate-900 min-h-screen bg-[#070b14] shadow-2xl">
-        
-        <!-- Header -->
-        <header class="sticky top-0 z-40 bg-[#0a101f]/95 backdrop-blur-md border-b border-slate-800/80 px-4 py-3.5 flex justify-between items-center">
+    <div class="max-w-md mx-auto border-x border-slate-900 min-h-screen bg-[#070b14] shadow-2xl relative">
+
+        <!-- Top Header -->
+        <header class="sticky top-0 z-40 bg-[#0a101f]/95 backdrop-blur-md border-b border-slate-800/80 px-4 py-3 flex justify-between items-center">
             <div>
                 <div class="flex items-center gap-2">
                     <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <h1 class="text-base font-black tracking-wider text-white">BETPRO VIP TERMINAL</h1>
+                    <h1 id="header-title" class="text-sm font-black tracking-wider text-white uppercase">PICKS • BETPRO VIP</h1>
                 </div>
-                <p class="text-[10px] text-slate-400 font-medium">3-Tier Tips • Match Intel • LiveScore</p>
+                <p class="text-[10px] text-slate-400 font-medium">3-Tier Picks • Match Intel • LiveScore</p>
             </div>
-            <button onclick="openAdminModal()" class="text-xs bg-slate-900 border border-slate-800 text-slate-300 px-2.5 py-1.5 rounded-lg hover:text-white font-bold">
+            <button onclick="openAdminModal()" class="text-xs bg-[#0e1628] border border-slate-800 text-slate-200 px-3 py-1.5 rounded-xl hover:border-emerald-500/50 font-bold">
                 ⚙️ Admin
             </button>
         </header>
 
-        <!-- Navigation Tabs -->
-        <div class="px-4 pt-3 flex gap-2">
-            <button id="tab-tips" onclick="switchTab('tips')" class="flex-1 py-2 rounded-xl text-xs font-black tab-active transition">
-                🎯 Tiketi 3
+        <!-- Date Strip (Kama kwenye picha ya 3) -->
+        <div class="px-4 pt-3 pb-1 grid grid-cols-3 gap-2">
+            <button id="date-01" onclick="selectDate('01', this)" class="date-btn bg-[#0e1628] border border-slate-800 rounded-xl py-2 text-center">
+                <div class="text-[10px] font-bold text-slate-400">TUE</div>
+                <div class="text-xs font-black text-white">01 Dec</div>
             </button>
-            <button id="tab-livescore" onclick="switchTab('livescore')" class="flex-1 py-2 rounded-xl text-xs font-black bg-slate-900 text-slate-300 border border-slate-800 transition">
-                📡 LiveScore & Best
+            <button id="date-02" onclick="selectDate('02', this)" class="date-btn bg-[#0e1628] border border-slate-800 rounded-xl py-2 text-center">
+                <div class="text-[10px] font-bold text-slate-400">WED</div>
+                <div class="text-xs font-black text-white">02 Dec</div>
+            </button>
+            <button id="date-03" onclick="selectDate('03', this)" class="date-btn bg-emerald-950/60 border border-emerald-500/60 rounded-xl py-2 text-center">
+                <div class="text-[10px] font-black text-emerald-400">TODAY</div>
+                <div class="text-xs font-black text-white">03 Dec</div>
             </button>
         </div>
 
         <!-- Bango la Bonasi -->
-        <div class="m-4 p-3 bg-gradient-to-r from-emerald-950/70 to-slate-900 border border-emerald-600/30 rounded-2xl flex items-center justify-between">
+        <div class="mx-4 mt-3 p-3 bg-gradient-to-r from-emerald-950/70 to-[#0e1628] border border-emerald-600/30 rounded-2xl flex items-center justify-between">
             <div>
-                <span class="text-[10px] font-black uppercase text-emerald-400 tracking-wider">🎁 Bonasi ya 100%</span>
+                <span class="text-[10px] font-black uppercase text-emerald-400 tracking-wider">🎁 100% Bonus</span>
                 <p class="text-xs font-bold text-white mt-0.5">Jisajili Sasa Upate Bonasi!</p>
             </div>
             <a href="https://sportybet.com" target="_blank" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black px-3 py-1.5 rounded-xl text-xs transition">
@@ -52,78 +56,73 @@
             </a>
         </div>
 
-        <!-- VIEW 1: TIKETI 3 -->
-        <div id="view-tips" class="px-4 space-y-6">
+        <!-- TAB 1: MADAJA 3 YA TIKETI -->
+        <div id="section-picks" class="px-4 pt-4 space-y-6">
 
-            <!-- DARAJA 1: FREE ROLLOVER -->
+            <!-- 1. FREE -->
             <div>
                 <div class="flex justify-between items-center mb-2.5">
-                    <h2 class="text-xs font-black uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
-                        <span>⚽</span> 1. Free Daily Rollover (~1.50)
-                    </h2>
-                    <span class="text-[10px] bg-emerald-950 border border-emerald-800/50 text-emerald-300 font-bold px-2 py-0.5 rounded-full">
-                        Bure Kwa Wote
+                    <h2 class="text-xs font-black uppercase tracking-wider text-emerald-400">⚽ 1. Free Daily Rollover</h2>
+                    <span class="text-[10px] bg-emerald-950 border border-emerald-800/50 text-emerald-300 font-bold px-2.5 py-0.5 rounded-full">
+                        Free For All
                     </span>
                 </div>
-                <div id="free-matches-container" class="space-y-2.5"></div>
+                <div id="free-matches-container" class="space-y-3"></div>
             </div>
 
-            <!-- DARAJA 2: UKUNGU + MATANGAZO 3 -->
+            <!-- 2. UKUNGU + MATANGAZO 3 -->
             <div>
                 <div class="flex justify-between items-center mb-2.5">
-                    <h2 class="text-xs font-black uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
-                        <span>📺</span> 2. Fungua Kwa Matangazo 3
-                    </h2>
-                    <span id="ad-tier-badge" class="text-[10px] bg-sky-950 border border-sky-800/50 text-sky-300 font-bold px-2 py-0.5 rounded-full">
+                    <h2 class="text-xs font-black uppercase tracking-wider text-sky-400">📺 2. Fungua Kwa Matangazo 3</h2>
+                    <span id="ad-tier-badge" class="text-[10px] bg-sky-950 border border-sky-800/50 text-sky-300 font-bold px-2.5 py-0.5 rounded-full">
                         Ukungu • Ads 0/3
                     </span>
                 </div>
-                <div id="ad-matches-container" class="space-y-2.5"></div>
+                <div id="ad-matches-container" class="space-y-3"></div>
             </div>
 
-            <!-- DARAJA 3: VIP YA KULIPIA (TZS 1,000 - 1,500) -->
-            <div class="relative">
+            <!-- 3. VIP YA KULIPIA (TZS 1,000 - 1,500) -->
+            <div>
                 <div class="flex justify-between items-center mb-2.5">
-                    <h2 class="text-xs font-black uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
-                        <span>👑</span> 3. VIP Super Banker (Odds 2.00+)
-                    </h2>
-                    <span id="vip-status-badge" class="text-[10px] bg-amber-950 border border-amber-800/50 text-amber-300 font-bold px-2 py-0.5 rounded-full">
-                        Imefungwa 🔒
+                    <h2 class="text-xs font-black uppercase tracking-wider text-amber-400">👑 3. VIP Super Banker</h2>
+                    <span id="vip-status-badge" class="text-[10px] bg-amber-950 border border-amber-800/50 text-amber-300 font-bold px-2.5 py-0.5 rounded-full">
+                        Closed 🔒
                     </span>
                 </div>
 
-                <div class="relative rounded-2xl overflow-hidden border border-amber-500/30 bg-[#0e1628] p-4">
-                    <div id="vip-matches-list" class="space-y-3 filter blur-md select-none pointer-events-none opacity-40 transition duration-500"></div>
+                <div class="relative rounded-2xl overflow-hidden border border-amber-500/30 bg-[#0e1628] min-h-[260px] flex flex-col justify-center">
+                    <!-- Mechi za VIP nyuma ya ukungu -->
+                    <div id="vip-matches-list" class="p-3.5 space-y-3 filter blur-md select-none pointer-events-none opacity-35"></div>
 
-                    <div id="lock-overlay" class="absolute inset-0 bg-[#0a1020]/92 backdrop-blur-sm flex flex-col items-center justify-center p-5 text-center z-20">
-                        <div class="w-12 h-12 bg-amber-500/10 border border-amber-500/30 rounded-full flex items-center justify-center text-2xl mb-2 shadow-lg">
+                    <!-- Box ya Kufungua VIP (Haitabanani kamwe) -->
+                    <div id="lock-overlay" class="relative z-10 p-5 text-center flex flex-col items-center justify-center bg-[#0a1020]/90">
+                        <div class="w-11 h-11 bg-amber-500/15 border border-amber-500/40 rounded-full flex items-center justify-center text-xl mb-2">
                             🔒
                         </div>
-                        <h3 class="text-base font-black text-white">VIP Slip Imefungwa</h3>
-                        <p id="vip-price-text" class="text-xs text-slate-300 mt-1 max-w-[270px] leading-relaxed">
-                            Pata uchambuzi na mechi za VIP kwa kulipia <b class="text-amber-400">TZS 1,000</b> tu leo!
+                        <h3 class="text-sm font-black text-white">VIP Slip Imefungwa</h3>
+                        <p id="vip-price-text" class="text-xs text-slate-300 mt-1 max-w-[260px] leading-relaxed">
+                            Fungua VIP Slip ya leo kwa <b class="text-amber-400">TZS 1,000</b> tu!
                         </p>
 
-                        <a id="whatsapp-pay-btn" href="#" target="_blank" class="w-full mt-3.5 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 text-white font-black py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg transition">
+                        <a id="whatsapp-pay-btn" href="#" target="_blank" class="w-full mt-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 transition">
                             💬 Lipia kwa M-Pesa / Tigo (WhatsApp)
                         </a>
 
-                        <div class="mt-3.5 w-full pt-3 border-t border-slate-800 flex gap-2">
-                            <input id="vip-pin-input" type="password" placeholder="Weka Nenosiri (PIN)..." class="flex-1 bg-[#060a12] border border-slate-700 rounded-xl px-3 py-2 text-xs text-center font-bold tracking-widest text-white focus:outline-none focus:border-amber-400">
+                        <div class="mt-3 w-full pt-3 border-t border-slate-800 flex gap-2">
+                            <input id="vip-pin-input" type="password" placeholder="Weka PIN..." class="flex-1 bg-[#060a12] border border-slate-700 rounded-xl px-3 py-2 text-xs text-center font-bold tracking-widest text-white focus:outline-none focus:border-amber-400">
                             <button onclick="unlockVip()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black px-4 py-2 rounded-xl text-xs transition">
-                                Fungua 🔓
+                                Fungua
                             </button>
                         </div>
-                        <span class="text-[10px] text-slate-500 mt-2">Ukishalipia utatumiwa PIN hii papo hapo</span>
                     </div>
                 </div>
             </div>
 
         </div>
 
-        <!-- VIEW 2: LIVESCORE & BEST OF DAY -->
-        <div id="view-livescore" class="hidden px-4 space-y-4">
-            <div class="p-3 rounded-2xl bg-[#0e1628] border border-emerald-500/30 space-y-2">
+        <!-- TAB 2: LIVESCORE & BEST OF DAY -->
+        <div id="section-live" class="hidden px-4 pt-4 space-y-4">
+            <div class="p-3.5 rounded-2xl bg-[#0e1628] border border-emerald-500/30 space-y-2.5">
                 <div class="flex justify-between items-center">
                     <span class="text-xs font-black text-emerald-400">🏆 Best of Day (No Clash)</span>
                     <button onclick="filterBestOfDayNoClash()" class="text-[10px] bg-emerald-500 text-slate-950 font-black px-2.5 py-1 rounded-lg">
@@ -131,23 +130,50 @@
                     </button>
                 </div>
                 <p class="text-[11px] text-slate-400">
-                    Huchagua mechi za siku zenye muda tofauti (≥ saa 2) ili uweze kuzifuatilia au kuzi-screenshot bila kugongana.
+                    Mechi zilizochujwa kwa muda unaopishana (≥ saa 2) ili usikimbizane na mechi zinazogongana.
                 </p>
-                <div id="best-of-day-list" class="space-y-1.5 text-xs"></div>
+                <div id="best-of-day-list" class="space-y-2 text-xs"></div>
             </div>
 
             <div class="space-y-2.5">
                 <div class="flex justify-between items-center">
-                    <h2 class="text-xs font-black uppercase tracking-wider text-emerald-400">
-                        📡 Matokeo ya Moja Kwa Moja (LiveScore)
-                    </h2>
-                    <button onclick="renderLiveScore()" class="text-[11px] bg-slate-900 border border-slate-700 text-slate-200 px-2.5 py-1 rounded-lg font-bold">
+                    <h2 class="text-xs font-black uppercase tracking-wider text-emerald-400">📡 LiveScore</h2>
+                    <button onclick="renderLiveScore()" class="text-[11px] bg-[#0e1628] border border-slate-700 text-slate-200 px-2.5 py-1 rounded-lg font-bold">
                         🔄 Refresh
                     </button>
                 </div>
                 <div id="livescore-container" class="space-y-2.5"></div>
             </div>
         </div>
+
+        <!-- TAB 3: ROBOT / INTEL GUIDE -->
+        <div id="section-robot" class="hidden px-4 pt-4 space-y-3">
+            <div class="bg-[#0e1628] border border-slate-800 rounded-2xl p-4 space-y-2 text-xs">
+                <h2 class="text-sm font-black text-emerald-400">🤖 Bot & Uchambuzi wa Kweli</h2>
+                <p class="text-slate-300 leading-relaxed">
+                    Bonyeza kitufe cha <b class="text-white">Intel</b> kwenye kadi yoyote ya mechi ili kuona uchambuzi wa <b>Form</b>, <b>Ratiba</b>, <b>Uzito wa Mechi</b>, <b>Wachezaji & Majeruhi</b>, <b>Msimamo & H2H</b>, na <b>Kocha</b>.
+                </p>
+                <p class="text-slate-400 text-[11px]">
+                    Data zote za uchambuzi wa kweli zinawekwa kupitia data halisi/API au kwa mkono kupitia Admin — bila kubuni uongo.
+                </p>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation Bar (Kama kwenye picha ya 3) -->
+        <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-[#0a101f]/95 backdrop-blur-md border-t border-slate-800 px-2 py-2 grid grid-cols-4 gap-1 text-center">
+            <button id="nav-picks" onclick="switchMainNav('picks')" class="py-1.5 rounded-xl text-[10px] font-black text-emerald-400 bg-emerald-950/50">
+                ⚽ PICKS
+            </button>
+            <button id="nav-live" onclick="switchMainNav('live')" class="py-1.5 rounded-xl text-[10px] font-bold text-slate-400">
+                📡 LIVE
+            </button>
+            <button id="nav-vip" onclick="switchMainNav('vip')" class="py-1.5 rounded-xl text-[10px] font-bold text-slate-400">
+                👑 VIP
+            </button>
+            <button id="nav-robot" onclick="switchMainNav('robot')" class="py-1.5 rounded-xl text-[10px] font-bold text-slate-400">
+                🤖 ROBOT
+            </button>
+        </nav>
 
     </div>
 
@@ -168,43 +194,38 @@
         </div>
     </div>
 
-    <!-- MODAL YA MATANGAZO 3 (AD-UNLOCK) -->
+    <!-- MODAL YA MATANGAZO 3 -->
     <div id="ad-modal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md p-4 flex items-center justify-center">
         <div class="bg-[#0e1628] border border-sky-500/40 w-full max-w-sm rounded-2xl p-5 text-center space-y-4">
             <div class="flex justify-between items-center text-xs">
                 <span id="ad-step-label" class="font-black text-sky-400">Tangazo 1 kati ya 3</span>
                 <button onclick="cancelAdFlow()" class="text-slate-400 font-bold">✕</button>
             </div>
-
             <div class="p-4 rounded-xl bg-[#070b14] border border-slate-800 space-y-2">
-                <p class="text-xs font-bold text-amber-400">📢 Nafasi ya Tangazo (Sponsor / Ad Slot)</p>
-                <p class="text-[11px] text-slate-400 leading-relaxed">
-                    Weka hapa tangazo au promo yako, kisha subiri kipima muda kimalize ili kwenda hatua inayofuata.
-                </p>
-                <div id="ad-countdown-box" class="text-lg font-black text-white pt-1">
+                <p class="text-xs font-bold text-amber-400">📢 Nafasi ya Tangazo</p>
+                <p class="text-[11px] text-slate-400">Subiri kipima muda kimalize ili kuendelea.</p>
+                <div class="text-lg font-black text-white pt-1">
                     Subiri: <span id="ad-timer">4</span>s
                 </div>
             </div>
-
-            <button id="ad-next-btn" disabled onclick="advanceAdStep()" class="w-full bg-slate-800 text-slate-500 font-black py-2.5 rounded-xl text-xs transition">
-                Subiri Kipima Muda...
+            <button id="ad-next-btn" disabled onclick="advanceAdStep()" class="w-full bg-slate-800 text-slate-500 font-black py-2.5 rounded-xl text-xs">
+                Subiri...
             </button>
         </div>
     </div>
 
-    <!-- MODAL YA MMILIKI (ADMIN) -->
+    <!-- MODAL YA ADMIN -->
     <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md p-4 flex items-center justify-center">
         <div class="bg-[#0e1628] border border-slate-800 w-full max-w-sm rounded-2xl p-5 max-h-[90vh] overflow-y-auto">
             <div class="flex justify-between items-center mb-4">
-                <h3 class="font-bold text-white text-sm">⚙️ Dawati la Mmiliki (Adrian)</h3>
+                <h3 class="font-bold text-white text-sm">⚙️ Dawati la Mmiliki</h3>
                 <button onclick="closeAdminModal()" class="text-slate-400 text-sm font-bold">✕</button>
             </div>
 
             <div id="admin-auth-box" class="space-y-3">
-                <p class="text-xs text-slate-400">Weka nenosiri la mmiliki ili kubadili mipangilio:</p>
                 <input id="admin-password" type="password" placeholder="Password ya Admin..." class="w-full bg-[#060a12] border border-slate-700 rounded-xl p-2.5 text-xs text-white">
                 <button onclick="loginAdmin()" class="w-full bg-emerald-500 text-slate-950 font-bold py-2 rounded-xl text-xs">
-                    Ingia Kama Mmiliki
+                    Ingia
                 </button>
             </div>
 
@@ -214,39 +235,35 @@
                         <label class="text-slate-400 block mb-1">Namba ya WhatsApp (mfano: 255712345678):</label>
                         <input id="admin-phone" type="text" class="w-full bg-[#060a12] border border-slate-700 rounded-xl p-2 text-white">
                     </div>
-
                     <div>
-                        <label class="text-slate-400 block mb-1">Bei ya VIP (TZS 1,000 au TZS 1,500):</label>
+                        <label class="text-slate-400 block mb-1">Bei ya VIP:</label>
                         <select id="admin-vip-price" class="w-full bg-[#060a12] border border-slate-700 rounded-xl p-2 text-amber-400 font-bold">
                             <option value="1000">TZS 1,000</option>
                             <option value="1500">TZS 1,500</option>
                         </select>
                     </div>
-
                     <div>
-                        <label class="text-slate-400 block mb-1">PIN ya Leo ya Kufungua VIP:</label>
-                        <input id="admin-pin-setting" type="text" class="w-full bg-[#060a12] border border-slate-700 rounded-xl p-2 text-emerald-400 font-bold text-base">
+                        <label class="text-slate-400 block mb-1">PIN ya Leo:</label>
+                        <input id="admin-pin-setting" type="text" class="w-full bg-[#060a12] border border-slate-700 rounded-xl p-2 text-emerald-400 font-bold">
                     </div>
-
                     <button onclick="saveAdminSettings()" class="w-full bg-emerald-500 text-slate-950 font-black py-2 rounded-xl">
                         Hifadhi Mipangilio
                     </button>
                 </div>
 
-                <!-- Ongeza Mechi Mpya Kwenye Daraja -->
                 <div class="space-y-2">
-                    <p class="font-black text-amber-400">➕ Ongeza Mechi Kwenye Daraja</p>
+                    <p class="font-black text-amber-400">➕ Ongeza Mechi</p>
                     <select id="new-match-tier" class="w-full bg-[#060a12] border border-slate-700 rounded-xl p-2 text-white">
                         <option value="free">Daraja 1: Free</option>
                         <option value="ad">Daraja 2: Ukungu + Matangazo 3</option>
                         <option value="vip">Daraja 3: VIP (TZS 1,000 - 1,500)</option>
                     </select>
-                    <input id="new-match-league" type="text" placeholder="Ligi (mfano: Premier League)" class="w-full bg-[#060a12] border border-slate-700 rounded-xl p-2 text-white">
-                    <input id="new-match-teams" type="text" placeholder="Timu (mfano: Liverpool vs Aston Villa)" class="w-full bg-[#060a12] border border-slate-700 rounded-xl p-2 text-white">
-                    <input id="new-match-tip" type="text" placeholder="Tip (mfano: Over 1.5 Goals)" class="w-full bg-[#060a12] border border-slate-700 rounded-xl p-2 text-white">
-                    <input id="new-match-odds" type="text" placeholder="Odds (mfano: 1.35)" class="w-full bg-[#060a12] border border-slate-700 rounded-xl p-2 text-white">
-                    <button onclick="addMatchToTier()" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-black py-2 rounded-xl">
-                        Weka Mechi Kwenye Daraja
+                    <input id="new-match-league" type="text" placeholder="Ligi" class="w-full bg-[#060a12] border border-slate-700 rounded-xl p-2 text-white">
+                    <input id="new-match-teams" type="text" placeholder="Timu A vs Timu B" class="w-full bg-[#060a12] border border-slate-700 rounded-xl p-2 text-white">
+                    <input id="new-match-tip" type="text" placeholder="Pick / Tip" class="w-full bg-[#060a12] border border-slate-700 rounded-xl p-2 text-white">
+                    <input id="new-match-odds" type="text" placeholder="Odds (mfano: 1.25)" class="w-full bg-[#060a12] border border-slate-700 rounded-xl p-2 text-white">
+                    <button onclick="addMatchToTier()" class="w-full bg-amber-500 text-slate-950 font-black py-2 rounded-xl">
+                        Ongeza Mechi
                     </button>
                 </div>
             </div>
@@ -261,20 +278,21 @@
         let adStep = 0;
         let adCountdownInterval = null;
 
-        // Seti ya awali ya mfano wa mechi chache (badilisha/ongeza zako mwenyewe baadaye)
         const freeData = [
             {
                 league: "Premier League",
+                time: "15:30",
+                status: "OPEN",
                 teams: "Arsenal vs Chelsea",
-                tip: "1X & Over 1.5",
+                tip: "Over 1.5 Goals",
                 odds: "1.28",
                 intel: {
-                    form: "Mfano wa awali: rekodi za karibuni za ligi.",
-                    schedule: "Mfano wa awali: ratiba ya siku za karibuni na zijazo.",
-                    stakes: "Mfano wa awali: ushindani wa nafasi za juu.",
-                    players: "Mfano wa awali: angalia taarifa za kikosi kabla ya kuanza.",
-                    standingsAndH2h: "Mfano wa awali: msimamo wa ligi na rekodi ya H2H.",
-                    coach: "Mfano wa awali: mpangilio wa mchezo."
+                    form: "Mfano wa awali: matokeo ya karibuni ya ligi.",
+                    schedule: "Mfano wa awali: mechi zilizopita na zijazo.",
+                    stakes: "Mfano wa awali: uzito wa mechi.",
+                    players: "Mfano wa awali: wachezaji muhimu na majeruhi.",
+                    standingsAndH2h: "Mfano wa awali: msimamo na H2H.",
+                    coach: "Mfano wa awali: mbinu za kocha."
                 }
             }
         ];
@@ -282,16 +300,18 @@
         const adTierData = [
             {
                 league: "Champions League",
+                time: "23:00",
+                status: "OPEN",
                 teams: "Real Madrid vs AC Milan",
                 tip: "Over 1.5 Goals",
                 odds: "1.32",
                 intel: {
-                    form: "Mfano wa awali: matokeo ya hivi karibuni kwenye mashindano.",
-                    schedule: "Mfano wa awali: ratiba ya katikati ya wiki na mwisho wa wiki.",
-                    stakes: "Mfano wa awali: alama muhimu kwenye hatua ya mashindano.",
-                    players: "Mfano wa awali: wachezaji muhimu na hali ya majeruhi.",
-                    standingsAndH2h: "Mfano wa awali: nafasi kwenye kundi/msimamo na H2H.",
-                    coach: "Mfano wa awali: mbinu za kushambulia na kujilinda."
+                    form: "Mfano wa awali: matokeo ya hivi karibuni.",
+                    schedule: "Mfano wa awali: ratiba ya mashindano.",
+                    stakes: "Mfano wa awali: alama muhimu.",
+                    players: "Mfano wa awali: hali ya kikosi.",
+                    standingsAndH2h: "Mfano wa awali: msimamo na H2H.",
+                    coach: "Mfano wa awali: mbinu za mchezo."
                 }
             }
         ];
@@ -299,16 +319,18 @@
         const vipData = [
             {
                 league: "Bundesliga",
+                time: "20:30",
+                status: "VIP",
                 teams: "Bayern Munich vs Dortmund",
                 tip: "Over 2.0 Goals",
                 odds: "1.55",
                 intel: {
-                    form: "Mfano wa awali: kasi ya ufungaji na ufungwaji mabao.",
-                    schedule: "Mfano wa awali: siku za kupumzika kati ya mechi.",
-                    stakes: "Mfano wa awali: uzito wa mechi kubwa.",
-                    players: "Mfano wa awali: wachezaji wenye ushawishi mbele na katikati.",
-                    standingsAndH2h: "Mfano wa awali: msimamo wa ligi na historia ya H2H.",
-                    coach: "Mfano wa awali: mbinu za kocha kwa mechi husika."
+                    form: "Mfano wa awali: kasi ya mabao.",
+                    schedule: "Mfano wa awali: siku za mapumziko.",
+                    stakes: "Mfano wa awali: uzito wa mechi.",
+                    players: "Mfano wa awali: wachezaji tegemeo.",
+                    standingsAndH2h: "Mfano wa awali: msimamo na H2H.",
+                    coach: "Mfano wa awali: mbinu za kocha."
                 }
             }
         ];
@@ -318,30 +340,8 @@
             { league: "Champions League", time: "FT", home: "Real Madrid", away: "AC Milan", score: "2 - 0", status: "FT" }
         ];
 
-        function switchTab(tab) {
-            const tipsView = document.getElementById('view-tips');
-            const liveView = document.getElementById('view-livescore');
-            const tabTips = document.getElementById('tab-tips');
-            const tabLive = document.getElementById('tab-livescore');
-
-            if (tab === 'tips') {
-                tipsView.classList.remove('hidden');
-                liveView.classList.add('hidden');
-                tabTips.className = "flex-1 py-2 rounded-xl text-xs font-black tab-active transition";
-                tabLive.className = "flex-1 py-2 rounded-xl text-xs font-black bg-slate-900 text-slate-300 border border-slate-800 transition";
-            } else {
-                tipsView.classList.add('hidden');
-                liveView.classList.remove('hidden');
-                tabLive.className = "flex-1 py-2 rounded-xl text-xs font-black tab-active transition";
-                tabTips.className = "flex-1 py-2 rounded-xl text-xs font-black bg-slate-900 text-slate-300 border border-slate-800 transition";
-                filterBestOfDayNoClash();
-                renderLiveScore();
-            }
-        }
-
-        function matchCardHtml(m, tierType) {
+        function pickCardHtml(m, isVip = false) {
             const safeData = encodeURIComponent(JSON.stringify(m));
-            const accent = tierType === 'vip' ? 'text-amber-400' : 'text-emerald-400';
+            const oddsColor = isVip ? 'text-amber-400 border-amber-500/30 bg-amber-950/30' : 'text-emerald-400 border-emerald-500/30 bg-emerald-950/30';
             return `
-                <div class="bg-[#0e1628] border border-slate-800/80 rounded-2xl p-3.5 shadow-sm">
-                    <div class="flex justify-betwe
+                <div class="bg-[#0e1628] border border-slate-800 rounded-2xl p-3.5 sp
