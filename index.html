@@ -391,7 +391,32 @@ async function getRealData(home, away, league) {
         else { tip = '1X'; reason = 'Mechi tight, Double Chance salama'; }
     }
 
-    return { found: true, text, tip, reason, homeData: h, awayData: a };
+    const e2 = poissonEngine(h, a, table);
+    if (e2) text += `\n⚙️ Engine 2 (magoli): ${e2.tip} | Nyumbani ${e2.pH}% • Sare ${e2.pD}% • Ugenini ${e2.pA}%`;
+    return { found: true, text, tip, reason, homeData: h, awayData: a, e2 };
+}
+
+// ===== ENGINE 2: MAGOLI (Poisson) =====
+function poissonEngine(h, a, table) {
+    if (!h || !a || !h.playedGames || !a.playedGames) return null;
+    const games = table.reduce((s, t) => s + t.playedGames, 0);
+    const goals = table.reduce((s, t) => s + t.goalsFor, 0);
+    if (!games || !goals) return null;
+    const avg = goals / games;
+    const xgH = (h.goalsFor / h.playedGames) * (a.goalsAgainst / a.playedGames) / avg * 1.1;
+    const xgA = (a.goalsFor / a.playedGames) * (h.goalsAgainst / h.playedGames) / avg / 1.1;
+    const pois = (k, l) => { let p = Math.exp(-l); for (let i = 1; i <= k; i++) p *= l / i; return p; };
+    let pH = 0, pD = 0, pA = 0;
+    for (let i = 0; i <= 8; i++) for (let j = 0; j <= 8; j++) {
+        const p = pois(i, xgH) * pois(j, xgA);
+        if (i > j) pH += p; else if (i === j) pD += p; else pA += p;
+    }
+    let tip = 'Hakuna pendekezo imara';
+    if (pH > 0.5) tip = '1';
+    else if (pA > 0.5) tip = '2';
+    else if (pH + pD >= 0.7) tip = '1X';
+    else if (pA + pD >= 0.7) tip = 'X2';
+    return { tip, pH: Math.round(pH * 100), pD: Math.round(pD * 100), pA: Math.round(pA * 100) };
 }
 
 // ================= GEMINI =================
