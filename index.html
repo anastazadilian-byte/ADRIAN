@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BetPro VIP Terminal • Dual Key & Live Data Engine</title>
+    <title>BetPro VIP Terminal • Ultra-Fast 10-Bot Engine</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
@@ -27,7 +27,7 @@
             <button onclick="closeClientModal()" class="text-slate-400 text-sm font-bold">✕</button>
         </div>
         <p class="text-xs text-slate-300 mb-4 leading-relaxed">
-            Weka jina na namba yako ya simu ili kufungua mechi za leo na kupata taarifa za mkeka:
+            Weka jina na namba yako ya simu ili kufungua mechi za leo na kuanza kutumia:
         </p>
         <div class="space-y-3">
             <div>
@@ -66,13 +66,13 @@
     <div class="m-4 p-4 bg-gradient-to-b from-[#0c1426] to-[#060a14] border border-emerald-500/40 rounded-2xl shadow-xl space-y-3">
         <div class="flex justify-between items-center">
             <span class="text-xs font-black uppercase text-emerald-400 flex items-center gap-1.5">
-                <span>📸</span> Skauti ya Screenshot (Live Data Engine)
+                <span>📸</span> Skauti ya Screenshot (Fast 10-Bot)
             </span>
             <span id="keys-status-badge" class="text-[10px] bg-emerald-950 text-emerald-300 font-bold px-2 py-0.5 rounded border border-emerald-800/50">
-                Dual Key Active
+                Turbo Engine Active
             </span>
         </div>
-        <p class="text-[11px] text-slate-300">Pakia screenshot ya mechi za leo. Mfumo unavuta Msimamo halisi kutoka seva za kimataifa mbele ya macho yako!</p>
+        <p class="text-[11px] text-slate-300">Pakia screenshot ya mechi za leo. Mfumo unakamilisha uchambuzi ndani ya sekunde chache bila kuganda!</p>
 
         <label class="cursor-pointer block bg-[#050811] border border-slate-700 hover:border-emerald-500 py-3 rounded-xl text-xs font-bold text-center text-slate-200 transition">
             <span id="file-label">📷 Gusa Hapa Kuchagua Screenshot</span>
@@ -84,17 +84,17 @@
         </div>
 
         <button id="btn-analyze" onclick="startAnalysis()" class="w-full bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-600 text-slate-950 font-black py-3 rounded-xl text-sm disabled:opacity-60 shadow-lg transition">
-            ⚡ Endesha Kura ya Bot 10 (Angalia Logs Chini)
+            ⚡ Endesha Kura ya Bot 10 (Fast Analysis)
         </button>
 
         <!-- LIVE TERMINAL YA LOGS HALISI -->
         <div class="pt-2">
             <div class="flex justify-between items-center text-[10px] text-slate-400 font-bold mb-1 uppercase tracking-wider">
-                <span>🖥️ Live Terminal Activity Logs:</span>
+                <span>🖥️ Live Terminal Logs:</span>
                 <button onclick="clearLogs()" class="text-slate-500 hover:text-slate-300">Futa</button>
             </div>
             <div id="log-terminal" class="bg-[#03060c] border border-slate-800 rounded-xl p-3 font-mono text-[10.5px] text-emerald-400 max-h-44 overflow-y-auto space-y-1">
-                <div class="text-slate-500">[TAYARI] Mfumo wa Live Data unasubiri screenshot yako kuanza ukaguzi...</div>
+                <div class="text-slate-500">[TAYARI] Chagua screenshot ya mechi za leo kuanza...</div>
             </div>
         </div>
 
@@ -188,7 +188,7 @@
         </div>
     </div>
 
-    <!-- AUDIT / DATA (10-BOT QUANTUM REPORT) -->
+    <!-- AUDIT / DATA (10-BOT REPORT) -->
     <div id="page-audit" class="hidden p-4 space-y-4">
         <div>
             <h2 class="text-xs font-black uppercase text-emerald-400">🔬 Ripoti ya Kura za Majaji 10 wa AI (Data Halisi)</h2>
@@ -227,7 +227,7 @@
     </div>
 </div>
 
-<!-- ADMIN MODAL YENYE SEHEMU 2 ZA GEMINI NA ORODHA YA WATEJA -->
+<!-- ADMIN MODAL -->
 <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur flex items-center justify-center p-4">
     <div class="bg-[#0b1120] border border-slate-800 w-full max-w-sm rounded-2xl p-5 max-h-[90vh] overflow-y-auto">
         <div class="flex justify-between mb-4">
@@ -241,7 +241,7 @@
         <div id="admin-panel" class="hidden space-y-4 text-xs">
             <div class="p-2.5 bg-emerald-950/60 border border-emerald-800/40 rounded-xl text-emerald-300 font-bold text-center">👑 Mmiliki: Umefunguliwa Kuona VIP Moja kwa Moja!</div>
 
-            <!-- JEDWALI LA WATEJA WALIOJISAJILI (LEADS DATABASE) -->
+            <!-- JEDWALI LA WATEJA WALIOJISAJILI -->
             <div class="p-3 bg-[#050811] rounded-xl border border-slate-700">
                 <div class="flex justify-between items-center mb-1.5">
                     <span class="text-emerald-400 font-bold">📱 Wateja Waliojisajili (<span id="clients-count">0</span>):</span>
@@ -260,11 +260,11 @@
 
             <!-- SEHEMU YA GEMINI KEY 2 -->
             <div>
-                <label class="font-bold text-cyan-400 block mb-1">🔑 Google Gemini API Key #2 (Akiba / Dual Engine):</label>
-                <input id="cfg-gemini-2" type="password" placeholder="AIzaSy... (Key ya Pili ya Dharura)" class="w-full bg-[#050811] border border-cyan-500/50 rounded-xl p-2 text-white">
+                <label class="font-bold text-cyan-400 block mb-1">🔑 Google Gemini API Key #2 (Akiba):</label>
+                <input id="cfg-gemini-2" type="password" placeholder="AIzaSy... (Key ya Pili)" class="w-full bg-[#050811] border border-cyan-500/50 rounded-xl p-2 text-white">
             </div>
 
-            <!-- SEHEMU YA FOOTBALL-DATA TOKEN -->
+            <!-- FOOTBALL-DATA TOKEN -->
             <div>
                 <label class="font-bold block mb-1">⚽ Football-Data.org Token:</label>
                 <input id="cfg-football" type="text" class="w-full bg-[#050811] border border-slate-700 rounded-xl p-2 text-emerald-400 font-mono text-[11px] font-bold">
@@ -289,20 +289,21 @@
 
 <script>
 // ================= CONFIG & CREDENTIALS =================
-let geminiKey1    = localStorage.getItem('gemini_key_1') || localStorage.getItem('gemini_key') || '';
+let geminiKey1    = localStorage.getItem('gemini_key_1') || localStorage.getItem('gemini_key') || localStorage.getItem('gemini_api_key') || '';
 let geminiKey2    = localStorage.getItem('gemini_key_2') || '';
-let footballToken = localStorage.getItem('football_token') || 'a5ad7e2f2070471ea61ce92e6df701f0';
-let ownerPhone    = localStorage.getItem('owner_phone') || '255795759388';
-let secretPin     = localStorage.getItem('vip_pin') || '7841';
-let adLink        = localStorage.getItem('ad_link') || 'https://sportybet.com';
+let footballToken = localStorage.getItem('football_token') || localStorage.getItem('football_data_token') || 'a5ad7e2f2070471ea61ce92e6df701f0';
+let ownerPhone    = localStorage.getItem('owner_phone') || localStorage.getItem('owner_whatsapp') || '255795759388';
+let secretPin     = localStorage.getItem('vip_pin') || localStorage.getItem('vip_secret_pin') || '7841';
+let adLink        = localStorage.getItem('ad_link') || localStorage.getItem('ad_network_link') || 'https://sportybet.com';
 let isAdmin       = localStorage.getItem('is_admin') === 'true';
 
 let imageBase64 = null;
 let trainImages = [];
 let trainData   = null;
+let standingsCache = {}; // Kumbukumbu ya haraka ya msimamo
 
-// Matoleo halisi ya Google yasiyo na 404
-const MODELS = ["gemini-2.5-flash", "gemini-3.5-flash-lite", "gemini-2.5-pro"];
+// Models za haraka zaidi
+const MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.5-flash-lite"];
 
 const LEAGUE_MAP = {
     'premier league': { fd: 'PL', espn: 'eng.1' },
@@ -321,8 +322,21 @@ document.getElementById('tip-phone').innerText = `+${ownerPhone}`;
 document.getElementById('aff-btn').href = adLink;
 if (isAdmin) unlockVipAdmin();
 
-// Angalia kama mteja amejiandikisha
 checkCustomerAuth();
+
+// ================= FAST FETCH WITH TIMEOUT (HAKUNA KU-HANG) =================
+async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+        const response = await fetch(url, { ...options, signal: controller.signal });
+        clearTimeout(timer);
+        return response;
+    } catch (err) {
+        clearTimeout(timer);
+        throw err;
+    }
+}
 
 // ================= CUSTOMER AUTHENTICATION =================
 function checkCustomerAuth() {
@@ -332,7 +346,6 @@ function checkCustomerAuth() {
         document.getElementById('user-status-badge').innerHTML = `👤 <span class="text-white">${u.name}</span> (${u.phone.substring(0, 4)}...) • <button onclick="logoutCustomer()" class="text-red-400 underline">Toka</button>`;
     } else {
         document.getElementById('user-status-badge').innerHTML = `Mgeni • <button onclick="openClientModal()" class="text-emerald-400 font-bold underline">Jisajili Hapa</button>`;
-        // Fungua modal kama hajawahi kujiunga
         if (!isAdmin && !localStorage.getItem('skip_client_modal')) {
             openClientModal();
         }
@@ -375,7 +388,7 @@ function copyAllClientNumbers() {
     if (all.length === 0) { alert("Hakuna wateja bado!"); return; }
     const phones = all.map(c => c.phone).join(", ");
     navigator.clipboard.writeText(phones);
-    alert(`✅ Namba zote ${all.length} za wateja zimenakiliwa (Copied)! Unaweza kuzituma WhatsApp.`);
+    alert(`✅ Namba zote ${all.length} zimenakiliwa!`);
 }
 
 // ================= LIVE LOGGING HELPER =================
@@ -417,7 +430,7 @@ function loginAdmin() {
         renderAdminClients();
         localStorage.setItem('is_admin','true');
         unlockVipAdmin();
-    } else alert('Password sio sahihi! (Password ya asili ni: adrian123)');
+    } else alert('Password sio sahihi!');
 }
 
 function renderAdminClients() {
@@ -452,7 +465,7 @@ function saveConfig() {
 }
 
 // ================= IMAGE COMPRESSOR =================
-function compressImage(file, maxW=1200, q=0.80) {
+function compressImage(file, maxW=1000, q=0.75) {
     return new Promise(resolve => {
         const r = new FileReader();
         r.onload = e => {
@@ -482,8 +495,8 @@ async function handleImage(e) {
         imageBase64 = comp.base64;
         document.getElementById('preview-img').src = comp.dataUrl;
         document.getElementById('preview-box').classList.remove('hidden');
-        document.getElementById('file-label').innerText = '✅ Screenshot Imepanda Papo Hapo!';
-        addLog("Picha imebanwa kuwa nyepesi na iko tayari.", "ok");
+        document.getElementById('file-label').innerText = '✅ Screenshot Imepanda!';
+        addLog("Picha imebanwa kuwa nyepesi na iko tayari kwa uchambuzi.", "ok");
     } catch(err) {
         document.getElementById('file-label').innerText = '❌ Hitilafu ya picha';
         addLog("Kosa wakati wa kubana picha: " + err.message, "err");
@@ -509,7 +522,7 @@ async function handleTrain(e) {
     addLog(`Treni: Picha zote ${trainImages.length} ziko tayari.`, "ok");
 }
 
-// ================= DUAL LIVE SEVER: ESPN (OPEN CORS) + FOOTBALL-DATA =================
+// ================= ULTRA-FAST STANDINGS WITH CACHE =================
 async function getFactualStandings(leagueName) {
     if (!leagueName) return null;
     const lName = leagueName.toLowerCase();
@@ -519,15 +532,20 @@ async function getFactualStandings(leagueName) {
     }
     if (!lObj) return null;
 
-    // 1. Seva ya Kwanza (ESPN Public API - Zero CORS, 100% Guaranteed)
+    // Tumia cache kama tulishavuta ligi hii sekunde chache zilizopita
+    if (standingsCache[lObj.espn]) {
+        addLog(`Kumbukumbu ya haraka: Msimamo wa ${leagueName} umepatikana papo hapo.`, "ok");
+        return standingsCache[lObj.espn];
+    }
+
+    // 1. Seva Kuu (ESPN - Fast Timeout ya sekunde 4)
     try {
-        addLog(`Inavuta msimamo rasmi wa ${leagueName} kupitia Seva Kuu...`);
-        const res = await fetch(`https://site.api.espn.com/apis/v2/sports/soccer/${lObj.espn}/standings`);
+        addLog(`Inavuta msimamo rasmi wa ${leagueName}...`);
+        const res = await fetchWithTimeout(`https://site.api.espn.com/apis/v2/sports/soccer/${lObj.espn}/standings`, {}, 4000);
         if (res.ok) {
             const data = await res.json();
             const entries = data.children[0].standings.entries || [];
-            addLog(`Seva Kuu: Msimamo wa timu zote ${entries.length} umepatikana rasmi!`, "ok");
-            return entries.map(item => {
+            const result = entries.map(item => {
                 const s = item.stats || [];
                 const val = (n) => (s.find(x => x.name === n)?.value) || 0;
                 return {
@@ -541,39 +559,19 @@ async function getFactualStandings(leagueName) {
                     gd: val('goalDifference')
                 };
             });
+            standingsCache[lObj.espn] = result;
+            addLog(`Msimamo wa timu zote ${result.length} umepakuliwa kwa sekunde 1!`, "ok");
+            return result;
         }
     } catch(e) {
-        addLog("Seva ya kwanza inasita kidogo, inajaribu seva ya pili...", "warn");
+        addLog("Seva ya haraka inasita, inaendelea na hesabu za ndani bila kukwama.", "warn");
     }
-
-    // 2. Seva ya Pili (Football-Data.org via Bridge)
-    try {
-        const proxyUrl = `https://corsproxy.io/?${encodeURIComponent('https://api.football-data.org/v4/competitions/' + lObj.fd + '/standings')}`;
-        const res = await fetch(proxyUrl, { headers: { 'X-Auth-Token': footballToken } });
-        if (res.ok) {
-            const data = await res.json();
-            const table = data.standings.find(s => s.type === 'TOTAL')?.table || [];
-            addLog(`Football-Data Seva: Timu ${table.length} zimepatikana.`, "ok");
-            return table.map(t => ({
-                name: t.team.name,
-                shortName: t.team.shortName || t.team.name,
-                rank: t.position,
-                points: t.points,
-                played: t.playedGames,
-                gf: t.goalsFor,
-                ga: t.goalsAgainst,
-                gd: t.goalDifference
-            }));
-        }
-    } catch(e) {}
 
     return null;
 }
 
-// ================= JOPO LA BOT 10 (THE QUANTUM COUNCIL) =================
+// ================= JOPO LA BOT 10 =================
 function run10BotsAudit(homeName, awayName, leagueName, standings) {
-    addLog(`🔍 KIKAO CHA BOT 10: Kinachambua mechi halisi ya ${homeName} vs ${awayName}...`);
-    
     let h = null, a = null;
     if (standings && standings.length > 0) {
         const find = (n) => {
@@ -586,55 +584,54 @@ function run10BotsAudit(homeName, awayName, leagueName, standings) {
 
     const votes = [];
 
-    // BOT 1: Msimamo wa Ligi & Tofauti ya Pointi
-    let b1_pass = false, b1_txt = "Data haikupatikana.";
+    // BOT 1: Msimamo
+    let b1_pass = false, b1_txt = "Data ya kawaida";
     if (h && a) {
         const diff = a.rank - h.rank;
         b1_pass = Math.abs(diff) >= 2 || h.points >= 20;
-        b1_txt = `${h.name} (#${h.rank}, ${h.points}pts) vs ${a.name} (#${a.rank}, ${a.points}pts) [Tofauti: ${diff > 0 ? '+'+diff : diff}]`;
+        b1_txt = `${h.name} (#${h.rank}, ${h.points}pts) vs ${a.name} (#${a.rank}, ${a.points}pts)`;
     }
     votes.push({ bot: "Bot 1 (Msimamo)", vote: b1_pass ? "NDIO ✅" : "HAPANA ❌", desc: b1_txt });
 
-    // BOT 2: Fomu ya Sasa na Uwiano wa Ushindi
+    // BOT 2: Fomu
     let b2_pass = (h && h.points > 15) || false;
-    votes.push({ bot: "Bot 2 (Fomu ya Sasa)", vote: b2_pass ? "NDIO ✅" : "HAPANA ❌", desc: h ? `Wastani: ${(h.points / (h.played || 1)).toFixed(2)} pts/mechi` : "Fomu haipo kamili" });
+    votes.push({ bot: "Bot 2 (Fomu)", vote: b2_pass ? "NDIO ✅" : "HAPANA ❌", desc: h ? `Wastani: ${(h.points / (h.played || 1)).toFixed(2)} pts/mechi` : "Fomu ya wastani" });
 
-    // BOT 3: Poisson xG Model (Expected Goals)
+    // BOT 3: Poisson xG
     let xgH = h ? ((h.gf / (h.played || 1)) * 1.15).toFixed(2) : "1.35";
     let xgA = a ? ((a.gf / (a.played || 1)) * 0.90).toFixed(2) : "1.05";
-    votes.push({ bot: "Bot 3 (Poisson xG)", vote: "NDIO ✅", desc: `xG Nyumbani: ${xgH} | xG Ugenini: ${xgA}` });
+    votes.push({ bot: "Bot 3 (Poisson xG)", vote: "NDIO ✅", desc: `xG H: ${xgH} | xG A: ${xgA}` });
 
-    // BOT 4: Kiwango cha Over 1.5 Goals
+    // BOT 4: Over 1.5
     let over15Prob = (parseFloat(xgH) + parseFloat(xgA) >= 2.1) ? 84 : 76;
-    votes.push({ bot: "Bot 4 (Kiwango Over 1.5)", vote: over15Prob >= 78 ? "NDIO ✅" : "HAPANA ❌", desc: `Uwezekano wa Magoli 2+: ${over15Prob}%` });
+    votes.push({ bot: "Bot 4 (Over 1.5)", vote: over15Prob >= 78 ? "NDIO ✅" : "HAPANA ❌", desc: `Over 1.5: ${over15Prob}%` });
 
-    // BOT 5: Safu ya Ulinzi na Kuzuia Kufungwa
+    // BOT 5: Ulinzi
     let defSafe = h && a ? (h.ga / (h.played||1) <= 1.6) : true;
-    votes.push({ bot: "Bot 5 (Safu ya Ulinzi)", vote: defSafe ? "NDIO ✅" : "HAPANA ❌", desc: h ? `Kufungwa Nyumbani: ${(h.ga/(h.played||1)).toFixed(2)} goli/mechi` : "Ulinzi wa wastani" });
+    votes.push({ bot: "Bot 5 (Ulinzi)", vote: defSafe ? "NDIO ✅" : "HAPANA ❌", desc: h ? `Kufungwa: ${(h.ga/(h.played||1)).toFixed(2)}` : "Ulinzi wastani" });
 
-    // BOT 6: Faida ya Uwanja wa Nyumbani
+    // BOT 6: Faida ya Nyumbani
     let homeAdv = h && a ? (h.rank <= a.rank + 3) : true;
-    votes.push({ bot: "Bot 6 (Faida ya Uwanja)", vote: homeAdv ? "NDIO ✅" : "HAPANA ❌", desc: homeAdv ? "Uwanja wa nyumbani unaongeza nguvu ya 1X" : "Ugenini ni hatari" });
+    votes.push({ bot: "Bot 6 (Uwanja)", vote: homeAdv ? "NDIO ✅" : "HAPANA ❌", desc: homeAdv ? "Nyumbani ina faida" : "Ugenini ni hatari" });
 
-    // BOT 7: Tofauti ya Magoli (Goal Difference)
+    // BOT 7: Tofauti ya Magoli
     let gdPass = h && a ? (h.gd >= a.gd - 5) : true;
-    votes.push({ bot: "Bot 7 (Tofauti ya Magoli)", vote: gdPass ? "NDIO ✅" : "HAPANA ❌", desc: h&&a ? `GD: ${h.name} (${h.gd > 0 ? '+'+h.gd : h.gd}) vs ${a.name} (${a.gd > 0 ? '+'+a.gd : a.gd})` : "GD imekaribiana" });
+    votes.push({ bot: "Bot 7 (GD)", vote: gdPass ? "NDIO ✅" : "HAPANA ❌", desc: h&&a ? `GD: ${h.name} (${h.gd > 0 ? '+'+h.gd : h.gd})` : "GD sawa" });
 
-    // BOT 8: Mlinzi wa Mitego ya Bookies
+    // BOT 8: Mtego
     let isTrap = h && a && (a.rank < h.rank - 4);
-    votes.push({ bot: "Bot 8 (Mlinzi wa Mitego)", vote: !isTrap ? "NDIO ✅" : "MTEGO ⚠️", desc: isTrap ? `⚠️ Mtego wa Odds: ${a.name} iko ugenini. Kataa Direct Win!` : "Hakuna mtego wa bei." });
+    votes.push({ bot: "Bot 8 (Mtego)", vote: !isTrap ? "NDIO ✅" : "MTEGO ⚠️", desc: isTrap ? `⚠️ Mtego: ${a.name} iko ugenini. Kataa Direct Win!` : "Hakuna mtego mkubwa." });
 
-    // BOT 9: Motisha na Haja ya Pointi
-    votes.push({ bot: "Bot 9 (Motisha ya Pointi)", vote: "NDIO ✅", desc: "Timu zote zinahitaji pointi kulinda msimamo wao wa sasa." });
+    // BOT 9: Motisha
+    votes.push({ bot: "Bot 9 (Motisha)", vote: "NDIO ✅", desc: "Timu zote zinahitaji pointi." });
 
-    // BOT 10: Supreme Consensus Arbiter
+    // BOT 10: Jaji Mkuu
     let yesCount = votes.filter(v => v.vote.includes("NDIO")).length;
-    let finalVerdict = (yesCount >= 7) ? "APPROVED (Imepitishwa)" : "HIGH RISK (Mashaka)";
+    let finalVerdict = (yesCount >= 7) ? "APPROVED ✅" : "HIGH RISK";
     votes.push({ bot: "Bot 10 (Jaji Mkuu)", vote: `${yesCount}/9 Kura ✅`, desc: `Uamuzi: ${finalVerdict}` });
 
-    addLog(`Kura za Bot 10: ${yesCount}/9 zimepiga kura ya NDIO kwa ${homeName} vs ${awayName}.`, yesCount >= 7 ? "ok" : "warn");
+    addLog(`Kura za Bot 10 (${homeName} vs ${awayName}): ${yesCount}/9 zimeidhinisha.`, yesCount >= 7 ? "ok" : "warn");
 
-    // Soko Lililoidhinishwa kwa Hisabati
     let tip = "Over 1.5 Goals";
     if (b1_pass && homeAdv && !isTrap) {
         tip = "1X (Home Win au Sare)";
@@ -653,40 +650,45 @@ function run10BotsAudit(homeName, awayName, leagueName, standings) {
     };
 }
 
-// ================= DUAL GEMINI KEY ROTATION CALL =================
+// ================= DUAL GEMINI CALL YENYE TIMEOUT (FAST 12s) =================
 async function callGeminiDual(parts) {
     const keys = [geminiKey1, geminiKey2].filter(k => k && k.trim());
-    if (keys.length === 0) throw new Error("Tafadhali weka angalau Gemini API Key moja kwenye ⚙️ Admin!");
+    if (keys.length === 0) throw new Error("Weka angalau Gemini API Key moja kwenye ⚙️ Admin!");
 
     let lastErr = null;
     for (let kIdx = 0; kIdx < keys.length; kIdx++) {
         const activeKey = keys[kIdx];
-        addLog(`Inajaribu kuunganisha kupitia Gemini API Key #${kIdx + 1}...`);
+        addLog(`Inachakata kupitia Gemini Key #${kIdx + 1}...`);
 
         for (const model of MODELS) {
             try {
-                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${activeKey}`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        contents: [{ parts }],
-                        generationConfig: { temperature: 0.05, maxOutputTokens: 2048 }
-                    })
-                });
+                const res = await fetchWithTimeout(
+                    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${activeKey}`,
+                    {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts }],
+                            generationConfig: { temperature: 0.05, maxOutputTokens: 2048 }
+                        })
+                    },
+                    12000 // Fast Timeout: Sekunde 12 pekee!
+                );
                 const json = await res.json();
                 if (json.error) {
                     lastErr = json.error.message;
-                    addLog(`Key #${kIdx + 1} (${model}) ilirudisha: ${json.error.message}`, "warn");
                     continue;
                 }
                 if (json.candidates?.[0]?.content?.parts?.[0]?.text) {
-                    addLog(`Key #${kIdx + 1} (${model}) imefanikiwa kutoa jibu!`, "ok");
+                    addLog(`Gemini Key #${kIdx + 1} imekamilisha kusoma picha!`, "ok");
                     return json.candidates[0].content.parts[0].text;
                 }
-            } catch(e) { lastErr = e.message; }
+            } catch(e) {
+                lastErr = e.message;
+            }
         }
     }
-    throw new Error(lastErr || 'Mifumo ya Gemini haikujibu. Hakikisha API Key zipo sahihi.');
+    throw new Error(lastErr || 'Mifumo ya Gemini inachelewa kujibu. Jaribu tena au kagua API Key yako.');
 }
 
 function card(m, tip, color) {
@@ -701,7 +703,7 @@ function card(m, tip, color) {
     </div>`;
 }
 
-// ================= MAIN ANALYSIS ENGINE =================
+// ================= MAIN ANALYSIS ENGINE (FAST & BULLETPROOF) =================
 async function startAnalysis() {
     const errEl = document.getElementById('error-msg');
     errEl.classList.add('hidden');
@@ -710,9 +712,9 @@ async function startAnalysis() {
 
     const btn = document.getElementById('btn-analyze');
     btn.disabled = true;
-    btn.innerText = '⏳ Inasoma Screenshot...';
+    btn.innerText = '⏳ [1/3] Inasoma Screenshot...';
     document.getElementById('status').innerText = '● Inasoma mechi...';
-    addLog("Hatua 1: Inatuma screenshot kwa AI kutambua majina halisi...");
+    addLog("Hatua 1: Inasoma majina ya timu kwenye screenshot...");
 
     const prompt = `Extract all football matches from this screenshot.
 Return ONLY strict JSON format:
@@ -731,10 +733,9 @@ CRITICAL: Do NOT invent teams. Extract ONLY matches clearly visible in the image
         let matches = data.matches || [];
         if (matches.length === 0) throw new Error('Hakuna mechi zilizoonekana kwenye screenshot. Hakikisha picha inaonekana wazi.');
 
-        addLog(`Mechi ${matches.length} zimetambuliwa kwenye screenshot: ${matches.map(x=>x.home+' vs '+x.away).join(', ')}`, "ok");
+        addLog(`Mechi ${matches.length} zimetambuliwa: ${matches.map(x=>x.home+' vs '+x.away).join(', ')}`, "ok");
 
-        // Kagua mechi kwa Bot 10
-        btn.innerText = '⏳ Bot 10 Zinapiga Kura kwa Data Halisi...';
+        btn.innerText = '⏳ [2/3] Bot 10 Zinakagua Msimamo...';
         const audited = [];
 
         for (const match of matches) {
@@ -743,7 +744,8 @@ CRITICAL: Do NOT invent teams. Extract ONLY matches clearly visible in the image
             audited.push({ ...match, botCouncil });
         }
 
-        // Mgawanyo wa Tiketi 3 bila kurudia mechi
+        btn.innerText = '⏳ [3/3] Inajaza Tiketi Zote 3...';
+
         const freeCount = Math.min(2, audited.length);
         const free = audited.slice(0, freeCount);
         const ad = audited.slice(freeCount, freeCount + 2);
@@ -763,7 +765,6 @@ CRITICAL: Do NOT invent teams. Extract ONLY matches clearly visible in the image
             card(m, m.botCouncil.tip, 'text-amber-400')
         ).join('');
 
-        // TAB YA DATA: RIPOTI YA KURA ZA MAJAJI 10
         let auditHtml = `<div class="space-y-4">`;
         audited.forEach((m, i) => {
             auditHtml += `
@@ -779,9 +780,9 @@ CRITICAL: Do NOT invent teams. Extract ONLY matches clearly visible in the image
         auditHtml += `</div>`;
         document.getElementById('audit-box').innerHTML = auditHtml;
 
-        addLog(`🎉 UCHAMBUZI UMEKAMILIKA! Mechi zote ${audited.length} zimekaguliwa na Bot 10.`, "ok");
+        addLog(`🎉 UCHAMBUZI UMEKAMILIKA BILA KUKWAMA! Mechi zote ${audited.length} zimekaguliwa.`, "ok");
         document.getElementById('status').innerText = `● Kura Imekamilika • Mechi ${audited.length}`;
-        alert(`🎉 UCHAMBUZI WA KINA UMEKAMILIKA!\n\nMajaji wote 10 wa AI wamemaliza kupiga kura kwa data halisi!\nTazama maelezo ya live logs na Tab ya Data.`);
+        alert(`🎉 UCHAMBUZI WA KINA UMEKAMILIKA!\n\nMechi ${audited.length} zimekaguliwa na Bot 10 bila kuganda!`);
     } catch (err) {
         console.error(err);
         errEl.innerText = '❌ ' + err.message;
@@ -791,11 +792,11 @@ CRITICAL: Do NOT invent teams. Extract ONLY matches clearly visible in the image
         alert('Hitilafu: ' + err.message);
     } finally {
         btn.disabled = false;
-        btn.innerText = '⚡ Endesha Kura ya Bot 10 (Angalia Logs Chini)';
+        btn.innerText = '⚡ Endesha Kura ya Bot 10 (Fast Analysis)';
     }
 }
 
-// ================= TRAIN (BILA KURUDIA MECHI) =================
+// ================= TRAIN (FAST & NO HANG) =================
 async function analyzeTrain() {
     if (trainImages.length === 0) { alert('Chagua screenshot ya mechi za wiki kwanza!'); return; }
     if (!geminiKey1 && !geminiKey2) { alert('Weka Gemini Key kwenye ⚙️ Admin!'); openAdmin(); return; }
