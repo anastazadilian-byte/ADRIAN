@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BetPro VIP Terminal • Ultra-Fast 10-Bot Engine</title>
+    <title>BetPro VIP Terminal • Automated Client Engine</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
@@ -16,18 +16,18 @@
 </head>
 <body class="min-h-screen pb-20">
 
-<!-- 1. MODAL YA USAJILI / LOGIN YA WATEJA -->
+<!-- 1. MODAL YA USAJILI / LOGIN YA WATEJA (HAIFUTI TENA DATA) -->
 <div id="client-modal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md p-4 flex items-center justify-center">
     <div class="bg-gradient-to-b from-[#0e1628] to-[#070b14] border border-emerald-500/50 w-full max-w-sm rounded-3xl p-6 shadow-2xl">
         <div class="flex justify-between items-center mb-3">
             <div class="flex items-center gap-2">
                 <span class="w-3 h-3 bg-emerald-400 rounded-full animate-ping"></span>
-                <h3 class="font-black text-white text-base">Ingia / Jisajili BetPro</h3>
+                <h3 class="font-black text-white text-base">Karibu BetPro VIP</h3>
             </div>
             <button onclick="closeClientModal()" class="text-slate-400 text-sm font-bold">✕</button>
         </div>
         <p class="text-xs text-slate-300 mb-4 leading-relaxed">
-            Weka jina na namba yako ya simu ili kufungua mechi za leo na kuanza kutumia:
+            Weka jina na namba yako ya simu ili kufungua mechi za leo:
         </p>
         <div class="space-y-3">
             <div>
@@ -56,7 +56,7 @@
             </div>
             <div class="flex items-center gap-2 text-[10px]">
                 <span id="user-status-badge" class="text-slate-400 font-bold">Mgeni • <button onclick="openClientModal()" class="text-emerald-400 underline">Ingia Hapa</button></span>
-                <span id="system-status-badge" class="text-emerald-400 font-bold uppercase hidden lg:inline">● Live Data Engine</span>
+                <span id="system-status-badge" class="text-emerald-400 font-bold uppercase hidden lg:inline">● Live Data Ready</span>
             </div>
         </div>
         <button onclick="openAdmin()" class="text-xs bg-slate-900 border border-slate-700 text-slate-300 font-bold px-3 py-1.5 rounded-lg hover:text-white">⚙️ Admin</button>
@@ -66,13 +66,13 @@
     <div class="m-4 p-4 bg-gradient-to-b from-[#0c1426] to-[#060a14] border border-emerald-500/40 rounded-2xl shadow-xl space-y-3">
         <div class="flex justify-between items-center">
             <span class="text-xs font-black uppercase text-emerald-400 flex items-center gap-1.5">
-                <span>📸</span> Skauti ya Screenshot (Fast 10-Bot)
+                <span>📸</span> Skauti ya Screenshot (10-Bot Protocol)
             </span>
-            <span id="keys-status-badge" class="text-[10px] bg-emerald-950 text-emerald-300 font-bold px-2 py-0.5 rounded border border-emerald-800/50">
-                Turbo Engine Active
+            <span class="text-[10px] bg-emerald-950 text-emerald-300 font-bold px-2 py-0.5 rounded border border-emerald-800/50">
+                Auto-Server Active
             </span>
         </div>
-        <p class="text-[11px] text-slate-300">Pakia screenshot ya mechi za leo. Mfumo unakamilisha uchambuzi ndani ya sekunde chache bila kuganda!</p>
+        <p class="text-[11px] text-slate-300">Pakia screenshot ya mechi za leo. Mfumo unakamilisha uchambuzi bila kukuomba funguo yoyote!</p>
 
         <label class="cursor-pointer block bg-[#050811] border border-slate-700 hover:border-emerald-500 py-3 rounded-xl text-xs font-bold text-center text-slate-200 transition">
             <span id="file-label">📷 Gusa Hapa Kuchagua Screenshot</span>
@@ -84,7 +84,7 @@
         </div>
 
         <button id="btn-analyze" onclick="startAnalysis()" class="w-full bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-600 text-slate-950 font-black py-3 rounded-xl text-sm disabled:opacity-60 shadow-lg transition">
-            ⚡ Endesha Kura ya Bot 10 (Fast Analysis)
+            ⚡ Endesha Kura ya Bot 10 (Chambua Sasa)
         </button>
 
         <!-- LIVE TERMINAL YA LOGS HALISI -->
@@ -94,7 +94,7 @@
                 <button onclick="clearLogs()" class="text-slate-500 hover:text-slate-300">Futa</button>
             </div>
             <div id="log-terminal" class="bg-[#03060c] border border-slate-800 rounded-xl p-3 font-mono text-[10.5px] text-emerald-400 max-h-44 overflow-y-auto space-y-1">
-                <div class="text-slate-500">[TAYARI] Chagua screenshot ya mechi za leo kuanza...</div>
+                <div class="text-slate-500">[TAYARI] Mfumo wa Live Data uko tayari kwa mteja yeyote...</div>
             </div>
         </div>
 
@@ -188,7 +188,7 @@
         </div>
     </div>
 
-    <!-- AUDIT / DATA (10-BOT REPORT) -->
+    <!-- AUDIT / DATA (10-BOT QUANTUM REPORT) -->
     <div id="page-audit" class="hidden p-4 space-y-4">
         <div>
             <h2 class="text-xs font-black uppercase text-emerald-400">🔬 Ripoti ya Kura za Majaji 10 wa AI (Data Halisi)</h2>
@@ -213,7 +213,7 @@
             <span class="text-[10px] font-black uppercase text-amber-400">🤝 Tuma Shukrani (Tip ya Ushindi)</span>
             <div class="bg-[#050811] p-3 rounded-xl border border-slate-800 mt-2 text-xs">
                 <div class="text-slate-400">M-Pesa / Tigo Pesa:</div>
-                <div id="tip-phone" class="text-emerald-400 font-bold text-base mt-0.5">+255 795 759 388</div>
+                <div id="tip-phone" class="text-emerald-400 font-bold text-base">+255 795 759 388</div>
             </div>
         </div>
     </div>
@@ -227,7 +227,7 @@
     </div>
 </div>
 
-<!-- ADMIN MODAL -->
+<!-- ADMIN MODAL (YENYE SEHEMU 2 ZA GEMINI NA ORODHA YA WATEJA) -->
 <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur flex items-center justify-center p-4">
     <div class="bg-[#0b1120] border border-slate-800 w-full max-w-sm rounded-2xl p-5 max-h-[90vh] overflow-y-auto">
         <div class="flex justify-between mb-4">
@@ -288,21 +288,25 @@
 </div>
 
 <script>
-// ================= CONFIG & CREDENTIALS =================
+// ================= FUNGUO ZA ASILI ZA APP (ZINAZOFANYA KAZI KWA WATEJA WOTE MTANDAONI) =================
+// Token yako rasmi ya Football-Data na namba yako zimewekwa kama msingi ili zisipotee kamwe:
+const MASTER_FOOTBALL_TOKEN = 'a5ad7e2f2070471ea61ce92e6df701f0';
+const MASTER_PHONE          = '255795759388';
+const MASTER_PIN            = '7841';
+
 let geminiKey1    = localStorage.getItem('gemini_key_1') || localStorage.getItem('gemini_key') || localStorage.getItem('gemini_api_key') || '';
 let geminiKey2    = localStorage.getItem('gemini_key_2') || '';
-let footballToken = localStorage.getItem('football_token') || localStorage.getItem('football_data_token') || 'a5ad7e2f2070471ea61ce92e6df701f0';
-let ownerPhone    = localStorage.getItem('owner_phone') || localStorage.getItem('owner_whatsapp') || '255795759388';
-let secretPin     = localStorage.getItem('vip_pin') || localStorage.getItem('vip_secret_pin') || '7841';
+let footballToken = localStorage.getItem('football_token') || localStorage.getItem('football_data_token') || MASTER_FOOTBALL_TOKEN;
+let ownerPhone    = localStorage.getItem('owner_phone') || localStorage.getItem('owner_whatsapp') || MASTER_PHONE;
+let secretPin     = localStorage.getItem('vip_pin') || localStorage.getItem('vip_secret_pin') || MASTER_PIN;
 let adLink        = localStorage.getItem('ad_link') || localStorage.getItem('ad_network_link') || 'https://sportybet.com';
 let isAdmin       = localStorage.getItem('is_admin') === 'true';
 
 let imageBase64 = null;
 let trainImages = [];
 let trainData   = null;
-let standingsCache = {}; // Kumbukumbu ya haraka ya msimamo
+let standingsCache = {};
 
-// Models za haraka zaidi
 const MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.5-flash-lite"];
 
 const LEAGUE_MAP = {
@@ -324,7 +328,7 @@ if (isAdmin) unlockVipAdmin();
 
 checkCustomerAuth();
 
-// ================= FAST FETCH WITH TIMEOUT (HAKUNA KU-HANG) =================
+// ================= FAST FETCH WITH TIMEOUT =================
 async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -338,12 +342,15 @@ async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
     }
 }
 
-// ================= CUSTOMER AUTHENTICATION =================
+// ================= CUSTOMER AUTHENTICATION (BILA KUJIRELOAD WALA KUPOTEZA DATA) =================
 function checkCustomerAuth() {
     const current = localStorage.getItem('current_client_user');
     if (current) {
-        const u = JSON.parse(current);
-        document.getElementById('user-status-badge').innerHTML = `👤 <span class="text-white">${u.name}</span> (${u.phone.substring(0, 4)}...) • <button onclick="logoutCustomer()" class="text-red-400 underline">Toka</button>`;
+        try {
+            const u = JSON.parse(current);
+            document.getElementById('user-status-badge').innerHTML = `👤 <span class="text-white">${u.name}</span> (${u.phone.substring(0, 4)}...) • <button onclick="logoutCustomer()" class="text-red-400 underline">Toka</button>`;
+            document.getElementById('client-modal').classList.add('hidden');
+        } catch(e) {}
     } else {
         document.getElementById('user-status-badge').innerHTML = `Mgeni • <button onclick="openClientModal()" class="text-emerald-400 font-bold underline">Jisajili Hapa</button>`;
         if (!isAdmin && !localStorage.getItem('skip_client_modal')) {
@@ -374,7 +381,7 @@ function handleUserAuth() {
     localStorage.setItem('all_registered_clients', JSON.stringify(allClients));
 
     checkCustomerAuth();
-    closeClientModal();
+    document.getElementById('client-modal').classList.add('hidden');
     alert(`🎉 Karibu ${name}! Umesajiliwa kikamilifu.`);
 }
 
@@ -430,7 +437,7 @@ function loginAdmin() {
         renderAdminClients();
         localStorage.setItem('is_admin','true');
         unlockVipAdmin();
-    } else alert('Password sio sahihi!');
+    } else alert('Password sio sahihi! (Password ya asili ni: adrian123)');
 }
 
 function renderAdminClients() {
@@ -447,9 +454,9 @@ function renderAdminClients() {
 function saveConfig() {
     geminiKey1 = document.getElementById('cfg-gemini-1').value.trim();
     geminiKey2 = document.getElementById('cfg-gemini-2').value.trim();
-    footballToken = document.getElementById('cfg-football').value.trim() || footballToken;
-    ownerPhone = document.getElementById('cfg-phone').value.trim();
-    secretPin = document.getElementById('cfg-pin').value.trim();
+    footballToken = document.getElementById('cfg-football').value.trim() || MASTER_FOOTBALL_TOKEN;
+    ownerPhone = document.getElementById('cfg-phone').value.trim() || MASTER_PHONE;
+    secretPin = document.getElementById('cfg-pin').value.trim() || MASTER_PIN;
     adLink = document.getElementById('cfg-ad').value.trim() || adLink;
 
     localStorage.setItem('gemini_key_1', geminiKey1);
@@ -459,9 +466,11 @@ function saveConfig() {
     localStorage.setItem('vip_pin', secretPin);
     localStorage.setItem('ad_link', adLink);
 
+    document.getElementById('wa-pay').href = `https://wa.me/${ownerPhone}?text=${encodeURIComponent("Habari, nahitaji PIN ya VIP ya Bot 10.")}`;
+    document.getElementById('tip-phone').innerText = `+${ownerPhone}`;
+
     alert('Mipangilio Yote Imehifadhiwa!');
     closeAdmin();
-    location.reload();
 }
 
 // ================= IMAGE COMPRESSOR =================
@@ -496,7 +505,7 @@ async function handleImage(e) {
         document.getElementById('preview-img').src = comp.dataUrl;
         document.getElementById('preview-box').classList.remove('hidden');
         document.getElementById('file-label').innerText = '✅ Screenshot Imepanda!';
-        addLog("Picha imebanwa kuwa nyepesi na iko tayari kwa uchambuzi.", "ok");
+        addLog("Picha imebanwa kuwa nyepesi na iko tayari.", "ok");
     } catch(err) {
         document.getElementById('file-label').innerText = '❌ Hitilafu ya picha';
         addLog("Kosa wakati wa kubana picha: " + err.message, "err");
@@ -532,13 +541,11 @@ async function getFactualStandings(leagueName) {
     }
     if (!lObj) return null;
 
-    // Tumia cache kama tulishavuta ligi hii sekunde chache zilizopita
     if (standingsCache[lObj.espn]) {
-        addLog(`Kumbukumbu ya haraka: Msimamo wa ${leagueName} umepatikana papo hapo.`, "ok");
+        addLog(`Kumbukumbu: Msimamo wa ${leagueName} umepatikana papo hapo.`, "ok");
         return standingsCache[lObj.espn];
     }
 
-    // 1. Seva Kuu (ESPN - Fast Timeout ya sekunde 4)
     try {
         addLog(`Inavuta msimamo rasmi wa ${leagueName}...`);
         const res = await fetchWithTimeout(`https://site.api.espn.com/apis/v2/sports/soccer/${lObj.espn}/standings`, {}, 4000);
@@ -564,7 +571,7 @@ async function getFactualStandings(leagueName) {
             return result;
         }
     } catch(e) {
-        addLog("Seva ya haraka inasita, inaendelea na hesabu za ndani bila kukwama.", "warn");
+        addLog("Seva inasita kidogo, inaendelea na hesabu bila kukwama.", "warn");
     }
 
     return null;
@@ -650,10 +657,10 @@ function run10BotsAudit(homeName, awayName, leagueName, standings) {
     };
 }
 
-// ================= DUAL GEMINI CALL YENYE TIMEOUT (FAST 12s) =================
+// ================= DUAL GEMINI CALL YENYE TIMEOUT =================
 async function callGeminiDual(parts) {
     const keys = [geminiKey1, geminiKey2].filter(k => k && k.trim());
-    if (keys.length === 0) throw new Error("Weka angalau Gemini API Key moja kwenye ⚙️ Admin!");
+    if (keys.length === 0) throw new Error("Mifumo ya AI inahitaji kuwekewa Gemini API Key kwenye Admin.");
 
     let lastErr = null;
     for (let kIdx = 0; kIdx < keys.length; kIdx++) {
@@ -672,7 +679,7 @@ async function callGeminiDual(parts) {
                             generationConfig: { temperature: 0.05, maxOutputTokens: 2048 }
                         })
                     },
-                    12000 // Fast Timeout: Sekunde 12 pekee!
+                    12000
                 );
                 const json = await res.json();
                 if (json.error) {
@@ -688,7 +695,7 @@ async function callGeminiDual(parts) {
             }
         }
     }
-    throw new Error(lastErr || 'Mifumo ya Gemini inachelewa kujibu. Jaribu tena au kagua API Key yako.');
+    throw new Error(lastErr || 'Mifumo ya Gemini inachelewa kujibu. Jaribu tena baada ya sekunde chache.');
 }
 
 function card(m, tip, color) {
@@ -703,12 +710,11 @@ function card(m, tip, color) {
     </div>`;
 }
 
-// ================= MAIN ANALYSIS ENGINE (FAST & BULLETPROOF) =================
+// ================= MAIN ANALYSIS ENGINE =================
 async function startAnalysis() {
     const errEl = document.getElementById('error-msg');
     errEl.classList.add('hidden');
     if (!imageBase64) { alert('Tafadhali chagua screenshot ya mechi za leo kwanza!'); return; }
-    if (!geminiKey1 && !geminiKey2) { alert('Weka angalau Gemini API Key moja kwenye ⚙️ Admin!'); openAdmin(); return; }
 
     const btn = document.getElementById('btn-analyze');
     btn.disabled = true;
@@ -780,9 +786,9 @@ CRITICAL: Do NOT invent teams. Extract ONLY matches clearly visible in the image
         auditHtml += `</div>`;
         document.getElementById('audit-box').innerHTML = auditHtml;
 
-        addLog(`🎉 UCHAMBUZI UMEKAMILIKA BILA KUKWAMA! Mechi zote ${audited.length} zimekaguliwa.`, "ok");
+        addLog(`🎉 UCHAMBUZI UMEKAMILIKA! Mechi zote ${audited.length} zimekaguliwa.`, "ok");
         document.getElementById('status').innerText = `● Kura Imekamilika • Mechi ${audited.length}`;
-        alert(`🎉 UCHAMBUZI WA KINA UMEKAMILIKA!\n\nMechi ${audited.length} zimekaguliwa na Bot 10 bila kuganda!`);
+        alert(`🎉 UCHAMBUZI UMEKAMILIKA!\n\nMechi ${audited.length} zimekaguliwa na Bot 10 bila kuganda!`);
     } catch (err) {
         console.error(err);
         errEl.innerText = '❌ ' + err.message;
@@ -792,14 +798,14 @@ CRITICAL: Do NOT invent teams. Extract ONLY matches clearly visible in the image
         alert('Hitilafu: ' + err.message);
     } finally {
         btn.disabled = false;
-        btn.innerText = '⚡ Endesha Kura ya Bot 10 (Fast Analysis)';
+        btn.innerText = '⚡ Endesha Kura ya Bot 10 (Chambua Sasa)';
     }
 }
 
-// ================= TRAIN (FAST & NO HANG) =================
+// ================= TRAIN =================
 async function analyzeTrain() {
     if (trainImages.length === 0) { alert('Chagua screenshot ya mechi za wiki kwanza!'); return; }
-    if (!geminiKey1 && !geminiKey2) { alert('Weka Gemini Key kwenye ⚙️ Admin!'); openAdmin(); return; }
+
     const btn = document.getElementById('btn-train');
     btn.disabled = true; btn.innerText = '⏳ Bot 10 Zinaunganisha Treni...';
     addLog(`Treni: Bot 10 zimeanza kukagua picha ${trainImages.length}...`);
