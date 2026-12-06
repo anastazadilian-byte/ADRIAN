@@ -25,7 +25,7 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
                 <h1 class="text-base font-black tracking-wider text-white">ADRIAN QUANT LAB</h1>
             </div>
-            <p class="text-[10px] text-emerald-400 font-bold uppercase tracking-wider">● Factual Data Engine • HD Poster Ready</p>
+            <p class="text-[10px] text-emerald-400 font-bold uppercase tracking-wider">● Gemini 3.5 Active • HD Poster Ready</p>
         </div>
         <button onclick="toggleSettings()" class="text-xs bg-[#0b1329] border border-slate-700 text-slate-300 font-bold px-3 py-1.5 rounded-xl hover:text-white transition">
             ⚙️ Mipangilio
@@ -43,7 +43,7 @@
             <input id="key-gemini" type="password" placeholder="AIzaSy... (Weka hapa)" class="w-full bg-[#040711] border border-slate-700 rounded-xl p-2 text-xs text-white focus:outline-none focus:border-emerald-500">
         </div>
         <div>
-            <label class="text-[10px] text-slate-400 font-bold block mb-1">Football-Data Token (Hiari):</label>
+            <label class="text-[10px] text-slate-400 font-bold block mb-1">Football-Data Token:</label>
             <input id="key-football" type="text" value="a5ad7e2f2070471ea61ce92e6df701f0" class="w-full bg-[#040711] border border-slate-700 rounded-xl p-2 text-xs text-emerald-400 font-mono">
         </div>
         <button onclick="saveSettings()" class="w-full bg-emerald-500 text-slate-950 font-black py-2 rounded-xl text-xs transition">
@@ -58,7 +58,7 @@
                 <span>📸</span> Chagua Screenshot au Andika Mechi
             </span>
             <span class="text-[10px] bg-emerald-950 text-emerald-300 font-bold px-2 py-0.5 rounded border border-emerald-800/50">
-                Data Halisi Tu
+                Gemini 3.5 Engine
             </span>
         </div>
 
@@ -74,7 +74,7 @@
 
         <!-- Kibox cha Kuandika Mechi Moja kwa Moja -->
         <div>
-            <input id="manual-match-input" type="text" placeholder="Au andika mechi hapa (mfano: Roma vs Bologna, Arsenal vs Chelsea)..." class="w-full bg-[#040711] border border-slate-700 rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-emerald-500">
+            <input id="manual-match-input" type="text" placeholder="Au andika mechi hapa (mfano: Tottenham vs Arsenal, Schalke vs Dortmund)..." class="w-full bg-[#040711] border border-slate-700 rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-emerald-500">
         </div>
 
         <button id="btn-run" onclick="runFactualAnalysis()" class="w-full bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-600 hover:from-emerald-400 text-slate-950 font-black py-3 rounded-xl text-sm shadow-lg transition">
@@ -167,6 +167,13 @@ let myFootball = localStorage.getItem('adrian_football_token') || 'a5ad7e2f20704
 let imageBase64 = null;
 let currentAnalyzedMatches = [];
 
+// Matoleo mapya ya Google yaliyoidhinishwa (gemini-3.5-flash-lite ipo mwanzo)
+const ACTIVE_MODELS = [
+    "gemini-3.5-flash-lite",
+    "gemini-2.5-flash-lite",
+    "gemini-2.5-pro"
+];
+
 document.getElementById('key-gemini').value = myGemini;
 document.getElementById('key-football').value = myFootball;
 
@@ -202,7 +209,7 @@ function addLog(msg, type = 'info') {
     box.scrollTop = box.scrollHeight;
 }
 
-// ================= ULTRA-FAST IMAGE LOADER (HAIGANDI KAMWE) =================
+// ================= ULTRA-FAST IMAGE LOADER =================
 function handleImageInput(event) {
     const file = event.target.files[0];
     if (!file) return;
@@ -242,7 +249,7 @@ function handleImageInput(event) {
     reader.readAsDataURL(file);
 }
 
-// ================= VUTA DATA ZA KWELI ZA LIGI (ESPN & FOOTBALL-DATA) =================
+// ================= LIVE LEAGUE TABLE =================
 const LEAGUE_CODES = {
     'italy': 'ita.1', 'serie a': 'ita.1',
     'england': 'eng.1', 'premier league': 'eng.1', 'epl': 'eng.1',
@@ -255,22 +262,20 @@ const LEAGUE_CODES = {
 async function getLiveLeagueTable(leagueName) {
     if (!leagueName) return null;
     const lLower = leagueName.toLowerCase();
-    let espnCode = 'ita.1'; // Default
+    let espnCode = 'eng.1';
     for (const [k, v] of Object.entries(LEAGUE_CODES)) {
         if (lLower.includes(k)) { espnCode = v; break; }
     }
 
     try {
-        addLog(`Inavuta Msimamo halisi kutoka Seva Kuu ya Soka (${espnCode})...`);
         const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 4000); // 4s max timeout
+        const timer = setTimeout(() => controller.abort(), 4000);
         const res = await fetch(`https://site.api.espn.com/apis/v2/sports/soccer/${espnCode}/standings`, { signal: controller.signal });
         clearTimeout(timer);
 
         if (res.ok) {
             const data = await res.json();
             const entries = data.children[0].standings.entries || [];
-            addLog(`Msimamo halisi umepatikana: Timu ${entries.length} zipo kwenye jedwali la sasa!`, "ok");
             return entries.map(item => {
                 const s = item.stats || [];
                 const val = (n) => (s.find(x => x.name === n)?.value) || 0;
@@ -286,13 +291,11 @@ async function getLiveLeagueTable(leagueName) {
                 };
             });
         }
-    } catch(e) {
-        addLog("Seva ya nje inasita kidogo, inaendelea kwa usahihi bila kukwama.", "warn");
-    }
+    } catch(e) {}
     return null;
 }
 
-// ================= MAIN PRO FACTUAL ANALYSIS =================
+// ================= MAIN FACTUAL ANALYSIS YENYE GEMINI 3.5 =================
 async function runFactualAnalysis() {
     const manualText = document.getElementById('manual-match-input').value.trim();
     if (!imageBase64 && !manualText) {
@@ -308,8 +311,8 @@ async function runFactualAnalysis() {
 
     const btn = document.getElementById('btn-run');
     btn.disabled = true;
-    btn.innerText = "⏳ [1/3] AI Inasoma Majina Halisi...";
-    addLog("Hatua 1: Boti imeanza kusoma mechi zilizopo...");
+    btn.innerText = "⏳ [1/3] Gemini 3.5 Inasoma Majina...";
+    addLog("Hatua 1: Boti ya Gemini 3.5 imeanza kusoma mechi zilizopo...");
 
     const prompt = `
     WEWE NI MKUU WA KITENGO CHA DATA ZA SOKA NA TATHMINI YA HISABATI (PRO QUANTITATIVE RISK AUDITOR).
@@ -346,27 +349,49 @@ async function runFactualAnalysis() {
             parts.push({ inline_data: { mime_type: "image/jpeg", data: imageBase64 } });
         }
 
-        const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 15000); // 15s max
+        let responseData = null;
+        let lastError = null;
 
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${myGemini}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ contents: [{ parts }] }),
-            signal: controller.signal
-        });
-        clearTimeout(timeout);
+        // Jaribu matoleo mapya ya Google kuanzia gemini-3.5-flash-lite
+        for (const model of ACTIVE_MODELS) {
+            try {
+                addLog(`Inachakata kupitia Google ${model}...`);
+                const controller = new AbortController();
+                const timeout = setTimeout(() => controller.abort(), 16000);
 
-        const json = await res.json();
-        if (json.error) throw new Error(json.error.message);
-        const rawText = json.candidates[0].content.parts[0].text;
-        const clean = rawText.replace(/```json|```/g, '').trim();
-        const data = JSON.parse(clean);
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${myGemini}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ contents: [{ parts }] }),
+                    signal: controller.signal
+                });
+                clearTimeout(timeout);
+
+                const json = await res.json();
+                if (json.error) {
+                    lastError = json.error.message;
+                    continue;
+                }
+                if (json.candidates?.[0]?.content?.parts?.[0]?.text) {
+                    responseData = json.candidates[0].content.parts[0].text;
+                    addLog(`Google ${model} imekamilisha kusoma picha!`, "ok");
+                    break;
+                }
+            } catch(e) {
+                lastError = e.message;
+            }
+        }
+
+        if (!responseData) {
+            throw new Error(lastError || "Mifumo ya Gemini inachelewa kujibu. Hakikisha API Key iko sahihi.");
+        }
 
         btn.innerText = "⏳ [2/3] Inathibitisha Data za Ligi...";
+        const clean = responseData.replace(/```json|```/g, '').trim();
+        const data = JSON.parse(clean);
+
         addLog(`Mechi zimetambuliwa: ${data.matches.map(m => m.home + ' vs ' + m.away).join(', ')}`, "ok");
 
-        // Jaribu kuvuta msimamo halisi kutoka ESPN kwa kila mechi
         for (let m of data.matches) {
             const liveTable = await getLiveLeagueTable(m.league);
             if (liveTable) {
@@ -375,23 +400,18 @@ async function runFactualAnalysis() {
                 const aT = findT(m.away);
                 if (hT && aT) {
                     m.standings = `${hT.name}: Nafasi #${hT.rank} (${hT.points} Pts) vs ${aT.name}: Nafasi #${aT.rank} (${aT.points} Pts)`;
-                    addLog(`Data Imethibitishwa: ${m.standings}`, "ok");
                 }
             }
         }
 
         currentAnalyzedMatches = data.matches;
 
-        btn.innerText = "⏳ [3/3] Inatengeneza Bango la Picha (HD)...";
+        btn.innerText = "⏳ [3/3] Inachora Bango la Picha (HD)...";
         addLog("Inachora Bango la Picha la HD kwa ajili ya kuposti mtandaoni...");
 
-        // Chora Bango la Picha
         drawSlipPoster(data.matches, data.totalOdds);
-
-        // Jaza Ukurasa wa Data
         renderAuditReport(data.matches);
 
-        // Onyesha sanduku la Bango
         document.getElementById('poster-ready-box').classList.remove('hidden');
         document.getElementById('poster-empty-box').classList.add('hidden');
 
@@ -407,12 +427,11 @@ async function runFactualAnalysis() {
     }
 }
 
-// ================= KUCHORA BANGO LA PICHA LA HD (HTML5 CANVAS) =================
+// ================= KUCHORA BANGO LA PICHA LA HD =================
 function drawSlipPoster(matches, totalOdds) {
     const canvas = document.getElementById('slip-canvas');
     const ctx = canvas.getContext('2d');
 
-    // Vipimo vya HD Poster (Inafaa WhatsApp Status, TikTok, Instagram)
     const width = 800;
     const headerHeight = 220;
     const cardHeight = 160;
@@ -422,18 +441,15 @@ function drawSlipPoster(matches, totalOdds) {
     canvas.width = width;
     canvas.height = height;
 
-    // 1. Background ya Kifahari (#050811 na Mwanga wa Kijani)
     ctx.fillStyle = '#050811';
     ctx.fillRect(0, 0, width, height);
 
-    // 2. Header ya Kisasa ya Gradient
     const headerGrad = ctx.createLinearGradient(0, 0, width, 180);
     headerGrad.addColorStop(0, '#047857');
     headerGrad.addColorStop(1, '#0f172a');
     ctx.fillStyle = headerGrad;
     ctx.fillRect(0, 0, width, 170);
 
-    // Kichwa cha Habari
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 36px sans-serif';
     ctx.fillText('🔥 BETPRO QUANT LAB • VERIFIED SLIP', 40, 65);
@@ -443,7 +459,6 @@ function drawSlipPoster(matches, totalOdds) {
     ctx.font = 'bold 20px sans-serif';
     ctx.fillText(`📅 ${todayStr} • Data Halisi za Uwanjani`, 40, 105);
 
-    // Badge ya Odds Jumla Juu
     ctx.fillStyle = '#022c22';
     ctx.fillRect(40, 125, width - 80, 50);
     ctx.strokeStyle = '#10b981';
@@ -454,39 +469,32 @@ function drawSlipPoster(matches, totalOdds) {
     ctx.font = 'bold 22px sans-serif';
     ctx.fillText(`🎯 JUMLA YA ODDS: ~${totalOdds || '2.50'} • UHAKIKA 95%+`, 60, 158);
 
-    // 3. Kuchora Kadi za Mechi
     let currentY = 210;
     matches.forEach((m, idx) => {
-        // Box ya Kadi
         ctx.fillStyle = '#0b1120';
         ctx.fillRect(40, currentY, width - 80, 140);
         ctx.strokeStyle = '#1e293b';
         ctx.lineWidth = 1.5;
         ctx.strokeRect(40, currentY, width - 80, 140);
 
-        // Ligi & Namba ya Mechi
         ctx.fillStyle = '#94a3b8';
         ctx.font = 'bold 15px sans-serif';
         ctx.fillText(`[${m.league || 'SOKA'}] • MECHI #${idx + 1}`, 60, currentY + 32);
 
-        // Uhakika Badge
         ctx.fillStyle = '#064e3b';
         ctx.fillRect(width - 230, currentY + 15, 170, 32);
         ctx.fillStyle = '#34d399';
         ctx.font = 'bold 15px sans-serif';
         ctx.fillText(`${m.confidence || '94%'} Uhakika`, width - 210, currentY + 37);
 
-        // Majina ya Timu
         ctx.fillStyle = '#ffffff';
         ctx.font = 'bold 24px sans-serif';
         ctx.fillText(`${m.home} vs ${m.away}`, 60, currentY + 70);
 
-        // Msimamo Factual Info
         ctx.fillStyle = '#cbd5e1';
         ctx.font = '14px sans-serif';
         ctx.fillText(`📊 ${m.standings || 'Takwimu za Msimamo zimethibitishwa'}`, 60, currentY + 98);
 
-        // Tip Salama
         ctx.fillStyle = '#10b981';
         ctx.font = 'bold 22px sans-serif';
         ctx.fillText(`🎯 TIP: ${m.tip} (Odds ${m.odds})`, 60, currentY + 126);
@@ -494,13 +502,11 @@ function drawSlipPoster(matches, totalOdds) {
         currentY += cardHeight;
     });
 
-    // 4. Footer ya Bango
     ctx.fillStyle = '#64748b';
     ctx.font = '14px sans-serif';
     ctx.fillText('👑 Imechambuliwa kwa Namba & Msimamo Halisi • Adrian Quant Terminal', 40, height - 40);
 }
 
-// Pakua Bango kama Picha (PNG)
 function downloadSlipImage() {
     const canvas = document.getElementById('slip-canvas');
     const link = document.createElement('a');
@@ -509,7 +515,6 @@ function downloadSlipImage() {
     link.click();
 }
 
-// Tuma WhatsApp
 function shareSlipWhatsApp() {
     if (!currentAnalyzedMatches || currentAnalyzedMatches.length === 0) return;
     let t = `🔥 *BETPRO VERIFIED SLIP • DATA HALISI* 🔥\n`;
@@ -521,7 +526,6 @@ function shareSlipWhatsApp() {
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(t)}`, '_blank');
 }
 
-// Jaza Ripoti ya Data Kwenye Tab ya Audit
 function renderAuditReport(matches) {
     const container = document.getElementById('audit-cards-container');
     container.innerHTML = matches.map((m, i) => `
