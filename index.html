@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>1000X • Daily Football Tips</title>
+    <title>1000X • LiveScores & VIP Tips</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
@@ -11,11 +11,12 @@
         .navy-card { background: #0c152e; border: 1px solid #17254d; }
         .tab-active { border-bottom: 3px solid #fbbf24; color: #fbbf24; font-weight: 800; }
         .tab-inactive { color: #8da2c4; font-weight: 600; }
+        .custom-scrollbar::-webkit-scrollbar { display: none; }
     </style>
 </head>
 <body class="min-h-screen pb-20">
 
-<div class="max-w-md mx-auto min-h-screen bg-[#071026] border-x border-[#121f42] shadow-2xl">
+<div class="max-w-md mx-auto min-h-screen bg-[#071026] border-x border-[#121f42] shadow-2xl relative">
 
     <!-- TOP HEADER -->
     <header class="sticky top-0 z-40 bg-[#071026] border-b border-[#14234b] px-4 py-3 flex justify-between items-center">
@@ -23,28 +24,28 @@
             <span class="text-amber-400">1000X</span><span class="text-amber-400 text-xs">&#9733;</span>
         </div>
         <div class="flex items-center gap-2 text-xs">
-            <div class="bg-[#101b38] border border-amber-400/40 px-2.5 py-1 rounded-full text-amber-300 font-bold">
-                Coins: 0
-            </div>
+            <button onclick="switchTab('livescore')" class="px-2.5 py-1 bg-red-950/80 border border-red-800/60 text-red-400 font-bold rounded-full animate-pulse flex items-center gap-1">
+                <span>●</span> LiveScores
+            </button>
             <button onclick="toggleAdmin()" class="text-slate-400 hover:text-white font-bold px-2 py-1 bg-slate-900 rounded-lg">Admin</button>
         </div>
     </header>
 
-    <!-- 4 TABS KUU (KAMA PICHA YA 1 & 2) -->
-    <div class="grid grid-cols-4 bg-[#0a1430] border-b border-[#14234b] text-xs text-center">
+    <!-- 4 TABS KUU (ZIKIWEPO LIVESCORE WAZI) -->
+    <div class="grid grid-cols-4 bg-[#0a1430] border-b border-[#14234b] text-xs text-center font-bold">
         <button onclick="switchTab('free')" id="tab-btn-free" class="tab-active py-3">Free</button>
-        <button onclick="switchTab('paid')" id="tab-btn-paid" class="tab-inactive py-3">Paid</button>
+        <button onclick="switchTab('livescore')" id="tab-btn-livescore" class="tab-inactive py-3 text-red-400">🔴 Live</button>
         <button onclick="switchTab('vip')" id="tab-btn-vip" class="tab-inactive py-3">VIP</button>
         <button onclick="switchTab('success')" id="tab-btn-success" class="tab-inactive py-3">Success</button>
     </div>
 
-    <!-- AI SCREENSHOT UPLOADER -->
-    <div class="m-3 p-3 navy-card rounded-2xl border border-amber-500/30 flex justify-between items-center">
+    <!-- AI SCREENSHOT UPLOADER BANNER -->
+    <div class="m-3 p-3 navy-card rounded-2xl border border-amber-500/30 flex justify-between items-center shadow-lg">
         <div>
-            <span class="text-[9px] font-black uppercase text-amber-400">AI Vision Scanner</span>
+            <span class="text-[9px] font-black uppercase text-amber-400">AI Match Scanner</span>
             <p class="text-xs font-bold text-white">Pakia Screenshot ya Mechi</p>
         </div>
-        <label class="cursor-pointer bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-3 py-1.5 rounded-xl text-xs">
+        <label class="cursor-pointer bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-3 py-1.5 rounded-xl text-xs transition">
             Chagua Picha
             <input type="file" id="img-in" accept="image/*" class="hidden" onchange="handleImg(event)">
         </label>
@@ -63,102 +64,92 @@
         </div>
     </div>
 
-    <!-- ================= VIEW 1: FREE ================= -->
-    <div id="view-free" class="p-3 space-y-4">
+    <!-- ================= VIEW 1: FREE TIPS ================= -->
+    <div id="view-free" class="p-3 space-y-3.5">
 
-        <!-- COIN STORE BANNER -->
-        <div class="p-4 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-300 text-slate-950 flex justify-between items-center shadow-lg">
-            <div>
-                <span class="text-[9px] font-black uppercase bg-black/20 px-2 py-0.5 rounded">COIN STORE</span>
-                <h3 class="text-base font-black mt-1">GET COINS</h3>
-                <p class="text-[10px] font-bold">Unlock paid tips instantly</p>
-                <button onclick="switchTab('vip')" class="mt-2 bg-slate-950 text-white font-black text-[10px] px-3 py-1 rounded-lg">
-                    BUY NOW &gt;
-                </button>
-            </div>
-            <div class="text-3xl font-black">★</div>
-        </div>
-
-        <!-- MATCH OF THE DAY CARD (KAMA PICHA YA 1) -->
-        <div class="navy-card p-4 rounded-2xl space-y-3 border border-[#1d3163]">
-            <div class="flex justify-between text-[10px] font-bold border-b border-slate-800 pb-2">
+        <!-- MATCH OF THE DAY CARD -->
+        <div class="navy-card p-4 rounded-2xl space-y-3 border border-[#1d3163] shadow-xl">
+            <div class="flex justify-between text-[10.5px] font-bold border-b border-slate-800 pb-2">
                 <span class="text-amber-400 font-black">&#9733; MATCH OF THE DAY</span>
-                <span id="motd-league" class="text-slate-400">UEFA Europa League</span>
+                <span id="motd-league" class="text-slate-400">Premier League</span>
             </div>
 
             <div class="flex justify-between items-center py-1">
                 <div class="flex flex-col items-center flex-1 text-center">
-                    <span id="motd-home" class="font-bold text-xs text-white">Benfica</span>
-                    <div id="motd-home-form" class="flex gap-1 mt-1 text-[9px] font-black">
+                    <span id="motd-home" class="font-bold text-xs text-white">Arsenal</span>
+                    <div class="flex gap-1 mt-1 text-[8.5px] font-black">
                         <span class="w-4 h-4 rounded bg-emerald-500 text-slate-950 flex items-center justify-center">W</span>
                         <span class="w-4 h-4 rounded bg-emerald-500 text-slate-950 flex items-center justify-center">W</span>
                         <span class="w-4 h-4 rounded bg-emerald-500 text-slate-950 flex items-center justify-center">W</span>
-                        <span class="w-4 h-4 rounded bg-rose-500 text-white flex items-center justify-center">L</span>
-                        <span class="w-4 h-4 rounded bg-emerald-500 text-slate-950 flex items-center justify-center">W</span>
+                        <span class="w-4 h-4 rounded bg-amber-500 text-slate-950 flex items-center justify-center">D</span>
                     </div>
                 </div>
 
                 <div class="flex flex-col items-center px-2">
-                    <span id="motd-time" class="text-[10px] text-slate-400 font-bold mb-0.5">Thu 10:00 PM</span>
-                    <span id="motd-cd" class="font-mono font-black text-amber-400 text-base">20:59:28</span>
+                    <span id="motd-time" class="text-[10px] text-slate-400 font-bold mb-0.5">Leo 10:00 PM</span>
+                    <span id="motd-cd" class="font-mono font-black text-amber-400 text-base">18:42:15</span>
                     <span class="text-[8px] font-bold text-slate-500 uppercase tracking-wider">UNTIL KICK-OFF</span>
                 </div>
 
                 <div class="flex flex-col items-center flex-1 text-center">
-                    <span id="motd-away" class="font-bold text-xs text-white">Celtic</span>
-                    <div id="motd-away-form" class="flex gap-1 mt-1 text-[9px] font-black">
+                    <span id="motd-away" class="font-bold text-xs text-white">Chelsea</span>
+                    <div class="flex gap-1 mt-1 text-[8.5px] font-black">
                         <span class="w-4 h-4 rounded bg-emerald-500 text-slate-950 flex items-center justify-center">W</span>
                         <span class="w-4 h-4 rounded bg-rose-500 text-white flex items-center justify-center">L</span>
-                        <span class="w-4 h-4 rounded bg-rose-500 text-white flex items-center justify-center">L</span>
-                        <span class="w-4 h-4 rounded bg-rose-500 text-white flex items-center justify-center">L</span>
+                        <span class="w-4 h-4 rounded bg-amber-500 text-slate-950 flex items-center justify-center">D</span>
                         <span class="w-4 h-4 rounded bg-emerald-500 text-slate-950 flex items-center justify-center">W</span>
                     </div>
                 </div>
             </div>
 
-            <button onclick="switchTab('vip')" class="w-full py-2 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-black text-xs rounded-xl">
+            <button onclick="switchTab('vip')" class="w-full py-2 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-black text-xs rounded-xl shadow">
                 Our tip for this match is in VIP &gt;
             </button>
-
-            <!-- Poll -->
-            <div class="pt-2 border-t border-slate-800 text-[10px]">
-                <div class="flex justify-between text-slate-400 font-bold mb-1.5">
-                    <span>Who will win?</span>
-                    <span id="poll-cnt" class="text-slate-500">1,420 votes</span>
-                </div>
-                <div class="grid grid-cols-3 gap-1.5 text-center font-bold">
-                    <button onclick="vote('1')" class="p-1.5 bg-[#081024] border border-slate-800 rounded-lg text-slate-300">1</button>
-                    <button onclick="vote('X')" class="p-1.5 bg-[#081024] border border-slate-800 rounded-lg text-slate-300">X</button>
-                    <button onclick="vote('2')" class="p-1.5 bg-[#081024] border border-slate-800 rounded-lg text-slate-300">2</button>
-                </div>
-            </div>
         </div>
 
-        <!-- Free Tips List -->
+        <!-- ORODHA YA MECHI ZA BURE -->
         <div class="space-y-2">
-            <h3 class="text-xs font-black uppercase text-slate-400">Daily Free Selections</h3>
+            <h3 class="text-xs font-black uppercase text-slate-400 tracking-wider">Daily Predictions</h3>
             <div id="free-list" class="space-y-2">
                 <div class="navy-card p-3 rounded-xl flex justify-between items-center text-xs">
                     <div>
-                        <div class="text-[10px] text-slate-400">Premier League</div>
-                        <div class="font-bold text-white">Arsenal vs Chelsea</div>
-                        <div class="text-emerald-400 font-black mt-1">TIP: 1X & Over 1.5</div>
+                        <div class="text-[10px] text-slate-400">Serie A · 8:45 PM</div>
+                        <div class="font-bold text-white">Inter Milan vs Lazio</div>
+                        <div class="text-emerald-400 font-black mt-1">🎯 TIP: 1X & Over 1.5</div>
                     </div>
-                    <span class="w-8 h-8 rounded-full bg-amber-400 text-slate-950 font-black flex items-center justify-center text-xs">1.35</span>
+                    <span class="w-8 h-8 rounded-full bg-amber-400 text-slate-950 font-black flex items-center justify-center text-xs">1.32</span>
+                </div>
+                <div class="navy-card p-3 rounded-xl flex justify-between items-center text-xs">
+                    <div>
+                        <div class="text-[10px] text-slate-400">La Liga · 10:00 PM</div>
+                        <div class="font-bold text-white">Real Madrid vs Sevilla</div>
+                        <div class="text-emerald-400 font-black mt-1">🎯 TIP: Home Win (1)</div>
+                    </div>
+                    <span class="w-8 h-8 rounded-full bg-amber-400 text-slate-950 font-black flex items-center justify-center text-xs">1.45</span>
                 </div>
             </div>
         </div>
 
     </div>
 
-    <!-- ================= VIEW 2: PAID ================= -->
-    <div id="view-paid" class="hidden p-4 space-y-4 text-center">
-        <div class="navy-card p-6 rounded-2xl space-y-3">
-            <h3 class="text-base font-black text-white">Paid Tips Store</h3>
-            <p class="text-xs text-slate-300">Fungua mechi za malipo kwa TZS 1,000 tu kupitia M-Pesa:</p>
-            <button onclick="switchTab('vip')" class="w-full py-2.5 bg-amber-400 text-slate-950 font-black rounded-xl text-xs">
-                Fungua VIP Sasa &gt;
-            </button>
+    <!-- ================= VIEW 2: LIVESCORES (SCOREBAT LIVE 24/7) ================= -->
+    <div id="view-livescore" class="hidden p-3 space-y-3">
+        <div class="flex justify-between items-center">
+            <div>
+                <h2 class="text-xs font-black uppercase tracking-wider text-emerald-400">LiveScores Mubashara</h2>
+                <p class="text-[10px] text-slate-400">Matokeo, magoli na kadi za moja kwa moja:</p>
+            </div>
+            <span class="text-[10px] bg-red-950 text-red-400 border border-red-800/60 font-bold px-2.5 py-0.5 rounded-full animate-pulse">
+                ● LIVE NOW
+            </span>
+        </div>
+
+        <!-- IFRAME YA SCOREBAT INAYOFANYA KAZI SAA 24 BILA KUKWAMA -->
+        <div class="rounded-2xl overflow-hidden border border-[#17254d] bg-[#070d1e] shadow-2xl">
+            <iframe src="https://www.scorebat.com/embed/livescore/" 
+                    frameborder="0" width="100%" height="700" 
+                    style="width:100%;height:700px;border:none;background:#071026;">
+            </iframe>
         </div>
     </div>
 
@@ -167,50 +158,40 @@
         <div class="navy-card p-5 rounded-2xl border border-amber-500/40 space-y-3">
             <div class="flex justify-between items-center border-b border-slate-800 pb-2">
                 <span class="text-xs font-black uppercase text-amber-400">VIP Super Banker</span>
-                <span id="vip-status" class="text-[10px] bg-amber-950 text-amber-300 border border-amber-800/60 font-bold px-2 py-0.5 rounded-full">Imefungwa</span>
+                <span id="vip-status" class="text-[10px] bg-amber-950 text-amber-300 border border-amber-800/60 font-bold px-2 py-0.5 rounded-full">Imefungwa 🔒</span>
             </div>
 
             <div id="vip-content" class="filter blur-md select-none pointer-events-none opacity-40 transition space-y-2">
                 <div class="p-3 bg-[#081024] rounded-xl border border-slate-800 text-xs">
-                    <div class="text-[10px] text-slate-400">Champions League</div>
-                    <div class="font-bold text-white text-sm mt-0.5">Real Madrid vs AC Milan</div>
-                    <div class="text-amber-400 font-black mt-1">VIP TIP: Home Win & Over 1.5 (Odds 2.10)</div>
+                    <div class="text-[10px] text-slate-400">Champions League Special</div>
+                    <div class="font-bold text-white text-sm mt-0.5">Bayern Munich vs PSG</div>
+                    <div class="text-amber-400 font-black mt-1">🎯 VIP TIP: Home Win / Over 2.5 (Odds 2.15)</div>
                 </div>
             </div>
 
             <div id="vip-pay-box" class="p-3 bg-[#081024] rounded-xl border border-slate-800 text-center space-y-2">
                 <p class="text-xs text-slate-300">Lipia TZS 1,000 kupata PIN ya kufungua:</p>
                 <a id="wa-link" href="#" target="_blank" class="block w-full py-2 bg-emerald-500 text-slate-950 font-black rounded-xl text-xs">
-                    Lipia TZS 1,000 kwa M-Pesa
+                    Lipia TZS 1,000 kwa M-Pesa / Tigo
                 </a>
                 <div class="flex gap-2 pt-1">
-                    <input id="vip-pin" type="password" placeholder="PIN..." class="flex-1 bg-[#050a18] border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-center font-bold text-white">
+                    <input id="vip-pin" type="password" placeholder="PIN..." class="flex-1 bg-[#050a18] border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-center font-bold text-white focus:outline-none">
                     <button onclick="unlockVip()" class="bg-amber-400 text-slate-950 font-black px-4 py-1.5 rounded-xl text-xs">Fungua</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- ================= VIEW 4: SUCCESS TAB (KAMA PICHA YA 2) ================= -->
-    <div id="view-success" class="hidden p-3.5 space-y-3.5">
+    <!-- ================= VIEW 4: SUCCESS (HISTORIA YA USHINDI) ================= -->
+    <div id="view-success" class="hidden p-3 space-y-3.5">
         
         <!-- DATE SELECTOR STRIP -->
         <div class="flex gap-2 overflow-x-auto pb-1 text-center font-bold text-xs custom-scrollbar">
-            <button onclick="pickDate(this)" class="px-3.5 py-1.5 rounded-xl bg-[#0c152e] text-slate-400 border border-slate-800">
-                <span class="text-[8px] uppercase block">SUN</span>11
-            </button>
-            <button onclick="pickDate(this)" class="px-3.5 py-1.5 rounded-xl bg-[#0c152e] text-slate-400 border border-slate-800">
-                <span class="text-[8px] uppercase block">MON</span>12
-            </button>
-            <button onclick="pickDate(this)" class="px-3.5 py-1.5 rounded-xl bg-[#0c152e] text-slate-400 border border-slate-800">
-                <span class="text-[8px] uppercase block">TUE</span>13
-            </button>
-            <button onclick="pickDate(this)" class="px-3.5 py-1.5 rounded-xl bg-amber-400 text-slate-950">
-                <span class="text-[8px] uppercase block font-black">WED</span>14
-            </button>
-            <button onclick="pickDate(this)" class="px-3.5 py-1.5 rounded-xl bg-[#0c152e] text-slate-400 border border-slate-800">
-                <span class="text-[8px] uppercase block">THU</span>15
-            </button>
+            <button onclick="pickDate(this)" class="px-3.5 py-1.5 rounded-xl bg-[#0c152e] text-slate-400 border border-slate-800"><span class="text-[8px] uppercase block">SUN</span>11</button>
+            <button onclick="pickDate(this)" class="px-3.5 py-1.5 rounded-xl bg-[#0c152e] text-slate-400 border border-slate-800"><span class="text-[8px] uppercase block">MON</span>12</button>
+            <button onclick="pickDate(this)" class="px-3.5 py-1.5 rounded-xl bg-[#0c152e] text-slate-400 border border-slate-800"><span class="text-[8px] uppercase block">TUE</span>13</button>
+            <button onclick="pickDate(this)" class="px-3.5 py-1.5 rounded-xl bg-amber-400 text-slate-950"><span class="text-[8px] uppercase block font-black">WED</span>14</button>
+            <button onclick="pickDate(this)" class="px-3.5 py-1.5 rounded-xl bg-[#0c152e] text-slate-400 border border-slate-800"><span class="text-[8px] uppercase block">THU</span>15</button>
         </div>
 
         <!-- RESULT CARDS -->
@@ -226,7 +207,7 @@
                 </div>
                 <div class="flex justify-between items-center pt-2 border-t border-slate-800 text-xs">
                     <span class="text-slate-400 font-mono">Score: 0 - 1</span>
-                    <span class="px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 font-black text-[10px]">Won</span>
+                    <span class="px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 font-black text-[10px]">✔ Won</span>
                 </div>
             </div>
 
@@ -241,22 +222,7 @@
                 </div>
                 <div class="flex justify-between items-center pt-2 border-t border-slate-800 text-xs">
                     <span class="text-slate-400 font-mono">Score: 0 - 4</span>
-                    <span class="px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 font-black text-[10px]">Won</span>
-                </div>
-            </div>
-
-            <div class="navy-card p-3 rounded-xl space-y-2">
-                <div class="flex justify-between items-center text-xs">
-                    <div>
-                        <div class="text-[10px] text-slate-400">UEFA Youth League</div>
-                        <div class="font-bold text-white">LASK U19 vs Liverpool U19</div>
-                        <div class="text-[11px] font-black text-amber-300">Both Teams Score: Yes</div>
-                    </div>
-                    <span class="w-9 h-9 rounded-full bg-amber-400 text-slate-950 font-black text-xs flex items-center justify-center">2.05</span>
-                </div>
-                <div class="flex justify-between items-center pt-2 border-t border-slate-800 text-xs">
-                    <span class="text-slate-400 font-mono">Score: 1 - 2</span>
-                    <span class="px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 font-black text-[10px]">Won</span>
+                    <span class="px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 font-black text-[10px]">✔ Won</span>
                 </div>
             </div>
         </div>
@@ -269,8 +235,8 @@
 <div id="admin-box" class="hidden fixed inset-0 z-50 bg-black/90 p-4 flex items-center justify-center">
     <div class="navy-card w-full max-w-sm rounded-2xl p-5 space-y-3 text-xs">
         <div class="flex justify-between items-center border-b border-slate-800 pb-2">
-            <h3 class="font-black text-white text-sm">Mipangilio ya Mmiliki</h3>
-            <button onclick="toggleAdmin()" class="text-slate-400 font-bold">X</button>
+            <h3 class="font-black text-white text-sm">Mipangilio ya Mmiliki (Adrian)</h3>
+            <button onclick="toggleAdmin()" class="text-slate-400 font-bold">✕</button>
         </div>
         <div id="adm-gate" class="space-y-2">
             <input id="adm-pwd" type="password" placeholder="Password (adrian123)" class="w-full bg-[#050a18] border border-slate-700 rounded-xl p-2 text-white">
@@ -302,8 +268,9 @@ let imageBase64 = null;
 
 document.getElementById('wa-link').href = `https://wa.me/${ownerPhone}?text=${encodeURIComponent("Habari, nahitaji PIN ya VIP ya 1000X.")}`;
 
+// TAB SWITCHER
 function switchTab(t) {
-    ['free', 'paid', 'vip', 'success'].forEach(x => {
+    ['free', 'livescore', 'vip', 'success'].forEach(x => {
         document.getElementById('view-' + x).classList.add('hidden');
         document.getElementById('tab-btn-' + x).className = 'tab-inactive py-3';
     });
@@ -312,8 +279,8 @@ function switchTab(t) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// Countdown
-let sec = 75568;
+// COUNTDOWN TIMER
+let sec = 67335;
 setInterval(() => {
     if (sec > 0) {
         sec--;
@@ -324,11 +291,6 @@ setInterval(() => {
         if (el) el.innerText = `${h}:${m}:${s}`;
     }
 }, 1000);
-
-function vote(v) {
-    document.getElementById('poll-cnt').innerText = "1,421 votes (Kura Imepokelewa)";
-    alert("Kura yako imeingia!");
-}
 
 function pickDate(b) {
     b.parentElement.querySelectorAll('button').forEach(btn => btn.className = 'px-3.5 py-1.5 rounded-xl bg-[#0c152e] text-slate-400 border border-slate-800');
@@ -346,6 +308,39 @@ function handleImg(e) {
             const c = document.createElement('canvas');
             let w = img.width, h = img.height;
             if (w > 1000) { h = Math.round(h * 1000 / w); w = 1000; }
+            canvas_w = w; canvas_h = h;
             c.width = w; c.height = h;
             c.getContext('2d').drawImage(img, 0, 0, w, h);
-           
+            imageBase64 = c.toDataURL('image/jpeg', 0.8).split(',')[1];
+            document.getElementById('prev-img').src = c.toDataURL('image/jpeg', 0.8);
+            document.getElementById('prev-box').classList.remove('hidden');
+        };
+    };
+    r.readAsDataURL(f);
+}
+
+async function runAiScan() {
+    if (!imageBase64) return;
+    if (!myGemini) { alert("Weka Gemini API Key kwenye Admin!"); toggleAdmin(); return; }
+
+    const btn = document.getElementById('btn-scan');
+    btn.innerText = "Inachambua...";
+    btn.disabled = true;
+
+    const prompt = `Soma mechi kwenye screenshot. Toa Match of the Day, Free Tips 2, na VIP 1. Strict JSON pekee:
+    {"motd":{"league":"Ligi","home":"Timu A","away":"Timu B","time":"Leo 10:00 PM"},
+     "freeTips":[{"match":"Timu C vs D","league":"Ligi","tip":"1X & Over 1.5","odds":"1.30"}],
+     "vipTip":{"match":"Timu E vs F","league":"Ligi","tip":"Home Win (1)","odds":"2.10"}}`;
+
+    try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${myGemini}`, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type:'image/jpeg', data: imageBase64 } }] }] })
+        });
+        const json = await res.json();
+        const data = JSON.parse(json.candidates[0].content.parts[0].text.replace(/```json|```/g, '').trim());
+
+        document.getElementById('motd-league').innerText = data.motd.league;
+        document.getElementById('motd-home').innerText = data.motd.home;
+        document.getElementById('motd-away').innerT
