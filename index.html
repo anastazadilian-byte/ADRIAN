@@ -3,69 +3,71 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>1000X • LiveScores & VIP Tips</title>
+    <title>1000X • Daily Football Tips</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #071026; color: #f8fafc; }
         .navy-card { background: #0c152e; border: 1px solid #17254d; }
-        .tab-active { border-bottom: 3px solid #fbbf24; color: #fbbf24; font-weight: 800; }
-        .tab-inactive { color: #8da2c4; font-weight: 600; }
-        .custom-scrollbar::-webkit-scrollbar { display: none; }
+        .tab-active { border-bottom: 3px solid #fbbf24; color: #fbbf24; font-weight: 900; }
+        .tab-inactive { color: #8da2c4; font-weight: 700; }
     </style>
 </head>
-<body class="min-h-screen pb-20">
+<body class="min-h-screen pb-24 select-none">
 
 <div class="max-w-md mx-auto min-h-screen bg-[#071026] border-x border-[#121f42] shadow-2xl relative">
 
     <!-- TOP HEADER -->
-    <header class="sticky top-0 z-40 bg-[#071026] border-b border-[#14234b] px-4 py-3 flex justify-between items-center">
+    <header class="sticky top-0 z-30 bg-[#071026] border-b border-[#14234b] px-4 py-3.5 flex justify-between items-center">
         <div class="flex items-center gap-2 font-black text-lg text-white">
             <span class="text-amber-400">1000X</span><span class="text-amber-400 text-xs">&#9733;</span>
         </div>
         <div class="flex items-center gap-2 text-xs">
-            <button onclick="switchTab('livescore')" class="px-2.5 py-1 bg-red-950/80 border border-red-800/60 text-red-400 font-bold rounded-full animate-pulse flex items-center gap-1">
+            <button type="button" onclick="switchTab('livescore')" class="px-2.5 py-1 bg-red-950/90 border border-red-800 text-red-400 font-bold rounded-full animate-pulse flex items-center gap-1 cursor-pointer">
                 <span>●</span> LiveScores
             </button>
-            <button onclick="toggleAdmin()" class="text-slate-400 hover:text-white font-bold px-2 py-1 bg-slate-900 rounded-lg">Admin</button>
+            <button type="button" onclick="openAdmin()" class="text-slate-300 hover:text-white font-bold px-2.5 py-1 bg-slate-900 border border-slate-700 rounded-lg cursor-pointer">
+                Admin
+            </button>
         </div>
     </header>
 
-    <!-- 4 TABS KUU (ZIKIWEPO LIVESCORE WAZI) -->
+    <!-- 4 TABS KUU (ZOTE ZINABONYEZEKA) -->
     <div class="grid grid-cols-4 bg-[#0a1430] border-b border-[#14234b] text-xs text-center font-bold">
-        <button onclick="switchTab('free')" id="tab-btn-free" class="tab-active py-3">Free</button>
-        <button onclick="switchTab('livescore')" id="tab-btn-livescore" class="tab-inactive py-3 text-red-400">🔴 Live</button>
-        <button onclick="switchTab('vip')" id="tab-btn-vip" class="tab-inactive py-3">VIP</button>
-        <button onclick="switchTab('success')" id="tab-btn-success" class="tab-inactive py-3">Success</button>
+        <button type="button" onclick="switchTab('free')" id="tab-btn-free" class="tab-active py-3 cursor-pointer">Free</button>
+        <button type="button" onclick="switchTab('livescore')" id="tab-btn-livescore" class="tab-inactive py-3 text-red-400 cursor-pointer">🔴 Live</button>
+        <button type="button" onclick="switchTab('vip')" id="tab-btn-vip" class="tab-inactive py-3 cursor-pointer">VIP</button>
+        <button type="button" onclick="switchTab('success')" id="tab-btn-success" class="tab-inactive py-3 cursor-pointer">Success</button>
     </div>
 
-    <!-- AI SCREENSHOT UPLOADER BANNER -->
-    <div class="m-3 p-3 navy-card rounded-2xl border border-amber-500/30 flex justify-between items-center shadow-lg">
+    <!-- AI MATCH SCANNER (KITUFE KINACHOFUNGUA PICHA MOJA KWA MOJA) -->
+    <div class="m-3.5 p-3.5 navy-card rounded-2xl border border-amber-500/40 flex justify-between items-center shadow-xl">
         <div>
-            <span class="text-[9px] font-black uppercase text-amber-400">AI Match Scanner</span>
-            <p class="text-xs font-bold text-white">Pakia Screenshot ya Mechi</p>
+            <span class="text-[9.5px] font-black uppercase text-amber-400 block tracking-wider">AI MATCH SCANNER</span>
+            <p class="text-xs font-bold text-white mt-0.5">Upload a Match Screenshot</p>
         </div>
-        <label class="cursor-pointer bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-3 py-1.5 rounded-xl text-xs transition">
-            Chagua Picha
-            <input type="file" id="img-in" accept="image/*" class="hidden" onchange="handleImg(event)">
-        </label>
+        <!-- Kitufe kinachobonyeza faili moja kwa moja -->
+        <button type="button" onclick="triggerFileInput()" class="bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 active:scale-95 text-slate-950 font-black px-4 py-2 rounded-xl text-xs transition shadow-lg cursor-pointer">
+            Select Image
+        </button>
+        <input type="file" id="file-input-hidden" accept="image/*" class="hidden" onchange="onImageSelected(event)">
     </div>
 
-    <!-- PREVIEW BOX -->
-    <div id="prev-box" class="hidden mx-3 p-3 navy-card rounded-2xl space-y-2 border border-emerald-500/40">
+    <!-- PREVIEW YA PICHA ILIYOCHAGULIWA -->
+    <div id="preview-box" style="display: none;" class="mx-3.5 p-3 navy-card rounded-2xl space-y-2.5 border border-emerald-500/50">
         <div class="flex justify-between items-center text-xs">
-            <span class="text-emerald-400 font-bold">Picha Ipo Tayari:</span>
-            <button onclick="runAiScan()" id="btn-scan" class="bg-emerald-500 text-slate-950 font-black px-3 py-1 rounded-lg text-xs">
-                Chambua Sasa
+            <span class="text-emerald-400 font-bold">Picha Imewekwa:</span>
+            <button type="button" onclick="runScanNow()" id="btn-scan" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black px-3.5 py-1.5 rounded-lg text-xs cursor-pointer shadow">
+                Chambua Sasa ⚡
             </button>
         </div>
-        <div class="max-h-32 overflow-hidden rounded-xl bg-black">
-            <img id="prev-img" class="w-full object-contain">
+        <div class="max-h-36 overflow-hidden rounded-xl bg-black">
+            <img id="preview-img" class="w-full object-contain">
         </div>
     </div>
 
     <!-- ================= VIEW 1: FREE TIPS ================= -->
-    <div id="view-free" class="p-3 space-y-3.5">
+    <div id="view-free" class="p-3.5 space-y-4">
 
         <!-- MATCH OF THE DAY CARD -->
         <div class="navy-card p-4 rounded-2xl space-y-3 border border-[#1d3163] shadow-xl">
@@ -86,7 +88,7 @@
                 </div>
 
                 <div class="flex flex-col items-center px-2">
-                    <span id="motd-time" class="text-[10px] text-slate-400 font-bold mb-0.5">Leo 10:00 PM</span>
+                    <span id="motd-time" class="text-[10px] text-slate-400 font-bold mb-0.5">Today 10:00 PM</span>
                     <span id="motd-cd" class="font-mono font-black text-amber-400 text-base">18:42:15</span>
                     <span class="text-[8px] font-bold text-slate-500 uppercase tracking-wider">UNTIL KICK-OFF</span>
                 </div>
@@ -102,13 +104,13 @@
                 </div>
             </div>
 
-            <button onclick="switchTab('vip')" class="w-full py-2 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-black text-xs rounded-xl shadow">
+            <button type="button" onclick="switchTab('vip')" class="w-full py-2.5 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 text-slate-950 font-black text-xs rounded-xl shadow cursor-pointer">
                 Our tip for this match is in VIP &gt;
             </button>
         </div>
 
-        <!-- ORODHA YA MECHI ZA BURE -->
-        <div class="space-y-2">
+        <!-- DAILY PREDICTIONS LIST -->
+        <div class="space-y-2.5">
             <h3 class="text-xs font-black uppercase text-slate-400 tracking-wider">Daily Predictions</h3>
             <div id="free-list" class="space-y-2">
                 <div class="navy-card p-3 rounded-xl flex justify-between items-center text-xs">
@@ -132,19 +134,18 @@
 
     </div>
 
-    <!-- ================= VIEW 2: LIVESCORES (SCOREBAT LIVE 24/7) ================= -->
-    <div id="view-livescore" class="hidden p-3 space-y-3">
+    <!-- ================= VIEW 2: LIVESCORES (SCOREBAT) ================= -->
+    <div id="view-livescore" style="display: none;" class="p-3 space-y-3">
         <div class="flex justify-between items-center">
             <div>
                 <h2 class="text-xs font-black uppercase tracking-wider text-emerald-400">LiveScores Mubashara</h2>
-                <p class="text-[10px] text-slate-400">Matokeo, magoli na kadi za moja kwa moja:</p>
+                <p class="text-[10px] text-slate-400">Matokeo na magoli ya moja kwa moja:</p>
             </div>
             <span class="text-[10px] bg-red-950 text-red-400 border border-red-800/60 font-bold px-2.5 py-0.5 rounded-full animate-pulse">
                 ● LIVE NOW
             </span>
         </div>
 
-        <!-- IFRAME YA SCOREBAT INAYOFANYA KAZI SAA 24 BILA KUKWAMA -->
         <div class="rounded-2xl overflow-hidden border border-[#17254d] bg-[#070d1e] shadow-2xl">
             <iframe src="https://www.scorebat.com/embed/livescore/" 
                     frameborder="0" width="100%" height="700" 
@@ -154,7 +155,7 @@
     </div>
 
     <!-- ================= VIEW 3: VIP ================= -->
-    <div id="view-vip" class="hidden p-4 space-y-4">
+    <div id="view-vip" style="display: none;" class="p-4 space-y-4">
         <div class="navy-card p-5 rounded-2xl border border-amber-500/40 space-y-3">
             <div class="flex justify-between items-center border-b border-slate-800 pb-2">
                 <span class="text-xs font-black uppercase text-amber-400">VIP Super Banker</span>
@@ -169,32 +170,29 @@
                 </div>
             </div>
 
-            <div id="vip-pay-box" class="p-3 bg-[#081024] rounded-xl border border-slate-800 text-center space-y-2">
+            <div id="vip-pay-box" class="p-3 bg-[#081024] rounded-xl border border-slate-800 text-center space-y-2.5">
                 <p class="text-xs text-slate-300">Lipia TZS 1,000 kupata PIN ya kufungua:</p>
-                <a id="wa-link" href="#" target="_blank" class="block w-full py-2 bg-emerald-500 text-slate-950 font-black rounded-xl text-xs">
+                <a id="wa-link" href="#" target="_blank" class="block w-full py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black rounded-xl text-xs shadow-lg cursor-pointer">
                     Lipia TZS 1,000 kwa M-Pesa / Tigo
                 </a>
                 <div class="flex gap-2 pt-1">
-                    <input id="vip-pin" type="password" placeholder="PIN..." class="flex-1 bg-[#050a18] border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-center font-bold text-white focus:outline-none">
-                    <button onclick="unlockVip()" class="bg-amber-400 text-slate-950 font-black px-4 py-1.5 rounded-xl text-xs">Fungua</button>
+                    <input id="vip-pin" type="password" placeholder="Weka PIN..." class="flex-1 bg-[#050a18] border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-center font-bold text-white focus:outline-none focus:border-amber-400">
+                    <button type="button" onclick="unlockVip()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-4 py-1.5 rounded-xl text-xs cursor-pointer">Fungua</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- ================= VIEW 4: SUCCESS (HISTORIA YA USHINDI) ================= -->
-    <div id="view-success" class="hidden p-3 space-y-3.5">
-        
-        <!-- DATE SELECTOR STRIP -->
-        <div class="flex gap-2 overflow-x-auto pb-1 text-center font-bold text-xs custom-scrollbar">
-            <button onclick="pickDate(this)" class="px-3.5 py-1.5 rounded-xl bg-[#0c152e] text-slate-400 border border-slate-800"><span class="text-[8px] uppercase block">SUN</span>11</button>
-            <button onclick="pickDate(this)" class="px-3.5 py-1.5 rounded-xl bg-[#0c152e] text-slate-400 border border-slate-800"><span class="text-[8px] uppercase block">MON</span>12</button>
-            <button onclick="pickDate(this)" class="px-3.5 py-1.5 rounded-xl bg-[#0c152e] text-slate-400 border border-slate-800"><span class="text-[8px] uppercase block">TUE</span>13</button>
-            <button onclick="pickDate(this)" class="px-3.5 py-1.5 rounded-xl bg-amber-400 text-slate-950"><span class="text-[8px] uppercase block font-black">WED</span>14</button>
-            <button onclick="pickDate(this)" class="px-3.5 py-1.5 rounded-xl bg-[#0c152e] text-slate-400 border border-slate-800"><span class="text-[8px] uppercase block">THU</span>15</button>
+    <!-- ================= VIEW 4: SUCCESS ================= -->
+    <div id="view-success" style="display: none;" class="p-3 space-y-3.5">
+        <div class="flex gap-2 overflow-x-auto pb-1 text-center font-bold text-xs">
+            <button type="button" onclick="pickDate(this)" class="px-3.5 py-1.5 rounded-xl bg-[#0c152e] text-slate-400 border border-slate-800"><span class="text-[8px] uppercase block">SUN</span>11</button>
+            <button type="button" onclick="pickDate(this)" class="px-3.5 py-1.5 rounded-xl bg-[#0c152e] text-slate-400 border border-slate-800"><span class="text-[8px] uppercase block">MON</span>12</button>
+            <button type="button" onclick="pickDate(this)" class="px-3.5 py-1.5 rounded-xl bg-[#0c152e] text-slate-400 border border-slate-800"><span class="text-[8px] uppercase block">TUE</span>13</button>
+            <button type="button" onclick="pickDate(this)" class="px-3.5 py-1.5 rounded-xl bg-amber-400 text-slate-950"><span class="text-[8px] uppercase block font-black">WED</span>14</button>
+            <button type="button" onclick="pickDate(this)" class="px-3.5 py-1.5 rounded-xl bg-[#0c152e] text-slate-400 border border-slate-800"><span class="text-[8px] uppercase block">THU</span>15</button>
         </div>
 
-        <!-- RESULT CARDS -->
         <div class="space-y-2.5">
             <div class="navy-card p-3 rounded-xl space-y-2">
                 <div class="flex justify-between items-center text-xs">
@@ -207,7 +205,7 @@
                 </div>
                 <div class="flex justify-between items-center pt-2 border-t border-slate-800 text-xs">
                     <span class="text-slate-400 font-mono">Score: 0 - 1</span>
-                    <span class="px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 font-black text-[10px]">✔ Won</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-500 text-slate-950 font-black text-[10px]">✔ Won</span>
                 </div>
             </div>
 
@@ -222,29 +220,28 @@
                 </div>
                 <div class="flex justify-between items-center pt-2 border-t border-slate-800 text-xs">
                     <span class="text-slate-400 font-mono">Score: 0 - 4</span>
-                    <span class="px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 font-black text-[10px]">✔ Won</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-500 text-slate-950 font-black text-[10px]">✔ Won</span>
                 </div>
             </div>
         </div>
-
     </div>
 
 </div>
 
-<!-- ADMIN MODAL -->
-<div id="admin-box" class="hidden fixed inset-0 z-50 bg-black/90 p-4 flex items-center justify-center">
-    <div class="navy-card w-full max-w-sm rounded-2xl p-5 space-y-3 text-xs">
+<!-- ADMIN MODAL (INATUMIA DISPLAY NONE ILI ISIZUIE KIOO) -->
+<div id="admin-box" style="display: none;" class="fixed inset-0 z-50 bg-black/90 p-4 flex items-center justify-center">
+    <div class="navy-card w-full max-w-sm rounded-2xl p-5 space-y-3 text-xs border border-amber-500/40">
         <div class="flex justify-between items-center border-b border-slate-800 pb-2">
             <h3 class="font-black text-white text-sm">Mipangilio ya Mmiliki (Adrian)</h3>
-            <button onclick="toggleAdmin()" class="text-slate-400 font-bold">✕</button>
+            <button type="button" onclick="closeAdmin()" class="text-slate-400 font-bold text-sm cursor-pointer">✕</button>
         </div>
-        <div id="adm-gate" class="space-y-2">
-            <input id="adm-pwd" type="password" placeholder="Password (adrian123)" class="w-full bg-[#050a18] border border-slate-700 rounded-xl p-2 text-white">
-            <button onclick="authAdmin()" class="w-full bg-amber-400 text-slate-950 font-black py-2 rounded-xl">Ingia</button>
+        <div id="adm-gate" class="space-y-2.5">
+            <input id="adm-pwd" type="password" placeholder="Password (adrian123)" class="w-full bg-[#050a18] border border-slate-700 rounded-xl p-2.5 text-xs text-white focus:outline-none">
+            <button type="button" onclick="authAdmin()" class="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-black py-2 rounded-xl cursor-pointer">Ingia</button>
         </div>
-        <div id="adm-fields" class="hidden space-y-2">
+        <div id="adm-fields" style="display: none;" class="space-y-3">
             <div>
-                <label class="text-slate-400 block mb-1">Gemini API Key:</label>
+                <label class="text-slate-400 block mb-1">Google Gemini API Key:</label>
                 <input id="cfg-gem" type="password" class="w-full bg-[#050a18] border border-slate-700 rounded-xl p-2 text-white">
             </div>
             <div>
@@ -255,12 +252,13 @@
                 <label class="text-slate-400 block mb-1">VIP PIN ya Leo:</label>
                 <input id="cfg-pin" type="text" class="w-full bg-[#050a18] border border-slate-700 rounded-xl p-2 text-amber-400 font-bold">
             </div>
-            <button onclick="saveAdmin()" class="w-full bg-emerald-500 text-slate-950 font-black py-2 rounded-xl">Hifadhi</button>
+            <button type="button" onclick="saveAdmin()" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-2 rounded-xl cursor-pointer">Hifadhi Mabadiliko</button>
         </div>
     </div>
 </div>
 
 <script>
+// ================= DATA & VARIABLES =================
 let myGemini   = localStorage.getItem('adrian_gemini_key') || '';
 let ownerPhone = localStorage.getItem('adrian_phone') || '255795759388';
 let vipPin     = localStorage.getItem('adrian_vip_pin') || '7841';
@@ -268,79 +266,68 @@ let imageBase64 = null;
 
 document.getElementById('wa-link').href = `https://wa.me/${ownerPhone}?text=${encodeURIComponent("Habari, nahitaji PIN ya VIP ya 1000X.")}`;
 
-// TAB SWITCHER
+// 1. KUFUNGUA KIOO CHA PICHA BILA KUKWAMA
+function triggerFileInput() {
+    document.getElementById('file-input-hidden').click();
+}
+
+function onImageSelected(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+        const img = new Image();
+        img.src = ev.target.result;
+        img.onload = function() {
+            const canvas = document.createElement('canvas');
+            let w = img.width, h = img.height;
+            if (w > 1000) { h = Math.round(h * 1000 / w); w = 1000; }
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            imageBase64 = canvas.toDataURL('image/jpeg', 0.8).split(',')[1];
+            document.getElementById('prev-img').src = canvas.toDataURL('image/jpeg', 0.8);
+            document.getElementById('prev-box').style.display = 'block';
+        };
+    };
+    reader.readAsDataURL(file);
+}
+
+// 2. KUBADILISHA TAB BILA KUGANDA
 function switchTab(t) {
-    ['free', 'livescore', 'vip', 'success'].forEach(x => {
-        document.getElementById('view-' + x).classList.add('hidden');
-        document.getElementById('tab-btn-' + x).className = 'tab-inactive py-3';
+    const tabs = ['free', 'livescore', 'vip', 'success'];
+    tabs.forEach(function(x) {
+        document.getElementById('view-' + x).style.display = 'none';
+        document.getElementById('tab-btn-' + x).className = 'tab-inactive py-3 cursor-pointer';
     });
-    document.getElementById('view-' + t).classList.remove('hidden');
-    document.getElementById('tab-btn-' + t).className = 'tab-active py-3';
+    document.getElementById('view-' + t).style.display = 'block';
+    document.getElementById('tab-btn-' + t).className = 'tab-active py-3 cursor-pointer';
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// COUNTDOWN TIMER
+// 3. COUNTDOWN TIMER
 let sec = 67335;
-setInterval(() => {
+setInterval(function() {
     if (sec > 0) {
         sec--;
         let h = String(Math.floor(sec / 3600)).padStart(2, '0');
         let m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
         let s = String(sec % 60).padStart(2, '0');
         const el = document.getElementById('motd-cd');
-        if (el) el.innerText = `${h}:${m}:${s}`;
+        if (el) el.innerText = h + ":" + m + ":" + s;
     }
 }, 1000);
 
 function pickDate(b) {
-    b.parentElement.querySelectorAll('button').forEach(btn => btn.className = 'px-3.5 py-1.5 rounded-xl bg-[#0c152e] text-slate-400 border border-slate-800');
+    b.parentElement.querySelectorAll('button').forEach(function(btn) {
+        btn.className = 'px-3.5 py-1.5 rounded-xl bg-[#0c152e] text-slate-400 border border-slate-800';
+    });
     b.className = 'px-3.5 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-bold';
 }
 
-function handleImg(e) {
-    const f = e.target.files[0];
-    if (!f) return;
-    const r = new FileReader();
-    r.onload = ev => {
-        const img = new Image();
-        img.src = ev.target.result;
-        img.onload = () => {
-            const c = document.createElement('canvas');
-            let w = img.width, h = img.height;
-            if (w > 1000) { h = Math.round(h * 1000 / w); w = 1000; }
-            canvas_w = w; canvas_h = h;
-            c.width = w; c.height = h;
-            c.getContext('2d').drawImage(img, 0, 0, w, h);
-            imageBase64 = c.toDataURL('image/jpeg', 0.8).split(',')[1];
-            document.getElementById('prev-img').src = c.toDataURL('image/jpeg', 0.8);
-            document.getElementById('prev-box').classList.remove('hidden');
-        };
-    };
-    r.readAsDataURL(f);
-}
-
-async function runAiScan() {
+// 4. KUCHAMBUA PICHA KWA AI (GEMINI 3.5 FLASH LITE)
+async function runScanNow() {
     if (!imageBase64) return;
-    if (!myGemini) { alert("Weka Gemini API Key kwenye Admin!"); toggleAdmin(); return; }
-
-    const btn = document.getElementById('btn-scan');
-    btn.innerText = "Inachambua...";
-    btn.disabled = true;
-
-    const prompt = `Soma mechi kwenye screenshot. Toa Match of the Day, Free Tips 2, na VIP 1. Strict JSON pekee:
-    {"motd":{"league":"Ligi","home":"Timu A","away":"Timu B","time":"Leo 10:00 PM"},
-     "freeTips":[{"match":"Timu C vs D","league":"Ligi","tip":"1X & Over 1.5","odds":"1.30"}],
-     "vipTip":{"match":"Timu E vs F","league":"Ligi","tip":"Home Win (1)","odds":"2.10"}}`;
-
-    try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${myGemini}`, {
-            method: 'POST',
-            headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type:'image/jpeg', data: imageBase64 } }] }] })
-        });
-        const json = await res.json();
-        const data = JSON.parse(json.candidates[0].content.parts[0].text.replace(/```json|```/g, '').trim());
-
-        document.getElementById('motd-league').innerText = data.motd.league;
-        document.getElementById('motd-home').innerText = data.motd.home;
-        document.getElementById('motd-away').innerT
+    if (!myGemini) {
+        aler
