@@ -330,4 +330,102 @@ function pickDate(b) {
 async function runScanNow() {
     if (!imageBase64) return;
     if (!myGemini) {
-        aler
+        alert("Tafadhali weka Gemini API Key kwanza kwenye Admin!");
+        openAdmin();
+        return;
+    }
+
+    const btn = document.getElementById('btn-scan');
+    btn.innerText = "Inachambua...";
+    btn.disabled = true;
+
+    const prompt = `Soma mechi kwenye screenshot. Toa Match of the Day, Free Tips 2, na VIP 1. Strict JSON pekee:
+    {"motd":{"league":"Ligi","home":"Timu A","away":"Timu B","time":"Leo 10:00 PM"},
+     "freeTips":[{"match":"Timu C vs D","league":"Ligi","tip":"1X & Over 1.5","odds":"1.30"}],
+     "vipTip":{"match":"Timu E vs F","league":"Ligi","tip":"Home Win (1)","odds":"2.10"}}`;
+
+    try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${myGemini}`, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type:'image/jpeg', data: imageBase64 } }] }] })
+        });
+        const json = await res.json();
+        const data = JSON.parse(json.candidates[0].content.parts[0].text.replace(/```json|```/g, '').trim());
+
+        document.getElementById('motd-league').innerText = data.motd.league;
+        document.getElementById('motd-home').innerText = data.motd.home;
+        document.getElementById('motd-away').innerText = data.motd.away;
+        document.getElementById('motd-time').innerText = data.motd.time;
+
+        document.getElementById('free-list').innerHTML = data.freeTips.map(function(t) {
+            return `<div class="navy-card p-3 rounded-xl flex justify-between items-center text-xs">
+                <div>
+                    <div class="text-[10px] text-slate-400">${t.league}</div>
+                    <div class="font-bold text-white">${t.match}</div>
+                    <div class="text-emerald-400 font-black mt-1">TIP: ${t.tip}</div>
+                </div>
+                <span class="w-8 h-8 rounded-full bg-amber-400 text-slate-950 font-black flex items-center justify-center text-xs">${t.odds}</span>
+            </div>`;
+        }).join('');
+
+        document.getElementById('vip-content').innerHTML = `
+            <div class="p-3 bg-[#081024] rounded-xl border border-slate-800 text-xs">
+                <div class="text-[10px] text-slate-400">${data.vipTip.league}</div>
+                <div class="font-bold text-white text-sm mt-0.5">${data.vipTip.match}</div>
+                <div class="text-amber-400 font-black mt-1">VIP TIP: ${data.vipTip.tip} (Odds ${data.vipTip.odds})</div>
+            </div>
+        `;
+
+        document.getElementById('prev-box').style.display = 'none';
+        alert("Uchambuzi Umekamilika!");
+    } catch(err) {
+        alert("Hitilafu: " + err.message);
+    } finally {
+        btn.innerText = "Chambua Sasa ⚡";
+        btn.disabled = false;
+    }
+}
+
+// 5. VIP & ADMIN CONTROLS
+function unlockVip() {
+    if (document.getElementById('vip-pin').value.trim() === vipPin) {
+        document.getElementById('vip-content').classList.remove('blur-md', 'select-none', 'pointer-events-none', 'opacity-40');
+        document.getElementById('vip-pay-box').style.display = 'none';
+        document.getElementById('vip-status').innerText = "Imefunguliwa ✅";
+        alert("VIP Imefunguliwa!");
+    } else {
+        alert("PIN sio sahihi!");
+    }
+}
+
+function openAdmin() { document.getElementById('admin-box').style.display = 'flex'; }
+function closeAdmin() { document.getElementById('admin-box').style.display = 'none'; }
+
+function authAdmin() {
+    if (document.getElementById('adm-pwd').value === 'adrian123') {
+        document.getElementById('adm-gate').style.display = 'none';
+        document.getElementById('adm-fields').style.display = 'block';
+        document.getElementById('cfg-gem').value = myGemini;
+        document.getElementById('cfg-phn').value = ownerPhone;
+        document.getElementById('cfg-pin').value = vipPin;
+    } else {
+        alert("Password sio sahihi! (Password ni: adrian123)");
+    }
+}
+
+function saveAdmin() {
+    myGemini   = document.getElementById('cfg-gem').value.trim();
+    ownerPhone = document.getElementById('cfg-phn').value.trim();
+    vipPin     = document.getElementById('cfg-pin').value.trim();
+
+    localStorage.setItem('adrian_gemini_key', myGemini);
+    localStorage.setItem('adrian_phone', ownerPhone);
+    localStorage.setItem('adrian_vip_pin', vipPin);
+    alert("Mipangilio Imehifadhiwa!");
+    closeAdmin();
+    location.reload();
+}
+</script>
+</body>
+</html>
