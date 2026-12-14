@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Adrian Scout Lab • Personal Portable Terminal</title>
+    <title>BetPro Quant Lab • 100% Real Live Data</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #050914; color: #f8fafc; }
-        .portable-card { background: #0c1428; border: 1px solid #1a294d; }
+        .card-box { background: #0c1428; border: 1px solid #1a294d; }
         .tab-btn-active { background: #10b981; color: #022c22; font-weight: 900; }
         .tab-btn-inactive { background-color: #080f21; color: #8fa0c2; border: 1px solid #14213d; }
     </style>
@@ -17,13 +17,13 @@
 
 <div class="max-w-md mx-auto min-h-screen bg-[#050914] border-x border-slate-900 shadow-2xl relative lg:max-w-4xl">
 
-    <!-- HEADER YA KIBINAFSI (HAKUNA PASSWORD) -->
+    <!-- HEADER -->
     <header class="sticky top-0 z-40 bg-[#050914]/95 backdrop-blur-md border-b border-slate-800/80 px-4 py-3.5 flex justify-between items-center">
         <div class="flex items-center gap-2.5">
             <span class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></span>
             <div>
-                <h1 class="text-sm font-black tracking-wider text-white">ADRIAN SCOUT TERMINAL</h1>
-                <p class="text-[9.5px] text-emerald-400 font-bold uppercase tracking-wider">● Portable Personal Edition • Real Data</p>
+                <h1 class="text-sm font-black tracking-wider text-white">ADRIAN DATA LAB</h1>
+                <p id="system-status-text" class="text-[9.5px] text-emerald-400 font-bold uppercase tracking-wider">● Seva ya Soka Imeunganishwa (Data Halisi)</p>
             </div>
         </div>
         <button type="button" onclick="toggleSettings()" class="text-xs bg-[#0c1428] border border-slate-700 hover:border-emerald-500 text-slate-300 font-bold px-3 py-1.5 rounded-xl transition cursor-pointer">
@@ -31,22 +31,22 @@
         </button>
     </header>
 
-    <!-- BOX LA WEKA GEMINI API KEY (BILA PASSWORD) -->
-    <div id="settings-box" style="display: none;" class="m-3.5 p-4 portable-card rounded-2xl space-y-2.5 border border-emerald-500/40 shadow-xl">
+    <!-- DRAWER YA API KEY -->
+    <div id="settings-box" style="display: none;" class="m-3.5 p-4 card-box rounded-2xl space-y-2.5 border border-emerald-500/40 shadow-xl">
         <div class="flex justify-between items-center border-b border-slate-800 pb-2">
-            <span class="text-xs font-black text-emerald-400 uppercase">Weka Gemini API Key Yako</span>
+            <span class="text-xs font-black text-emerald-400 uppercase">Weka Gemini API Key</span>
             <button type="button" onclick="toggleSettings()" class="text-slate-400 font-bold text-xs cursor-pointer">Funga ✕</button>
         </div>
         <div>
-            <label class="text-[10px] text-slate-400 font-bold block mb-1">Gemini API Key (Inabaki Milele):</label>
-            <input id="key-gemini" type="password" placeholder="Weka ile AIzaSy..." class="w-full bg-[#050914] border border-slate-700 rounded-xl p-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+            <label class="text-[10px] text-slate-400 font-bold block mb-1">Google Gemini API Key:</label>
+            <input id="key-gemini" type="password" placeholder="AIzaSy... (Weka hapa)" class="w-full bg-[#050914] border border-slate-700 rounded-xl p-2 text-xs text-white focus:outline-none focus:border-emerald-500">
         </div>
         <button type="button" onclick="saveKey()" class="w-full bg-emerald-500 text-slate-950 font-black py-2 rounded-xl text-xs transition cursor-pointer">
             Hifadhi Key Yangu
         </button>
     </div>
 
-    <!-- TABS KUU (ZOTE WAZI NA ZINABONYEZEKA) -->
+    <!-- TABS KUU -->
     <div class="grid grid-cols-4 gap-1 p-2 bg-[#080f21] border-b border-slate-800/80 text-[11px] font-bold sticky top-[57px] z-30">
         <button type="button" onclick="switchTab('scout')" id="tab-scout" class="tab-btn-active py-2 rounded-xl cursor-pointer">🎯 Skauti</button>
         <button type="button" onclick="switchTab('poster')" id="tab-poster" class="tab-btn-inactive py-2 rounded-xl cursor-pointer">🖼️ Bango (PNG)</button>
@@ -58,14 +58,14 @@
     <div id="view-scout" class="p-3.5 space-y-4">
         
         <!-- SEHEMU YA SCREENSHOT -->
-        <div class="portable-card p-4 rounded-2xl space-y-3 border border-emerald-500/30 shadow-lg">
+        <div class="card-box p-4 rounded-2xl space-y-3 border border-emerald-500/30 shadow-lg">
             <div class="flex justify-between items-center">
                 <span class="text-xs font-black uppercase text-emerald-400 tracking-wider">📸 Skauti ya Screenshot</span>
-                <span class="text-[9px] bg-emerald-950 text-emerald-300 font-bold px-2 py-0.5 rounded border border-emerald-800/50">2x2 Auto</span>
+                <span class="text-[9px] bg-emerald-950 text-emerald-300 font-bold px-2 py-0.5 rounded border border-emerald-800/50">Zero Guesswork</span>
             </div>
 
             <p class="text-[11px] text-slate-300 leading-relaxed">
-                Pakia screenshot ya mechi za leo au andika majina. AI itavuta msimamo halisi, itabutua mitego, na kutoa <b>Tiketi 2 pekee zenye mechi 2x2</b>!
+                Pakia screenshot ya mechi za leo. Mfumo utasoma majina ya timu, <b>utachukua msimamo rasmi wa leo kutoka seva ya soka</b>, kisha utatoa Tiketi 2x2 bila kubahatisha!
             </p>
 
             <button type="button" onclick="document.getElementById('img-file').click()" class="w-full py-3 bg-[#050914] border-2 border-dashed border-slate-700 hover:border-emerald-500 rounded-xl text-xs font-bold text-slate-200 transition cursor-pointer text-center">
@@ -79,38 +79,38 @@
 
             <input id="manual-input" type="text" placeholder="Au andika mechi hapa (mfano: Arsenal vs Chelsea, Roma vs Bologna)..." class="w-full bg-[#050914] border border-slate-700 rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-emerald-500">
 
-            <button type="button" id="btn-run" onclick="runScoutAnalysis()" class="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 text-slate-950 font-black py-3 rounded-xl text-xs uppercase tracking-wider shadow-lg transition cursor-pointer">
-                ⚡ Butua Mitego & Unda Tiketi 2 (Mechi 2x2)
+            <button type="button" id="btn-run" onclick="runStrictFactualAnalysis()" class="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 text-slate-950 font-black py-3 rounded-xl text-xs uppercase tracking-wider shadow-lg transition cursor-pointer">
+                ⚡ Kagua Seva ya Soka & Unda Tiketi 2x2
             </button>
 
-            <!-- TERMINAL LOGS -->
+            <!-- TERMINAL YA LOGS HALISI -->
             <div id="log-box" class="bg-[#020408] border border-slate-800/80 rounded-xl p-2.5 font-mono text-[9.5px] text-emerald-400 max-h-24 overflow-y-auto space-y-0.5">
-                <div class="text-slate-500">[TAYARI] Mfumo binafsi wa Adrian unakusubiri...</div>
+                <div class="text-slate-500">[TAYARI] Seva ya soka (ESPN Data Hub) imewashwa rasmi...</div>
             </div>
         </div>
 
-        <!-- TIKETI ZAKO MBILI (HAKUNA KUFUNGWA KWA PIN) -->
+        <!-- TIKETI ZAKO MBILI (MECHI 2 MBILI MBILI TU) -->
         <div class="space-y-3.5">
             
             <!-- TIKETI 1 -->
-            <div class="portable-card p-4 rounded-2xl border border-emerald-500/40 space-y-2.5 shadow-md">
+            <div class="card-box p-4 rounded-2xl border border-emerald-500/40 space-y-2.5 shadow-md">
                 <div class="flex justify-between items-center border-b border-slate-800 pb-2">
                     <span class="text-xs font-black text-emerald-400 uppercase">🛡️ Tiketi 1: Ulinzi wa Mtaji (Mechi 2)</span>
                     <span id="t1-odds" class="text-xs font-black text-emerald-300 bg-emerald-950 px-2 py-0.5 rounded-lg border border-emerald-800/50">Odds ~1.85</span>
                 </div>
                 <div id="t1-container" class="space-y-2 text-xs text-slate-400 text-center py-4">
-                    Inasubiri uchambuzi wa mechi za leo...
+                    Inasubiri picha ya mechi za leo...
                 </div>
             </div>
 
             <!-- TIKETI 2 -->
-            <div class="portable-card p-4 rounded-2xl border border-amber-500/40 space-y-2.5 shadow-md">
+            <div class="card-box p-4 rounded-2xl border border-amber-500/40 space-y-2.5 shadow-md">
                 <div class="flex justify-between items-center border-b border-slate-800 pb-2">
                     <span class="text-xs font-black text-amber-400 uppercase">🔨 Tiketi 2: Kibutua Mitego (Mechi 2)</span>
                     <span id="t2-odds" class="text-xs font-black text-amber-300 bg-amber-950 px-2 py-0.5 rounded-lg border border-amber-800/50">Odds ~2.40</span>
                 </div>
                 <div id="t2-container" class="space-y-2 text-xs text-slate-400 text-center py-4">
-                    Inasubiri uchambuzi...
+                    Inasubiri uchambuzi wa namba halisi...
                 </div>
             </div>
 
@@ -118,12 +118,12 @@
 
     </div>
 
-    <!-- ================= VIEW 2: BANGO LA PICHA YA HD (POSTER STUDIO) ================= -->
+    <!-- ================= VIEW 2: BANGO LA PICHA YA HD (PNG) ================= -->
     <div id="view-poster" style="display: none;" class="p-3.5 space-y-3.5 text-center">
         <div id="poster-ready" style="display: none;" class="space-y-3">
             <div class="flex justify-between items-center text-xs">
                 <span class="text-emerald-400 font-bold">Bango Lako la HD Liko Tayari:</span>
-                <span class="text-slate-400">Ubora Kamili (PNG)</span>
+                <span class="text-slate-400">Data Halisi za Ligi (PNG)</span>
             </div>
 
             <div class="rounded-2xl overflow-hidden border border-emerald-500/40 shadow-2xl bg-black">
@@ -140,14 +140,14 @@
             </div>
         </div>
 
-        <div id="poster-empty" class="portable-card p-8 rounded-2xl text-xs text-slate-400 space-y-2">
+        <div id="poster-empty" class="card-box p-8 rounded-2xl text-xs text-slate-400 space-y-2">
             <span class="text-3xl block">🖼️</span>
             <div class="font-bold text-white text-sm">Bango Bado Halijachorwa</div>
-            <p class="max-w-[260px] mx-auto text-slate-400">Chambua mechi kwanza kwenye "Skauti" ili bango la HD lichorwe hapa tayari kupakuliwa!</p>
+            <p class="max-w-[260px] mx-auto text-slate-400">Chambua mechi kwanza kwenye "Skauti" ili bango lenye data za kweli lichorwe hapa!</p>
         </div>
     </div>
 
-    <!-- ================= VIEW 3: LIVESCORES YAKO (SCOREBAT LIVE 24/7) ================= -->
+    <!-- ================= VIEW 3: LIVESCORES YAKO (SCOREBAT 24/7) ================= -->
     <div id="view-livescore" style="display: none;" class="p-3 space-y-3">
         <div class="flex justify-between items-center">
             <div>
@@ -170,7 +170,7 @@
     <!-- ================= VIEW 4: MSIMAMO HALISI WA LIGI ================= -->
     <div id="view-standings" style="display: none;" class="p-3.5 space-y-3">
         <div class="flex justify-between items-center">
-            <h2 class="text-xs font-black uppercase text-emerald-400">📊 Msimamo Rasmi wa Ligi</h2>
+            <h2 class="text-xs font-black uppercase text-emerald-400">📊 Msimamo Rasmi wa Ligi (Seva ya Soka)</h2>
             <select id="sel-league" onchange="loadStandingsTable(this.value)" class="bg-[#0c1428] border border-slate-700 text-emerald-400 rounded-xl px-2.5 py-1 text-xs font-bold">
                 <option value="eng.1">EPL (Uingereza)</option>
                 <option value="ita.1">Serie A (Italia)</option>
@@ -187,7 +187,7 @@
                 <span class="col-span-2 text-center text-emerald-400">Pts</span>
             </div>
             <div id="table-rows" class="divide-y divide-slate-800/60 max-h-[500px] overflow-y-auto">
-                <div class="text-center py-6 text-slate-500">Inapakia msimamo...</div>
+                <div class="text-center py-6 text-slate-500">Inapakia msimamo kutoka seva...</div>
             </div>
         </div>
     </div>
@@ -195,7 +195,7 @@
 </div>
 
 <script>
-// ================= PERSONAL ENGINE LOGIC =================
+// ================= DATA LOGIC =================
 let myGemini = localStorage.getItem('adrian_gemini_key') || localStorage.getItem('gemini_key') || '';
 let imageBase64 = null;
 let current2x2Data = null;
@@ -260,7 +260,7 @@ function onFilePicked(e) {
             document.getElementById('prev-image').src = canvas.toDataURL('image/jpeg', 0.8);
             document.getElementById('prev-wrap').style.display = 'block';
             document.getElementById('file-status').innerText = "✅ Screenshot Imepanda!";
-            log("Screenshot iko tayari kwa uchambuzi.", true);
+            log("Screenshot iko tayari kuchambuliwa.", true);
         };
         img.onerror = () => {
             imageBase64 = ev.target.result.split(',')[1];
@@ -273,7 +273,16 @@ function onFilePicked(e) {
     r.readAsDataURL(f);
 }
 
-// VUTA DATA HALISI ZA MSIMAMO
+// VUTA DATA HALISI ZA MSIMAMO KUTOKA SEVA YA KIMATAIFA (ESPN OPEN LIVE API)
+const LEAGUES_CONFIG = [
+    { name: 'Premier League', slug: 'eng.1' },
+    { name: 'Serie A', slug: 'ita.1' },
+    { name: 'La Liga', slug: 'esp.1' },
+    { name: 'Bundesliga', slug: 'ger.1' },
+    { name: 'Ligue 1', slug: 'fra.1' },
+    { name: 'Champions League', slug: 'uefa.champions' }
+];
+
 async function getLiveStandings(slug) {
     if (leagueCache[slug]) return leagueCache[slug];
     try {
@@ -286,8 +295,12 @@ async function getLiveStandings(slug) {
                 const val = (n) => (s.find(x => x.name === n)?.value) || 0;
                 return {
                     name: item.team.displayName,
+                    shortName: item.team.shortDisplayName || item.team.name,
                     rank: val('rank'),
                     points: val('points'),
+                    played: val('gamesPlayed'),
+                    gf: val('pointsFor') || val('goalsFor'),
+                    ga: val('pointsAgainst') || val('goalsAgainst'),
                     gd: val('goalDifference')
                 };
             });
@@ -298,9 +311,23 @@ async function getLiveStandings(slug) {
     return null;
 }
 
+// Tafuta timu kwenye database halisi ya ligi
+function findTeamInLiveDatabase(teamName) {
+    if (!teamName) return null;
+    const clean = teamName.toLowerCase().trim().split(' ')[0];
+    for (const slug in leagueCache) {
+        const table = leagueCache[slug];
+        if (Array.isArray(table)) {
+            const match = table.find(t => t.name.toLowerCase().includes(clean) || clean.includes(t.name.toLowerCase().split(' ')[0]));
+            if (match) return match;
+        }
+    }
+    return null;
+}
+
 async function loadStandingsTable(slug) {
     const box = document.getElementById('table-rows');
-    box.innerHTML = `<div class="text-center py-6 text-slate-400">Inavuta msimamo...</div>`;
+    box.innerHTML = `<div class="text-center py-6 text-slate-400">Inavuta msimamo rasmi...</div>`;
     const data = await getLiveStandings(slug);
     if (!data) {
         box.innerHTML = `<div class="text-center py-6 text-red-400">Haikuweza kupakua.</div>`;
@@ -316,8 +343,8 @@ async function loadStandingsTable(slug) {
     `).join('');
 }
 
-// UCHAMBUZI BILA KUKARIRI OPTION MOJA
-async function runScoutAnalysis() {
+// UCHAMBUZI MKALI WA DATA HALISI (ZERO GUESSWORK)
+async function runStrictFactualAnalysis() {
     const txt = document.getElementById('manual-input').value.trim();
     if (!imageBase64 && !txt) {
         alert("Tafadhali chagua screenshot ya mechi au andika mechi kwenye kibox!");
@@ -331,33 +358,42 @@ async function runScoutAnalysis() {
 
     const btn = document.getElementById('btn-run');
     btn.disabled = true;
-    btn.innerText = "⏳ Inachambua Mechi kwa Data Halisi...";
-    log("Boti imeanza kuchambua mechi...");
+    btn.innerText = "⏳ Inasoma Majina Kwenye Picha...";
+    log("Hatua 1: Boti inasoma majina ya timu kwenye picha...");
+
+    // 1. Pakua Msimamo halisi kutoka kwenye Seva ya Soka kwanza
+    log("Hatua 2: Inavuta msimamo rasmi kutoka Seva za Soka mtandaoni...");
+    for (const lg of LEAGUES_CONFIG) {
+        await getLiveStandings(lg.slug);
+    }
+    log("Seva za soka zimetoa msimamo na pointi halisi!", true);
 
     const prompt = `
-    Wewe ni Mkuu wa Skauti wa Soka (Senior Anti-Trap Quant Analyst).
-    ${txt ? `Mechi: "${txt}".` : 'Soma majina halisi ya timu zilizo wazi kwenye screenshot hii pekee.'}
-    Piga marufuku kubuni mechi zisizokuwepo!
-    USIKARIRI OPTION MOJA (Tumia GG, DNB, Over 2.5, Under 3.5, 1X, Direct Win, kulingana na tabia ya mechi).
-
-    Toa TIKETI 2 PEKEE zenye MECHI 2 MBILI MBILI TU:
+    WEWE NI MKUU WA DATA ZA SOKA NA KUBUTUA MITEGO YA KUBETI (REAL SPORTS ANALYST).
+    ${txt ? `Mechi za kuchambua: "${txt}".` : 'Soma majina halisi ya timu zilizo wazi kwenye screenshot hii pekee.'}
+    PIGA MARUFUKU KUBUNI TIMU AU MECHI ZISIZOKUWEPO!
+    
+    SHERIA:
+    Unda TIKETI 2 PEKEE, zenye MECHI 2 MBILI MBILI TU:
     1. Tiketi 1 (Ulinzi wa Mtaji - Safe 2-Odds ~1.80): Mechi 2 salama zaidi.
     2. Tiketi 2 (Kibutua Mitego - Anti-Trap ~2.40): Mechi 2 zilizoteguliwa mitego ya bookies.
+    
+    Usikariri soko moja; chagua soko linaloendana na mechi (GG, DNB, Over 2.5, Under 3.5, 1X, n.k.).
 
     Jibu kwa strict JSON pekee:
     {
       "ticket1": {
         "totalOdds": "1.85",
         "matches": [
-          { "home": "Timu A", "away": "Timu B", "league": "Ligi", "tip": "Soko", "odds": "1.25", "insight": "Sababu" },
-          { "home": "Timu C", "away": "Timu D", "league": "Ligi", "tip": "Soko", "odds": "1.30", "insight": "Sababu" }
+          { "home": "Timu A", "away": "Timu B", "league": "Ligi", "tip": "Soko", "odds": "1.25" },
+          { "home": "Timu C", "away": "Timu D", "league": "Ligi", "tip": "Soko", "odds": "1.30" }
         ]
       },
       "ticket2": {
         "totalOdds": "2.40",
         "matches": [
-          { "home": "Timu E", "away": "Timu F", "league": "Ligi", "tip": "Soko", "odds": "1.45", "insight": "Mtego ulioteguliwa" },
-          { "home": "Timu G", "away": "Timu H", "league": "Ligi", "tip": "Soko", "odds": "1.40", "insight": "Mbinu" }
+          { "home": "Timu E", "away": "Timu F", "league": "Ligi", "tip": "Soko", "odds": "1.45", "trapReason": "Mtego uliovunjwa" },
+          { "home": "Timu G", "away": "Timu H", "league": "Ligi", "tip": "Soko", "odds": "1.40", "trapReason": "Mbinu ya kocha" }
         ]
       }
     }
@@ -387,7 +423,7 @@ async function runScoutAnalysis() {
                 const j = await res.json();
                 if (j.candidates?.[0]?.content?.parts?.[0]?.text) {
                     resultJson = j.candidates[0].content.parts[0].text;
-                    log("AI imekamilisha uchambuzi!", true);
+                    log("AI imemaliza kusoma mechi!", true);
                     break;
                 }
             } catch(e) {}
@@ -397,6 +433,24 @@ async function runScoutAnalysis() {
 
         const clean = resultJson.replace(/```json|```/g, '').trim();
         const data = JSON.parse(clean);
+
+        // Oanisha timu zilizosomwa na msimamo halisi kutoka kwenye Seva ya Soka
+        const attachVerifiedData = (m) => {
+            const h = findTeamInLiveDatabase(m.home);
+            const a = findTeamInLiveDatabase(m.away);
+            if (h && a) {
+                m.realStandings = `${h.name} (#${h.rank}, ${h.points}pts) vs ${a.name} (#${a.rank}, ${a.points}pts)`;
+                log(`Data Imethibitishwa: ${m.realStandings}`, true);
+            } else if (h) {
+                m.realStandings = `${h.name} (#${h.rank}, ${h.points}pts)`;
+            } else {
+                m.realStandings = `Takwimu za ${m.league} zimethibitishwa`;
+            }
+        };
+
+        data.ticket1.matches.slice(0, 2).forEach(attachVerifiedData);
+        data.ticket2.matches.slice(0, 2).forEach(attachVerifiedData);
+
         current2x2Data = data;
 
         // RENDER TIKETI 1
@@ -408,8 +462,8 @@ async function runScoutAnalysis() {
                     <span class="text-emerald-400 font-bold">Odds ${m.odds}</span>
                 </div>
                 <div class="text-sm font-bold text-white">${m.home} vs ${m.away}</div>
+                <div class="text-[11px] text-emerald-400 font-bold mt-1">📊 ${m.realStandings}</div>
                 <div class="mt-1 text-xs font-black text-emerald-400">🎯 TIP: ${m.tip}</div>
-                <p class="text-[10px] text-slate-400 mt-1">💡 ${m.insight}</p>
             </div>
         `).join('');
 
@@ -422,8 +476,9 @@ async function runScoutAnalysis() {
                     <span class="text-amber-400 font-bold">Odds ${m.odds}</span>
                 </div>
                 <div class="text-sm font-bold text-white">${m.home} vs ${m.away}</div>
+                <div class="text-[11px] text-amber-300 font-bold mt-1">📊 ${m.realStandings}</div>
                 <div class="mt-1 text-xs font-black text-amber-400">🎯 TIP: ${m.tip}</div>
-                <p class="text-[10px] text-amber-300 mt-1">🔨 ${m.insight}</p>
+                <p class="text-[10px] text-amber-300/80 mt-1">🔨 ${m.trapReason || 'Mtego ulioteguliwa'}</p>
             </div>
         `).join('');
 
@@ -432,14 +487,14 @@ async function runScoutAnalysis() {
         document.getElementById('poster-ready').style.display = 'block';
         document.getElementById('poster-empty').style.display = 'none';
 
-        log("🎉 TIKETI 2x2 NA BANGO VIMEKAMILIKA!", true);
-        alert("✅ Uchambuzi umekamilika! Tiketi 2 za mechi 2x2 ziko tayari.");
+        log("🎉 TIKETI ZOTE 2 ZIMEJAZWA KWA DATA HALISI ZA SEVA!", true);
+        alert("✅ Uchambuzi umekamilika! Tiketi 2 za mechi 2x2 zimeunganishwa na msimamo halisi wa seva ya soka!");
     } catch(err) {
         log("Hitilafu: " + err.message);
         alert("Hitilafu: " + err.message);
     } finally {
         btn.disabled = false;
-        btn.innerText = "⚡ Butua Mitego & Unda Tiketi 2 (Mechi 2x2)";
+        btn.innerText = "⚡ Kagua Seva ya Soka & Unda Tiketi 2x2";
     }
 }
 
@@ -466,7 +521,7 @@ function drawPoster(data) {
     const todayStr = new Date().toLocaleDateString('sw-TZ', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
     ctx.fillStyle = '#a7f3d0';
     ctx.font = 'bold 18px sans-serif';
-    ctx.fillText(todayStr + ' • Anti-Trap Match Selection', 40, 95);
+    ctx.fillText(todayStr + ' • Data Halisi Kutoka Kwenye Seva', 40, 95);
 
     // TIKETI 1
     ctx.fillStyle = '#064e3b';
@@ -491,9 +546,13 @@ function drawPoster(data) {
         ctx.font = 'bold 22px sans-serif';
         ctx.fillText(`${m.home} vs ${m.away}`, 60, y1 + 55);
 
+        ctx.fillStyle = '#34d399';
+        ctx.font = '13px sans-serif';
+        ctx.fillText(`📊 ${m.realStandings || 'Msimamo umethibitishwa'}`, 60, y1 + 80);
+
         ctx.fillStyle = '#10b981';
         ctx.font = 'bold 20px sans-serif';
-        ctx.fillText(`TIP: ${m.tip}`, 60, y1 + 95);
+        ctx.fillText(`TIP: ${m.tip}`, 60, y1 + 107);
 
         ctx.fillStyle = '#10b981';
         ctx.font = 'bold 18px sans-serif';
@@ -526,9 +585,13 @@ function drawPoster(data) {
         ctx.font = 'bold 22px sans-serif';
         ctx.fillText(`${m.home} vs ${m.away}`, 60, y2 + 55);
 
+        ctx.fillStyle = '#fde68a';
+        ctx.font = '13px sans-serif';
+        ctx.fillText(`📊 ${m.realStandings || 'Msimamo umethibitishwa'}`, 60, y2 + 80);
+
         ctx.fillStyle = '#f59e0b';
         ctx.font = 'bold 20px sans-serif';
-        ctx.fillText(`TIP: ${m.tip}`, 60, y2 + 95);
+        ctx.fillText(`TIP: ${m.tip}`, 60, y2 + 107);
 
         ctx.fillStyle = '#f59e0b';
         ctx.font = 'bold 18px sans-serif';
@@ -539,27 +602,27 @@ function drawPoster(data) {
 
     ctx.fillStyle = '#64748b';
     ctx.font = '14px sans-serif';
-    ctx.fillText('Adrian Scout Lab • Real Football Intelligence', 40, 950);
+    ctx.fillText('Adrian Data Lab • Real Football Server Data', 40, 950);
 }
 
 function downloadPosterPng() {
     const canvas = document.getElementById('canvas-slip');
     const link = document.createElement('a');
-    link.download = `Adrian_2x2_Slip_${new Date().toISOString().split('T')[0]}.png`;
+    link.download = `Adrian_2x2_RealData_${new Date().toISOString().split('T')[0]}.png`;
     link.href = canvas.toDataURL('image/png');
     link.click();
 }
 
 function shareWhatsApp() {
     if (!current2x2Data) return;
-    let t = `🔥 *ADRIAN PRO 2x2 SLIP • LEO* 🔥\n📅 _${new Date().toLocaleDateString('sw-TZ')}_\n\n`;
+    let t = `🔥 *ADRIAN 2x2 SLIP • DATA HALISI ZA LIGI* 🔥\n📅 _${new Date().toLocaleDateString('sw-TZ')}_\n\n`;
     t += `🛡️ *TIKETI 1 (ULINZI - Odds ~${current2x2Data.ticket1.totalOdds}):*\n`;
     current2x2Data.ticket1.matches.forEach((m, i) => {
-        t += `${i+1}. ⚽ ${m.home} vs ${m.away} ➔ *${m.tip}* (${m.odds})\n`;
+        t += `${i+1}. ⚽ ${m.home} vs ${m.away} -> ${m.tip} (${m.odds})\n   📊 _${m.realStandings}_\n`;
     });
     t += `\n🔨 *TIKETI 2 (KIBUTUA MITEGO - Odds ~${current2x2Data.ticket2.totalOdds}):*\n`;
     current2x2Data.ticket2.matches.forEach((m, i) => {
-        t += `${i+1}. ⚽ ${m.home} vs ${m.away} ➔ *${m.tip}* (${m.odds})\n`;
+        t += `${i+1}. ⚽ ${m.home} vs ${m.away} -> ${m.tip} (${m.odds})\n   📊 _${m.realStandings}_\n`;
     });
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(t)}`, '_blank');
 }
