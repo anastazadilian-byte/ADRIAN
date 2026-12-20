@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wakamilia Quant Engine v2</title>
+  <title>Wakamilia Quant Engine v3 • Lineups &amp; Injuries</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
@@ -21,8 +21,8 @@
       <div class="flex items-center gap-2.5">
         <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
         <div>
-          <h1 class="text-sm font-black tracking-wide text-white">WAKAMILIA QUANT v2</h1>
-          <p class="text-[10px] text-emerald-400 font-semibold">Mfumo Mpya • Zero Abort • Data First</p>
+          <h1 class="text-sm font-black tracking-wide text-white">WAKAMILIA QUANT v3</h1>
+          <p class="text-[10px] text-emerald-400 font-semibold">Analyst Reasoning • Lineups &amp; Injuries Guard • Zero Abort</p>
         </div>
       </div>
       <button type="button" onclick="toggleVault()" class="text-xs bg-slate-900 border border-slate-700 hover:border-emerald-400 px-3 py-1.5 rounded-xl font-bold cursor-pointer">
@@ -74,18 +74,28 @@
       </div>
     </section>
 
-    <!-- 2. 2x2 -->
+    <!-- 2. 2x2 + LINEUPS & INJURIES -->
     <section id="pane-2x2" style="display:none;" class="p-3.5 space-y-4">
       <div class="surface p-4 rounded-2xl space-y-3">
-        <h2 class="text-xs font-black uppercase text-emerald-400">Tiketi 2x2 (Data Halisi ya Ligi)</h2>
+        <h2 class="text-xs font-black uppercase text-emerald-400">Tiketi 2x2 (Data Halisi + Lineups &amp; Majeraha)</h2>
         <input id="pick-file-2x2" type="file" accept="image/*" onchange="handle2x2File(event)" class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-slate-800 file:text-emerald-300 file:font-bold" />
         <img id="prev-2x2" style="display:none;" class="max-h-44 rounded-xl border border-slate-800 object-contain bg-black" alt="Preview" />
-        <input id="txt-2x2" type="text" placeholder="Au andika mechi (mfano: Arsenal vs Chelsea, Roma vs Bologna)" class="w-full bg-[#070b14] border border-slate-700 rounded-xl p-2.5 text-xs text-white" />
+        <input id="txt-2x2" type="text" placeholder="Mechi (mfano: Arsenal vs Chelsea, Roma vs Bologna)" class="w-full bg-[#070b14] border border-slate-700 rounded-xl p-2.5 text-xs text-white" />
+
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <textarea id="lineups-input" rows="2" placeholder="Vikosi / Lineups (mfano: Arsenal 4-3-3, hakuna mabadiliko makubwa; au acha tupu)" class="w-full bg-[#070b14] border border-slate-700 rounded-xl p-2.5 text-xs text-white"></textarea>
+          <textarea id="injuries-input" rows="2" placeholder="Majeraha / Kusimamishwa (mfano: Mshambuliaji tegemezi nje, beki wa kati ana kadi)" class="w-full bg-[#070b14] border border-slate-700 rounded-xl p-2.5 text-xs text-white"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
           <select id="model-2x2" class="bg-[#070b14] border border-slate-700 rounded-xl p-2.5 text-xs text-emerald-300 font-bold">
             <option value="gemini-3.8-flash">gemini-3.8-flash</option>
             <option value="gemini-2.5-flash">gemini-2.5-flash</option>
           </select>
+          <label class="flex items-center gap-2 bg-[#070b14] border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 cursor-pointer">
+            <input id="strict-injury-guard" type="checkbox" checked class="accent-emerald-500" />
+            <span>Zuia tip kama majeraha hayajathibitishwa</span>
+          </label>
           <button type="button" id="run-2x2" onclick="build2x2()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-2.5 rounded-xl text-xs cursor-pointer">
             Chambua Tiketi 2x2
           </button>
@@ -152,8 +162,8 @@
   </div>
 
 <script>
-const KEY_G = "wq2_gemini";
-const KEY_N = "wq2_ninja";
+const KEY_G = "wq3_gemini";
+const KEY_N = "wq3_ninja";
 let img2x2Base64 = "";
 let trainImgs = [];
 let last2x2 = null;
@@ -255,9 +265,12 @@ function renderTable(rows) {
 
 function lookupTeam(name) {
   if (!name) return null;
-  const q = name.toLowerCase().split(" ")[0];
+  const q = name.toLowerCase().trim();
   for (const slug in tableStore) {
-    const hit = (tableStore[slug] || []).find(t => t.name.toLowerCase().includes(q));
+    const rows = tableStore[slug] || [];
+    const exact = rows.find(t => t.name.toLowerCase() === q);
+    if (exact) return exact;
+    const hit = rows.find(t => t.name.toLowerCase().includes(q) || q.includes(t.name.toLowerCase()));
     if (hit) return hit;
   }
   return null;
@@ -270,7 +283,10 @@ async function callGemini(parts, modelName) {
   const res = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ contents: [{ parts }] })
+    body: JSON.stringify({
+      generationConfig: { temperature: 0.45 },
+      contents: [{ parts }]
+    })
   });
   const data = await res.json();
   if (!res.ok) throw new Error(data?.error?.message || `HTTP ${res.status}`);
@@ -280,44 +296,109 @@ async function callGemini(parts, modelName) {
   return JSON.parse(text.slice(s, e + 1));
 }
 
-function matchCard(m, gold = false) {
+function evaluateSquadImpact(m, strictGuard) {
+  const lineups = (m.lineups || "").trim();
+  const injuries = (m.injuries || "").trim();
+  const hasLineups = lineups && !/haijathibitishwa|unverified|none/i.test(lineups);
+  const hasInjuries = injuries && !/haijathibitishwa|unverified|none/i.test(injuries);
+  const severeInjury = /out|injured|injury|nje|majeraha|suspended|red card|kadi nyekundu|key|tegemezi/i.test(injuries);
+
+  let confidence = "Chini";
+  if (hasLineups && hasInjuries) confidence = severeInjury ? "Wastani (athari ya majeraha)" : "Juu (vikosi na majeraha vimeingizwa)";
+  else if (hasLineups || hasInjuries) confidence = "Wastani (data ya kikosi haijakamilika)";
+
+  let tip = (m.tip && !/not confirmed|unverified|none/i.test(m.tip)) ? m.tip.trim() : "Double Chance 1X/X2";
+  if (strictGuard && !hasLineups && !hasInjuries) {
+    tip = "Skip / Subiri vikosi na majeraha rasmi";
+  } else if (severeInjury && !/skip|subiri|under|btts/i.test(tip)) {
+    tip = `${tip} (kagua mbadala wa majeraha)`;
+  }
+
+  return {
+    lineupsText: hasLineups ? lineups : "Haijathibitishwa (weka au soma kwenye picha)",
+    injuriesText: hasInjuries ? injuries : "Haijathibitishwa (weka au soma kwenye picha)",
+    confidence,
+    tip
+  };
+}
+
+function matchCard(m, gold = false, strictGuard = true) {
   const h = lookupTeam(m.home);
   const a = lookupTeam(m.away);
-  const tableLine = (h && a) ? `${h.name} (#${h.rank}, ${h.pts}pts) vs ${a.name} (#${a.rank}, ${a.pts}pts)` : (m.standings || "Haijathibitishwa");
+  const tableLine = (h && a)
+    ? `${h.name} (#${h.rank}, ${h.pts}pts) vs ${a.name} (#${a.rank}, ${a.pts}pts)`
+    : (m.standings || "Haijathibitishwa");
+
+  const squad = evaluateSquadImpact(m, strictGuard);
+  const oddsText = (m.odds && !/unverified/i.test(m.odds)) ? `@${m.odds}` : "Angalia bookie";
+  const note = (m.analystNote || "").trim() || "Hoja inategemea msimamo na hali ya vikosi iliyopo bila kubuni takwimu.";
+
   return `
     <div class="bg-[#070b14] border border-slate-800 rounded-xl p-3 space-y-1.5">
       <div class="flex justify-between text-[10px] text-slate-400">
-        <span>${m.league || "Soka"}</span>
-        <span class="${gold ? "text-amber-300" : "text-emerald-300"} font-bold">@${m.odds || "-"}</span>
+        <span>${m.league || "Soka"} • Uhakika: <b class="text-slate-200">${squad.confidence}</b></span>
+        <span class="${gold ? "text-amber-300" : "text-emerald-300"} font-bold">${oddsText}</span>
       </div>
       <div class="font-black text-white text-xs">${m.home} vs ${m.away}</div>
       <div class="text-[11px] text-slate-300">Msimamo: ${tableLine}</div>
+      <div class="text-[11px] text-slate-300">Lineups: ${squad.lineupsText}</div>
+      <div class="text-[11px] text-amber-200/90">Majeraha: ${squad.injuriesText}</div>
       <div class="text-[11px] text-slate-400">Fomu: ${m.formHome || "Haijathibitishwa"} / ${m.formAway || "Haijathibitishwa"} • H2H: ${m.h2h || "Haijathibitishwa"}</div>
-      <div class="text-xs font-bold ${gold ? "text-amber-400" : "text-emerald-400"}">Tip: ${m.tip || "-"}</div>
+      <div class="text-xs font-bold ${gold ? "text-amber-400" : "text-emerald-400"}">Tip: ${squad.tip}</div>
+      <p class="text-[11px] text-slate-300 bg-slate-900/70 border border-slate-800 rounded-lg p-2 leading-relaxed">
+        Hoja ya mchambuzi: ${note}
+      </p>
     </div>
   `;
 }
 
 async function build2x2() {
   const txt = document.getElementById("txt-2x2").value.trim();
+  const lineups = document.getElementById("lineups-input").value.trim();
+  const injuries = document.getElementById("injuries-input").value.trim();
+  const strictGuard = document.getElementById("strict-injury-guard").checked;
   const model = document.getElementById("model-2x2").value;
   if (!img2x2Base64 && !txt) return alert("Pakia picha au andika mechi.");
+
   const btn = document.getElementById("run-2x2");
   const st = document.getElementById("status-2x2");
   btn.disabled = true;
-  st.textContent = "Inapakua msimamo na kuchambua...";
+  st.textContent = "Inapakua msimamo na kuchambua kama mchambuzi...";
+
   try {
     for (const lg of ["eng.1", "ita.1", "esp.1", "ger.1", "fra.1"]) await loadTable(lg);
-    const parts = [{
-      text: `Soma mechi za picha/maandishi bila kubuni. Weka "Haijathibitishwa" kwenye takwimu isiyoonekana. Rudisha JSON: {"ticket1":{"totalOdds":"1.85","matches":[{"home":"","away":"","league":"","tip":"","odds":"","standings":"","formHome":"","formAway":"","h2h":""}]},"ticket2":{"totalOdds":"2.30","matches":[{"home":"","away":"","league":"","tip":"","odds":"","standings":"","formHome":"","formAway":"","h2h":""}]}}. ${txt}`
-    }];
+    const prompt = `
+Wewe ni mchambuzi wa soka (si roboti ya kukariri kanuni).
+Chambua mechi hizi kwa pamoja: msimamo, fomu, H2H, vikosi (lineups), na majeraha.
+Usibuni mechi wala majeraha yasiyokuwepo; kama hayapo, weka "Haijathibitishwa".
+Mechi: ${txt || "Soma kutoka kwenye picha"}
+Lineups za mtumiaji: ${lineups || "Haijathibitishwa"}
+Majeraha ya mtumiaji: ${injuries || "Haijathibitishwa"}
+
+Rudisha JSON safi pekee:
+{
+  "ticket1": {"totalOdds":"1.85","matches":[{"home":"","away":"","league":"","odds":"","standings":"","lineups":"","injuries":"","formHome":"","formAway":"","h2h":"","tip":"","analystNote":""}]},
+  "ticket2": {"totalOdds":"2.35","matches":[{"home":"","away":"","league":"","odds":"","standings":"","lineups":"","injuries":"","formHome":"","formAway":"","h2h":"","tip":"","analystNote":""}]}
+}
+`.trim();
+
+    const parts = [{ text: prompt }];
     if (img2x2Base64) parts.push({ inline_data: { mime_type: "image/jpeg", data: img2x2Base64 } });
+
     const data = await callGemini(parts, model);
+    const mergeSquad = m => ({
+      ...m,
+      lineups: m.lineups || lineups || "Haijathibitishwa",
+      injuries: m.injuries || injuries || "Haijathibitishwa"
+    });
+    if (data.ticket1?.matches) data.ticket1.matches = data.ticket1.matches.slice(0, 2).map(mergeSquad);
+    if (data.ticket2?.matches) data.ticket2.matches = data.ticket2.matches.slice(0, 2).map(mergeSquad);
+
     last2x2 = data;
     document.getElementById("odds-t1").textContent = `~${data.ticket1?.totalOdds || "-"}`;
     document.getElementById("odds-t2").textContent = `~${data.ticket2?.totalOdds || "-"}`;
-    document.getElementById("out-t1").innerHTML = (data.ticket1?.matches || []).slice(0, 2).map(m => matchCard(m, false)).join("");
-    document.getElementById("out-t2").innerHTML = (data.ticket2?.matches || []).slice(0, 2).map(m => matchCard(m, true)).join("");
+    document.getElementById("out-t1").innerHTML = (data.ticket1?.matches || []).map(m => matchCard(m, false, strictGuard)).join("");
+    document.getElementById("out-t2").innerHTML = (data.ticket2?.matches || []).map(m => matchCard(m, true, strictGuard)).join("");
     drawPoster(data);
     st.textContent = "Imekamilika.";
   } catch (err) {
@@ -330,16 +411,17 @@ async function build2x2() {
 
 async function buildTrain() {
   if (trainImgs.length < 1) return alert("Chagua picha za mechi.");
+  const strictGuard = document.getElementById("strict-injury-guard").checked;
   const btn = document.getElementById("run-train");
   const st = document.getElementById("status-train");
   btn.disabled = true;
   st.textContent = "Inachambua treni...";
   try {
     for (const lg of ["eng.1", "ita.1", "esp.1", "ger.1", "fra.1"]) await loadTable(lg);
-    const parts = [{ text: `Unda treni la mechi 6-12 bila kurudia mechi. Weka "Haijathibitishwa" kwenye takwimu isiyoonekana. Rudisha JSON: {"totalOdds":"20.0","trainMatches":[{"home":"","away":"","league":"","tip":"","odds":"","standings":"","formHome":"","formAway":"","h2h":""}]}` }];
+    const parts = [{ text: `Unda treni la mechi 6-12 bila kurudia mechi. Weka "Haijathibitishwa" kwenye lineups/injuries/form/h2h visivyoonekana. Rudisha JSON: {"totalOdds":"20.0","trainMatches":[{"home":"","away":"","league":"","odds":"","standings":"","lineups":"","injuries":"","formHome":"","formAway":"","h2h":"","tip":"","analystNote":""}]}` }];
     trainImgs.forEach(d => parts.push({ inline_data: { mime_type: "image/jpeg", data: d } }));
     const data = await callGemini(parts, document.getElementById("model-2x2").value);
-    document.getElementById("out-train").innerHTML = (data.trainMatches || []).map(m => matchCard(m, true)).join("");
+    document.getElementById("out-train").innerHTML = (data.trainMatches || []).map(m => matchCard(m, true, strictGuard)).join("");
     st.textContent = `Imepata mechi ${(data.trainMatches || []).length}.`;
   } catch (err) {
     st.textContent = "Kosa: " + err.message;
@@ -355,14 +437,14 @@ function drawPoster(data) {
   c.width = 800; c.height = 520;
   ctx.fillStyle = "#070b14"; ctx.fillRect(0, 0, c.width, c.height);
   ctx.fillStyle = "#10b981"; ctx.font = "bold 26px sans-serif";
-  ctx.fillText("WAKAMILIA QUANT v2 • 2x2", 32, 50);
+  ctx.fillText("WAKAMILIA QUANT v3 • 2x2", 32, 50);
   let y = 100;
   [["Tiketi 1", data.ticket1, "#34d399"], ["Tiketi 2", data.ticket2, "#fbbf24"]].forEach(([label, t, col]) => {
     ctx.fillStyle = col; ctx.font = "bold 20px sans-serif";
     ctx.fillText(`${label} (Odds ~${t?.totalOdds || "-"})`, 32, y); y += 32;
     (t?.matches || []).slice(0, 2).forEach((m, i) => {
       ctx.fillStyle = "#f1f5f9"; ctx.font = "16px sans-serif";
-      ctx.fillText(`${i + 1}. ${m.home} vs ${m.away} — ${m.tip} (@${m.odds})`, 44, y); y += 28;
+      ctx.fillText(`${i + 1}. ${m.home} vs ${m.away} — ${m.tip || "Skip"} (@${m.odds || "-"})`, 44, y); y += 28;
     });
     y += 18;
   });
@@ -377,7 +459,7 @@ function savePng() {
 
 function sendWa() {
   if (!last2x2) return alert("Unda Tiketi 2x2 kwanza.");
-  const fmt = t => (t?.matches || []).map(m => `• ${m.home} vs ${m.away}: ${m.tip} (@${m.odds})`).join("\n");
+  const fmt = t => (t?.matches || []).map(m => `• ${m.home} vs ${m.away}: ${m.tip || "Skip"} (@${m.odds || "-"})`).join("\n");
   const msg = `Tiketi 1 (~${last2x2.ticket1?.totalOdds})\n${fmt(last2x2.ticket1)}\n\nTiketi 2 (~${last2x2.ticket2?.totalOdds})\n${fmt(last2x2.ticket2)}`;
   window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
 }
